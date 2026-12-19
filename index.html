@@ -100,7 +100,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff0f6;touch-action:m
 #tchars{left:935px;top:556px;width:220px;height:112px;border-radius:36px;background:#fff;box-shadow:0 8px 0 #ffd8a8;display:none;align-items:center;justify-content:center;font-size:84px;line-height:100px;color:#d8c6bd}
 #tchars .now{color:#ff5c93}
 #tchars .ok{color:#5d3a2e}
-#hana{left:410px;top:170px;width:440px;height:440px;display:none;pointer-events:none}
+#hana{left:410px;top:170px;width:440px;height:440px;display:none;overflow:visible;pointer-events:none}
 
 /* しんけいすいじゃく */
 #memory{left:350px;top:140px;width:830px;height:740px;display:none}
@@ -311,6 +311,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff0f6;touch-action:m
 @keyframes wig{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 @keyframes hop{from{transform:translateY(0)}to{transform:translateY(-50px)}}
 @keyframes draw{to{stroke-dashoffset:0}}
+#hana .kira{transform-origin:350px 105px;animation:kira .35s 1.3s cubic-bezier(.3,1.8,.6,1) both}
+@keyframes kira{from{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){.bal .flo,#start .go{animation:none}}
 </style>
 </head>
@@ -334,7 +336,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff0f6;touch-action:m
     <svg class="sp" viewBox="0 0 70 56"><path d="M6 20 H20 L38 6 V50 L20 36 H6Z" fill="#ff5c93"/><path d="M48 18 Q56 28 48 38 M56 10 Q70 28 56 46" fill="none" stroke="#ff5c93" stroke-width="6" stroke-linecap="round"/></svg>
   </div>
   <div id="trace" class="abs"><svg viewBox="0 0 109 109"></svg></div>
-  <svg id="hana" class="abs" viewBox="0 0 200 200"></svg>
+  <svg id="hana" class="abs" viewBox="0 0 462 462"></svg>
   <div id="tpic" class="abs btn"></div>
   <div id="tchars" class="abs"></div>
   <div id="memory" class="abs"></div>
@@ -995,12 +997,18 @@ async function strokeDone() {
   if (G.idx >= G.targets.length) { await sleep(500); if (tok === G.token) reward(); }
   else traceChar();
 }
+const HANA = [ // はなまるの 絵（e/hanamaru.webp）の 線を なぞる 道。うずまき → 花びら の じゅんに 見せる
+  'M120 337 C118 329 105 310 108 292 C110 273 119 244 133 225 C146 205 165 187 187 177 C208 166 237 162 260 164 C282 165 306 174 320 187 C333 199 339 222 339 240 C339 258 331 279 320 295 C308 310 287 327 270 334 C252 341 230 342 217 337 C203 331 190 314 188 302 C185 289 192 272 201 263 C209 253 228 245 240 245 C251 244 265 254 269 261 C272 267 262 281 261 286',
+  'M163 142 C164 136 164 120 170 108 C175 96 184 79 197 70 C209 60 230 53 247 53 C263 53 285 60 297 70 C308 79 314 97 317 108 C319 118 312 129 311 134 M311 134 C319 131 343 118 360 120 C376 121 397 133 408 145 C419 157 425 177 426 192 C426 207 418 224 410 235 C401 246 381 254 376 258 M376 258 C380 261 396 267 403 278 C409 288 415 304 413 320 C410 335 399 359 387 372 C374 384 356 391 340 393 C323 394 298 381 290 379 M290 379 C289 384 291 399 285 410 C278 420 263 437 250 443 C237 449 222 450 207 446 C192 441 170 429 160 418 C149 406 145 382 142 375 M142 375 C135 378 115 393 100 395 C84 396 60 391 47 382 C33 372 23 356 21 340 C19 323 25 298 35 285 C44 271 72 261 80 257 M80 257 C73 252 50 244 43 232 C35 219 34 197 37 182 C39 166 47 150 60 140 C72 129 92 120 110 121 C127 121 154 138 163 142'
+];
+new Image().src = 'e/hanamaru.webp'; // はじめて 出るときに おくれないように、先に 読んでおく
 function hanamaru() {
-  const h = $('#hana');
-  let p = 'M100 100'; for (let i = 0; i <= 200; i++) { const t = i / 200 * Math.PI * 2 * 2.6, r = 12 + i * .36; p += ` L${(100 + r * Math.cos(t)).toFixed(1)} ${(100 + r * Math.sin(t)).toFixed(1)}`; }
-  let pet = ''; for (let i = 0; i < 10; i++) { const a = i * 36 * Math.PI / 180, x = (100 + 88 * Math.cos(a)).toFixed(1), y = (100 + 88 * Math.sin(a)).toFixed(1); pet += `<ellipse cx="${x}" cy="${y}" rx="16" ry="11" transform="rotate(${i * 36} ${x} ${y})"/>`; }
-  h.innerHTML = `<g fill="none" stroke="#ff4d4f" stroke-width="5" stroke-linecap="round" style="stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 1.2s forwards"><path d="${p}"/>${pet}</g>`;
+  const h = $('#hana'), im = x => `<image href="e/hanamaru.webp" width="462" height="462" ${x}/>`;
+  h.innerHTML = `<mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="462" height="462"><g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">${HANA.map(d => `<path d="${d}"/>`).join('')}</g></mask>
+<clipPath id="hc"><path d="M330 0H462V118H385L330 80Z"/></clipPath>${im('mask="url(#hm)"')}<g class="kira">${im('clip-path="url(#hc)"')}</g>`;
   h.style.display = 'block';
+  h.querySelectorAll('mask path').forEach((p, i) => { const l = p.getTotalLength(); p.style.cssText = `stroke-dasharray:${l} ${l + 60};stroke-dashoffset:${l + 24};animation:draw ${[.6, .8][i]}s ${[0, .55][i]}s ease-in-out forwards`; });
+  const a = h.firstChild; setTimeout(() => { if (h.firstChild === a) h.innerHTML = im(''); }, 1900); // さいごは 絵を そのまま 出す
 }
 
 // ─────────────── かるた ───────────────
