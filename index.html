@@ -921,10 +921,11 @@ async function traceChar() {
   const tok = G.token, ch = G.targets[G.idx]; G.cur = ch; G.busy = true;
   L.mode = 'stand'; $('#hana').style.display = 'none';
   const part = G.part || 0, k = KANA[ch[part]], svg = $('#trace svg'); // 「きゃ」は き → ゃ の じゅんに かく
-  svg.innerHTML = `<path d="M54.5 4 V105 M4 54.5 H105" stroke="#ffd6e5" stroke-width=".8" stroke-dasharray="3 3" fill="none"/>
-<g>${k.d.map(d => `<path d="${d}" fill="none" stroke="#ffe3ee" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>
-<g id="tdone"></g><path id="tcur" fill="none" stroke="#ffb3cc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="tprog" fill="none" stroke="#ff5c93" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  const sm = TR.sm = part > 0, w = sm ? 6.5 : 9, pw = sm ? 5.4 : 7.5; // ちいさい ゃ ゅ ょ は、4つに わけた マスの みぎ上に かく
+  svg.innerHTML = `${sm ? '<rect x="54.5" y="2" width="52.5" height="52.5" rx="4" fill="#fff0f6"/>' : ''}${ch.length > 1 ? '<rect x="2" y="2" width="105" height="105" rx="5" fill="none" stroke="#ffb3cc" stroke-width="1.4"/><path d="M54.5 2 V107 M2 54.5 H107" stroke="#ffb3cc" stroke-width=".9" stroke-dasharray="3 3" fill="none"/>' : '<path d="M54.5 4 V105 M4 54.5 H105" stroke="#ffd6e5" stroke-width=".8" stroke-dasharray="3 3" fill="none"/>'}
+<g>${k.d.map(d => `<path d="${d}" fill="none" stroke="${sm ? '#ffd0e0' : '#ffe3ee'}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>
+<g id="tdone"></g><path id="tcur" fill="none" stroke="#ffb3cc" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="tprog" fill="none" stroke="#ff5c93" stroke-width="${pw}" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="tdot"></g>`;
   TR.strokes = k.d; TR.i = 0; TR.down = false;
   const tp = $('#tpic'); tp.innerHTML = art(ch) + `<div>${wordHTML(ch)}</div>`; tp.style.display = 'block';
@@ -946,20 +947,21 @@ function prepStroke() {
   TR.p = 0;
   prog.style.strokeDasharray = Lg + ' ' + (Lg + 10); prog.style.strokeDashoffset = Lg;
   const a = TR.pts[0], b = TR.pts[Math.min(6, TR.pts.length - 1)], ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-  const ax = a[0] + Math.cos(ang) * 11, ay = a[1] + Math.sin(ang) * 11;
-  $('#tdot').innerHTML = `<path d="M0 -3.2 L5 0 L0 3.2Z" fill="#ff5c93" transform="translate(${ax.toFixed(2)} ${ay.toFixed(2)}) rotate(${(ang * 180 / Math.PI).toFixed(1)})"/><circle cx="${a[0]}" cy="${a[1]}" r="6" fill="#ff5c93"><animate attributeName="r" values="5;7.2;5" dur="1s" repeatCount="indefinite"/></circle><text x="${a[0]}" y="${a[1] + 2.6}" font-size="7.5" fill="#fff" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900">${TR.i + 1}</text>`;
+  const ds = TR.sm ? .72 : 1, ax = Math.cos(ang) * 11, ay = Math.sin(ang) * 11;
+  $('#tdot').innerHTML = `<g transform="translate(${a[0]} ${a[1]}) scale(${ds})"><path d="M0 -3.2 L5 0 L0 3.2Z" fill="#ff5c93" transform="translate(${ax.toFixed(2)} ${ay.toFixed(2)}) rotate(${(ang * 180 / Math.PI).toFixed(1)})"/><circle r="6" fill="#ff5c93"><animate attributeName="r" values="5;7.2;5" dur="1s" repeatCount="indefinite"/></circle><text y="2.6" font-size="7.5" fill="#fff" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900">${TR.i + 1}</text></g>`;
 }
 function svgPt(e) { const svg = $('#trace svg'), m = svg.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [p.x, p.y]; }
 function traceMove(e) {
   if (!TR.down || G.busy || G.mode !== 'trace') return;
   const [x, y] = svgPt(e); let best = -1;
-  for (let j = TR.p; j < Math.min(TR.pts.length, TR.p + 12); j++) { const q = TR.pts[j]; if ((q[0] - x) ** 2 + (q[1] - y) ** 2 < 121) best = j; }
+  const look = TR.sm ? 8 : 12, r2 = TR.sm ? 81 : 121;
+  for (let j = TR.p; j < Math.min(TR.pts.length, TR.p + look); j++) { const q = TR.pts[j]; if ((q[0] - x) ** 2 + (q[1] - y) ** 2 < r2) best = j; }
   if (best > TR.p) { TR.p = best; $('#tprog').style.strokeDashoffset = TR.L - TR.pts[TR.p][2]; }
   if (TR.p >= TR.pts.length - 3) strokeDone();
 }
 async function strokeDone() {
   const g = document.createElementNS(NS, 'path'); g.setAttribute('d', TR.strokes[TR.i]);
-  [['fill', 'none'], ['stroke', '#ff5c93'], ['stroke-width', '7.5'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(([a, b]) => g.setAttribute(a, b));
+  [['fill', 'none'], ['stroke', '#ff5c93'], ['stroke-width', TR.sm ? '5.4' : '7.5'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']].forEach(([a, b]) => g.setAttribute(a, b));
   $('#tdone').appendChild(g);
   TR.i++; TR.down = false;
   if (TR.i < TR.strokes.length) { SFX.tick(); prepStroke(); return; }
