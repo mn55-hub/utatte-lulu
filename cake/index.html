@@ -649,6 +649,17 @@ const ROWS = ['c', 'y', 'w'], fname = k => FIG[k[0]][1][k.slice(1) - 1], fsrc = 
 const KEY = 'lulu_cake_v1', SV = { got: [], done: {} };
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) { if (Array.isArray(o.got)) SV.got = [...new Set(o.got)].filter(k => /^[cyws]\d+$/.test(k) && fname(k)); if (o.done) SV.done = { ...o.done }; } } catch (e) { }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SV)); } catch (e) { } };
+// 公開ページの 案内（ルルちゃんゲーム/公開用/oki.js）が つかう。入れるときは 今の きろくに 合わせる（消さない）
+window.KIROKU = {
+  thing: 'フィギュア', button: true, has: () => SV.got.length > 0, out: () => 'CAKE1.' + btoa(JSON.stringify(SV)),
+  in: t => {
+    let o; try { o = JSON.parse(atob(/CAKE1\.([A-Za-z0-9+/=]+)/.exec(t.replace(/\s/g, ''))[1])); } catch (e) { return false; }
+    if (!o || !Array.isArray(o.got)) return false;
+    SV.got = [...new Set([...SV.got, ...o.got.filter(k => /^[cyws]\d+$/.test(k) && fname(k))])];
+    for (const k in o.done || {}) if (MODE[k.slice(0, -1)] && /[123]$/.test(k) && o.done[k]) SV.done[k] = 1;
+    save(); return true;
+  }
+};
 const left = r => FIG[r][1].map((_, i) => r + (i + 1)).filter(k => !SV.got.includes(k));
 const allStar = () => Object.keys(MODE).every(m => [1, 2, 3].every(l => SV.done[m + l]));
 function award() { // まだ いっぱいに なっていない だんから 1こ。いっぱいに なったら、とくべつも もらえる
@@ -728,5 +739,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && AC
 home('start');
 })();
 </script>
+<script src="../oki.js"></script>
 </body>
 </html>

@@ -1364,6 +1364,8 @@ function recIn(t) { // 今の きろくに 合わせる（消さない）。読�
   if (S.medals.length > 500) S.medals.splice(0, S.medals.length - 500);
   checkBig(); save(); return S.medals.length - n0;
 }
+// 公開ページの 案内（公開用/oki.js）が つかう
+window.KIROKU = { thing: 'メダル', has: () => S.medals.length > 0 || Object.values(S.zukan).some(z => z.length) || Object.keys(S.stars).length > 0, out: recOut, in: t => recIn(t) !== null };
 function buildRec() { $('#recm').innerHTML = [...setIds('y'), ...setIds('b')].map(t => `<div data-t="${t}" class="${S.medals.some(m => m.t === t) ? 'on' : ''}" style="background-image:url(medal/${t}.webp)"></div>`).join(''); }
 const recMsg = (t, ng) => { $('#recmsg').textContent = t; $('#recmsg').style.setProperty('color', ng ? '#c92a2a' : '#2b8a3e', 'important'); };
 tap('#recbtn', () => { $('#nm').blur(); S.asked = true; save(); $('#rectx').value = ''; recMsg(''); buildRec(); show('rec'); });
@@ -1429,5 +1431,6 @@ function loop(now) {
 requestAnimationFrame(loop);
 }
 </script>
+<script src="oki.js"></script>
 </body>
 </html>
