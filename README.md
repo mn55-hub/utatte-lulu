@@ -4,6 +4,8 @@
 
 あそぶ：https://lulu.utatte-lab.com/
 
+ケーキやさん（かずの ゲーム）：https://lulu.utatte-lab.com/cake/
+
 - 名前やメールアドレスの登録はありません。
 - あそんだ記録は、あそんだ機械の中にだけ残ります。
 - なぞりがきの書き順データ：[KanjiVG](https://kanjivg.tagaini.net)（[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)）

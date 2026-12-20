@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffc2d4">
+<title>ルルちゃんの ケーキやさん</title>
+<meta name="description" content="5さいくらいの子むけの、かずを かぞえる おみせやさんの ゲーム">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch {}</script>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#ffc2d4;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage{position:absolute;left:50%;top:50%;width:1200px;height:900px;margin:-450px 0 0 -600px;overflow:hidden;border-radius:24px;background:#fef0d8;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif;font-weight:900;color:#5d3a2e}
+#stage *{box-sizing:border-box}
+.a{position:absolute}
+img{display:block;-webkit-user-drag:none;pointer-events:none}
+.btn{position:absolute;height:96px;border-radius:48px;color:#fff;font-size:48px;line-height:92px;text-align:center;cursor:pointer;transition:transform .1s;white-space:nowrap}
+.btn:active{transform:translateY(5px) scale(.98)}
+.pink{background:#ff5c93;box-shadow:0 8px 0 #d6336c}
+.gray{background:#8e9cbc;box-shadow:0 8px 0 #69779a}
+.hide{display:none!important}
+#bg{left:0;top:0;width:1200px;height:900px}
+#cust{left:40px;top:178px;width:240px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#cust.away{transform:translateY(330px)}
+#cust.hop{animation:hop .5s 2}
+#lulu.hop{animation:hop .5s 3}
+@keyframes hop{50%{transform:translateY(-26px)}}
+#case{left:0;top:0}
+.cake{position:absolute;width:92px;height:98px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.cake::after{content:'';position:absolute;left:-2px;right:-3px;top:-22px;bottom:-22px}
+.cake img{max-width:92px;max-height:92px}
+.cake.gone{visibility:hidden}
+.cake.no{animation:no .35s}
+.cake.hint{animation:hint .6s 2}
+@keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+@keyframes hint{50%{transform:translateY(-14px) scale(1.08)}}
+#box{left:590px;top:142px;width:350px;height:290px;transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#box>img{position:absolute;left:0;top:0;width:350px}
+#boxf{clip-path:inset(206px 0 0 0)}
+#boxr{top:auto!important;bottom:0;left:-6px!important;width:362px!important}
+#inbox img{position:absolute;width:58px;transform-origin:50% 100%}
+#inbox img.on{animation:hint .4s}
+#badge{left:290px;top:214px;width:88px;height:88px;border-radius:50%;background:#ff5c93;border:6px solid #fff;color:#fff;font-size:58px;line-height:72px;text-align:center}
+#badge.pop,.btn.pop{animation:pop .3s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}}
+#bub{left:258px;top:126px;width:330px;height:236px}
+#bub svg{position:absolute;left:0;top:0}
+#bubt{position:absolute;left:38px;right:4px;top:14px;text-align:center;font-size:34px;line-height:46px}
+#bubt .o{display:flex;align-items:center;justify-content:center;height:88px;font-size:46px}
+#bubt .o img{height:80px;margin-right:12px}
+#bubt .o b{font-size:88px;line-height:88px;color:#ff3d7f;margin:-12px 4px 0 0}
+#bubt .m{font-size:44px;line-height:60px;padding-top:26px}
+#bub.no{animation:no .35s}
+#bubt .o2{display:flex;align-items:center;justify-content:center;height:72px;font-size:38px}
+#bubt .o2 img{height:62px;margin-right:12px}
+#bubt .o2 b{font-size:68px;line-height:72px;color:#ff3d7f;margin:-10px 4px 0 0}
+#bubt .ms{display:flex;align-items:center;justify-content:center;height:50px;font-size:34px}
+#bubt .ms img{height:46px;margin-right:8px}
+#bubt .eq{font-size:50px;line-height:76px;color:#ff3d7f;white-space:nowrap}
+.dots{display:flex;justify-content:center;gap:9px;height:40px;align-items:center}
+.dot{width:34px;height:34px;border-radius:50%;background:#ff3d7f;border:4px solid #ff3d7f}
+.dot.off{background:#fff}
+.dot.over{background:#8e9cbc;border-color:#8e9cbc}
+#say{left:262px;top:122px;width:438px;height:130px}
+#say svg{position:absolute;left:0;top:0}
+#say div{position:absolute;left:0;width:400px;top:0;line-height:124px;text-align:center;font-size:48px;white-space:nowrap}
+#prog{left:380px;top:14px;display:flex;gap:14px}
+#prog i{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.75);border:5px solid #ffb3cc;display:flex;align-items:center;justify-content:center}
+#prog i img{width:58px}
+#prog i.now{border-color:#ff5c93}
+#home{left:22px;top:20px;width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid #ffb3cc;cursor:pointer}
+#cnt{left:590px;top:108px;width:350px;text-align:center;font-size:150px;line-height:150px;color:#ff3d7f;-webkit-text-stroke:14px #fff;paint-order:stroke fill;pointer-events:none}
+.fly{position:absolute;z-index:50;width:92px;pointer-events:none}
+.cf{position:absolute;top:-30px;width:20px;height:20px;border-radius:5px;z-index:60;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translate(var(--x),960px) rotate(700deg)}}
+.scr{position:absolute;inset:0;z-index:80}
+.ttl{position:absolute;left:0;width:1200px;text-align:center;color:#ff3d7f;-webkit-text-stroke:16px #fff;paint-order:stroke fill;white-space:nowrap}
+/* あそびごとに 見せるもの（#stage の data-m が あそびの 名前） */
+.only{display:none}
+#stage[data-m=kuda] .kuda,#stage[data-m=ichigo] .ichigo,#stage[data-m=ookii] .ookii,#stage[data-m=awase] .awase{display:block}
+#stage[data-m=ookii] #cust{left:165px;top:205px;width:225px}
+#cust2{left:810px;top:205px;width:225px}
+#cust2.hop{animation:hop .5s 2}
+#table{left:0;top:0}
+/* いちご のせ */
+#whole{left:372px;top:372px;width:440px}
+#whole>img{width:100%}
+#whole .up{position:absolute;transform:translate(-50%,-92%);transition:left .25s,top .25s,width .25s}
+#whole .up img{width:100%}
+#whole .up.on img{animation:hint .4s}
+#wbadge{left:352px;top:262px;width:88px;height:88px;border-radius:50%;background:#ff5c93;border:6px solid #fff;color:#fff;font-size:58px;line-height:72px;text-align:center}
+#wbadge.pop{animation:pop .3s}
+#dish{left:812px;top:462px;width:376px;height:288px;cursor:pointer}
+#dish>img{width:100%}
+#dish .ib{position:absolute;width:66px}
+#dish .ib.gone{visibility:hidden}
+#dish.hint .ib{animation:hint .6s 2}
+/* おさら 2まい（どっちが おおい？・あわせて いくつ） */
+.plate{top:440px;width:440px;height:338px;transition:transform .25s}
+.plate>img{width:100%}
+#pl0{left:60px}#pl1{left:700px}
+#stage[data-m=ookii] .plate{cursor:pointer}
+#stage[data-m=ookii] .plate:active{transform:scale(.97)}
+.plate.win{transform:scale(1.07)}
+.plate.no{animation:no .35s}
+.plate.hint{animation:hint .6s 2}
+.it{position:absolute;display:flex;align-items:flex-end;justify-content:center}
+.it img{max-width:100%;max-height:100%}
+.it.on{animation:hint .4s}
+.it b{position:absolute;right:-8px;top:-12px;width:44px;height:44px;border-radius:50%;background:#ff5c93;border:4px solid #fff;color:#fff;font-size:30px;line-height:35px;text-align:center}
+.it.dim{opacity:.28}
+.it.ate{opacity:.4}
+.hid{position:absolute;left:78px;top:24px;width:284px}
+.hid img{width:100%}
+.hid b{position:absolute;right:-14px;top:104px;min-width:104px;height:104px;border-radius:52px;background:#ff5c93;border:6px solid #fff;color:#fff;font-size:66px;line-height:88px;text-align:center}
+.boxed .its{visibility:hidden}
+#stage.one #pl1,#stage.one #to{display:none}
+#stage.one #pl0{left:380px}
+.pn{top:372px;width:150px;text-align:center;font-size:110px;line-height:110px;color:#ff3d7f;-webkit-text-stroke:14px #fff;paint-order:stroke fill;pointer-events:none}
+#pn0{left:205px}#pn1{left:845px}
+#to{left:530px;top:560px;width:140px;text-align:center;font-size:88px;line-height:100px;color:#ff3d7f;-webkit-text-stroke:14px #fff;paint-order:stroke fill}
+#q{text-align:center;background:#fff;border:5px solid #5d3a2e;border-radius:44px;white-space:nowrap}
+#stage[data-m=ookii] #q{left:250px;top:100px;width:700px;height:84px;font-size:46px;line-height:72px}
+#stage[data-m=awase] #q{left:286px;top:108px;width:600px;height:176px;font-size:31px;line-height:56px;padding-top:12px}
+#stage[data-m=awase] #q::after{content:'';position:absolute;right:-26px;top:66px;width:30px;height:30px;background:#fff;border:solid #5d3a2e;border-width:5px 5px 0 0;transform:translateX(-12px) rotate(45deg)}
+#q b{color:#ff3d7f;font-size:1.3em;margin:0 2px}
+#q .big{font-size:56px;line-height:86px}
+#ans .btn{top:780px;width:200px;height:104px;border-radius:52px;font-size:74px;line-height:98px}
+#ans .btn.ng{background:#c9b8bd;box-shadow:0 8px 0 #a8969b}
+/* ★を えらぶ */
+#level,#fig{background:rgba(255,240,246,.94)}
+.lv{position:absolute;top:214px;width:336px;height:520px;border-radius:48px;background:#fff;border:8px solid var(--c);box-shadow:0 10px 0 var(--c);cursor:pointer;text-align:center;transition:transform .1s}
+.lv:active{transform:translateY(6px) scale(.98)}
+.lv .st{height:100px;margin-top:22px;display:flex;justify-content:center;gap:6px}
+.lv .st svg{width:88px;height:88px}
+.lv .pc{position:absolute;left:0;right:0;top:140px;height:200px}
+.lv .pc>*{position:absolute}
+.lv .nm{position:absolute;left:0;right:0;top:350px;font-size:42px;line-height:64px;white-space:nowrap}
+.lv .ok{position:absolute;left:0;right:0;top:428px;font-size:34px;line-height:54px;color:#ff3d7f}
+.card .sts{position:absolute;right:26px;top:-30px;display:flex;gap:2px;padding:3px 14px;border-radius:28px;background:#fff;border:6px solid var(--c)}
+.sts svg{width:38px;height:38px}
+/* おかしの フィギュア */
+#tofig{left:900px;top:36px;width:272px;height:108px;border-radius:54px;background:#fff;border:6px solid #ffb3cc;box-shadow:0 7px 0 #ffb3cc;color:#5d3a2e;font-size:28px;line-height:40px;padding:8px 14px 0 84px;text-align:center}
+#tofig img{position:absolute;left:14px;top:12px;width:72px}
+#tofig b{font-size:40px;color:#ff3d7f}
+.tab{position:absolute;top:128px;width:256px;height:84px;border-radius:28px 28px 0 0;background:#ffd6e3;font-size:30px;line-height:84px;text-align:center;cursor:pointer;white-space:nowrap}
+.tab.now{background:#fff;color:#ff3d7f}
+#fcase{left:50px;top:212px;width:1100px;height:486px;background:#fff;border-radius:0 0 40px 40px;box-shadow:0 10px 0 #ffb3cc}
+.cell{position:absolute;width:196px;height:226px;cursor:pointer}
+.cell::before{content:'';position:absolute;left:4px;right:4px;bottom:34px;height:22px;border-radius:50%;background:#ffe3ec}
+.cell img{position:absolute;left:50%;bottom:42px;max-width:176px;max-height:176px;transform:translateX(-50%)}
+.cell.no{cursor:default;animation:none}
+.cell.no img{filter:brightness(0);opacity:.13}
+.cell div{position:absolute;left:-10px;right:-10px;bottom:0;text-align:center;font-size:21px;line-height:34px;white-space:nowrap}
+.cell.big{width:208px;height:340px}.cell.big img{max-width:204px;max-height:280px}
+#fmsg{left:0;width:1200px;top:712px;text-align:center;font-size:40px;line-height:64px}
+#fmsg b{color:#ff3d7f;font-size:1.4em}
+#zoom{background:rgba(93,58,46,.6);z-index:85;cursor:pointer}
+#zoom img{position:absolute;left:350px;top:140px;width:500px;height:500px;object-fit:contain}
+#zoom div{position:absolute;left:0;right:0;top:690px;text-align:center;font-size:68px;line-height:100px;color:#ff3d7f;-webkit-text-stroke:16px #fff;paint-order:stroke fill}
+#gift{left:340px;top:170px;width:520px;height:480px;cursor:pointer}
+#gift .bx{position:absolute;left:75px;top:80px;width:370px;animation:hint .8s infinite}
+#gift.sp .bx{filter:drop-shadow(0 0 22px #ffc53d) drop-shadow(0 0 22px #ffc53d)}
+#gift .fg{position:absolute;left:45px;top:25px;width:430px;height:430px;object-fit:contain;animation:born .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes born{from{transform:scale(0) rotate(-40deg)}}
+#gift.open::before{content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(#fff 20%,#fff3bf 45%,rgba(255,243,191,0) 70%)}
+#endm b{color:#ff3d7f;font-size:1.4em}
+/* あそびを えらぶ */
+#menu{background:rgba(255,240,246,.86)}
+.card{position:absolute;width:520px;height:320px;border-radius:48px;background:#fff;border:8px solid var(--c);box-shadow:0 10px 0 var(--c);cursor:pointer;transition:transform .1s}
+.card:active{transform:translateY(6px) scale(.98)}
+.card>div{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:52px;line-height:72px;white-space:nowrap}
+.card img{position:absolute}
+.dots.s{gap:5px}
+.dots.s .dot{width:23px;height:23px;border-width:3px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="bg" class="a" src="e/omise.webp" alt="">
+  <div id="cust" class="a away"><img src="e/nya_wave.webp" alt="" style="width:100%"></div>
+  <div id="cust2" class="a only ookii"><img src="e/cha_wave.webp" alt="" style="width:100%"></div>
+  <div id="lulu" class="a"><img alt=""></div>
+  <svg id="case" class="a only kuda" width="1200" height="900" viewBox="0 0 1448 1086" style="pointer-events:none"><defs><clipPath id="k"><path d="M28 905C36 780 55 650 92 590Q130 518 185 517H1265Q1325 518 1357 590C1394 650 1410 780 1420 905V1086H28Z"/></clipPath></defs><image href="e/omise.webp" width="1448" height="1086" clip-path="url(#k)"/></svg>
+  <svg id="table" class="a only ichigo ookii awase" width="1200" height="900" viewBox="0 0 1200 900" style="pointer-events:none"><defs><pattern id="gi" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 0H80V80H0Z" fill="#fff5f8"/><path d="M0 0H40V80H0ZM0 0H80V40H0Z" fill="#ffc2d4" opacity=".42"/></pattern></defs><path d="M0 428H1200V900H0Z" fill="url(#gi)"/><path d="M0 428H1200" stroke="#7a3b22" stroke-width="7"/><path d="M0 770H1200V900H0Z" fill="#ff9fbd"/><path d="M0 766H1200V796Q1150 836 1100 796Q1050 836 1000 796Q950 836 900 796Q850 836 800 796Q750 836 700 796Q650 836 600 796Q550 836 500 796Q450 836 400 796Q350 836 300 796Q250 836 200 796Q150 836 100 796Q50 836 0 796Z" fill="#fff" stroke="#e8799c" stroke-width="5"/></svg>
+  <div id="shelf" class="only kuda"></div>
+  <div id="play">
+    <div id="box" class="a only kuda"><img id="boxb" src="e/hako.webp" alt=""><div id="inbox"></div><img id="boxf" src="e/hako.webp" alt=""><img id="boxr" src="e/hako_ribbon.webp" alt=""><div id="badge" class="a">0</div></div>
+    <div id="whole" class="a only ichigo"><img src="e/whole.webp" alt=""><div id="ups"></div><div id="wbadge" class="a">0</div></div>
+    <div id="dish" class="a only ichigo"><img src="e/osara.webp" alt=""><div id="ibs"></div></div>
+    <div id="pl0" class="a plate only ookii awase"><img src="e/osara.webp" alt=""><div class="its"></div></div>
+    <div id="pl1" class="a plate only ookii awase"><img src="e/osara.webp" alt=""><div class="its"></div></div>
+    <div id="pn0" class="a pn only ookii"></div><div id="pn1" class="a pn only ookii"></div>
+    <div id="to" class="a only awase">と</div>
+    <div id="q" class="a only ookii awase"></div>
+    <div id="ans" class="only ookii awase"></div>
+    <div id="same" class="btn pink only ookii" style="left:420px;top:786px;width:360px">おんなじ</div>
+    <div id="bub" class="a only kuda ichigo"><svg width="330" height="236" viewBox="0 0 330 236"><path d="M74 4H288Q326 4 326 42V192Q326 230 288 230H74Q36 230 36 192V164L4 150L36 126V42Q36 4 74 4Z" fill="#fff" stroke="#5d3a2e" stroke-width="5" stroke-linejoin="round"/></svg><div id="bubt"></div></div>
+    <div id="say" class="a only kuda ichigo"><svg width="438" height="130" viewBox="0 0 438 130"><path d="M44 4H356Q396 4 396 44V50L432 62L396 78V84Q396 124 356 124H44Q4 124 4 84V44Q4 4 44 4Z" fill="#fff" stroke="#5d3a2e" stroke-width="5" stroke-linejoin="round"/></svg><div></div></div>
+    <div id="cnt" class="a"></div>
+    <div id="prog" class="a"></div>
+    <div id="home" class="a"><svg viewBox="0 0 64 64" width="64" height="64"><path d="M38 14L20 32L38 50" fill="none" stroke="#ff5c93" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="undo" class="btn gray only kuda ichigo" style="left:150px;top:786px;width:270px">もどす</div>
+    <div id="done" class="btn pink only kuda ichigo" style="left:720px;top:786px;width:330px">できた！</div>
+    <div id="next" class="btn pink" style="left:425px;top:786px;width:350px">つぎへ</div>
+  </div>
+  <div id="start" class="scr">
+    <div class="ttl" style="left:-25px;top:160px;font-size:56px;line-height:80px">ルルちゃんの</div>
+    <div class="ttl" style="left:-25px;top:236px;font-size:94px;line-height:120px">ケーキやさん</div>
+    <div id="go" class="btn pink" style="left:400px;top:770px;width:400px;height:110px;border-radius:55px;font-size:58px;line-height:104px">はじめる</div>
+  </div>
+  <div id="menu" class="scr hide">
+    <div class="ttl" style="left:-130px;top:38px;font-size:80px;line-height:110px">なにして あそぶ？</div>
+    <div id="tofig" class="btn"></div>
+    <div class="card" data-g="kuda" style="left:65px;top:176px;--c:#ff8fb1"><img src="e/hako.webp" alt="" style="left:52px;top:26px;width:236px"><img src="e/short.webp" alt="" style="left:294px;top:108px;width:90px"><img src="e/mont.webp" alt="" style="left:382px;top:108px;width:90px"><img src="e/choco.webp" alt="" style="left:338px;top:22px;width:90px"><div>ください</div></div>
+    <div class="card" data-g="ichigo" style="left:615px;top:176px;--c:#ff8787"><img src="e/whole.webp" alt="" style="left:72px;top:16px;width:250px"><img src="e/ichigo_up.webp" alt="" style="left:135px;top:16px;width:52px"><img src="e/ichigo_up.webp" alt="" style="left:204px;top:16px;width:52px"><img src="e/ichigo_up.webp" alt="" style="left:170px;top:50px;width:52px"><img src="e/ichigo.webp" alt="" style="left:360px;top:92px;width:104px"><div>いちご のせ</div></div>
+    <div class="card" data-g="ookii" style="left:65px;top:530px;--c:#74c0fc"><img src="e/osara.webp" alt="" style="left:24px;top:40px;width:224px"><img src="e/osara.webp" alt="" style="left:256px;top:40px;width:224px"><img src="e/tart.webp" alt="" style="left:62px;top:64px;width:72px"><img src="e/tart.webp" alt="" style="left:138px;top:64px;width:72px"><img src="e/tart.webp" alt="" style="left:100px;top:124px;width:72px"><img src="e/tart.webp" alt="" style="left:294px;top:92px;width:72px"><img src="e/tart.webp" alt="" style="left:370px;top:92px;width:72px"><div>どっちが おおい？</div></div>
+    <div class="card" data-g="awase" style="left:615px;top:530px;--c:#ffc53d"><img src="e/mont.webp" alt="" style="left:26px;top:80px;width:98px"><img src="e/mont.webp" alt="" style="left:122px;top:80px;width:98px"><span style="position:absolute;left:222px;top:78px;width:62px;text-align:center;font-size:56px;line-height:100px;color:#ff3d7f">と</span><img src="e/short.webp" alt="" style="left:284px;top:80px;width:98px"><img src="e/short.webp" alt="" style="left:380px;top:80px;width:98px"><div>あわせて いくつ</div></div>
+  </div>
+  <div id="level" class="scr hide">
+    <div id="lvt" class="ttl" style="top:70px;font-size:80px;line-height:110px"></div>
+    <div id="lvs"></div>
+    <div id="lvback" class="btn gray" style="left:450px;top:782px;width:300px;height:88px;line-height:84px;font-size:42px">もどる</div>
+  </div>
+  <div id="fig" class="scr hide">
+    <div class="ttl" style="top:14px;font-size:68px;line-height:100px">おかしの ショーケース</div>
+    <div id="tabs"></div><div id="fcase" class="a"></div><div id="fmsg" class="a"></div>
+    <div id="figback" class="btn gray" style="left:450px;top:792px;width:300px;height:84px;line-height:80px;font-size:42px">もどる</div>
+  </div>
+  <div id="zoom" class="scr hide"><img alt=""><div></div></div>
+  <div id="end" class="scr" style="background:rgba(255,240,246,.95)">
+    <div id="endt" class="ttl" style="top:70px;font-size:80px;line-height:110px"></div>
+    <div id="endl"><img src="e/l_jump.webp" alt="" style="position:absolute;left:385px;top:190px;width:430px"></div>
+    <div id="gift" class="a"></div>
+    <img src="e/nya_sit.webp" alt="" style="position:absolute;left:70px;top:470px;height:260px">
+    <img src="e/cha_sit.webp" alt="" style="position:absolute;right:70px;top:470px;height:260px;transform:scaleX(-1)">
+    <div id="endm" class="a" style="left:0;width:1200px;top:660px;text-align:center;font-size:48px;line-height:80px"></div>
+    <div id="endb"><div id="again" class="btn pink" style="left:50px;top:772px;width:350px">もういっかい</div>
+    <div id="other" class="btn gray" style="left:425px;top:772px;width:350px">ほかの あそび</div>
+    <div id="tofig2" class="btn" style="left:800px;top:772px;width:350px;background:#f59f00;box-shadow:0 8px 0 #c77700">ショーケース</div></div>
+  </div>
+</div>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rnd = n => Math.floor(Math.random() * n);
+const fit = () => { $('#stage').style.transform = `scale(${Math.min(innerWidth / 1200, innerHeight / 900)})`; };
+addEventListener('resize', fit); fit();
+
+// ─────────────── ケーキと お客さん ───────────────
+// x・y は たなの はじめの 場所（y は ケーキの 下）
+const CAKE = {
+  short: { name: 'ショートケーキ', x: 112, y: 592 }, mont: { name: 'モンブラン', x: 612, y: 592 },
+  choco: { name: 'チョコケーキ', x: 112, y: 738 }, tart: { name: 'いちごタルト', x: 612, y: 738 }
+};
+const CATS = ['nya_wave', 'cha_wave'];
+const PER = 5, ROUNDS = 5; // たなに ならぶ 数、1回に くる お客さん
+// ルルちゃんの ポーズ：[はば, 高さ, 体の まん中, 足の 下]（絵の 中の 場所）
+const POSE = { l_stand: [286, 474, 143, 472], l_wave: [323, 473, 180, 471], l_douzo: [287, 475, 143, 473], l_point: [302, 475, 159, 473], l_jump: [395, 457, 202, 455] };
+function pose(p) {
+  const [w, , cx, ft] = POSE[p], [X, Y, s] = G.mode === 'ookii' ? [600, 545, .75] : [1034, 548, .9], e = $('#lulu'), im = e.firstChild;
+  im.src = `e/${p}.webp`; im.style.width = w * s + 'px'; e.style.left = X - cx * s + 'px'; e.style.top = Y - ft * s + 'px';
+}
+
+// ─────────────── 音（声は 歌が できたら say() に 入れる） ───────────────
+let AC;
+function unlock() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { } }
+function tone(f, t = 0, d = .18, type = 'sine', v = .22, to) {
+  if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime + t;
+  o.type = type; o.frequency.setValueAtTime(f, n); if (to) o.frequency.exponentialRampToValueAtTime(to, n + d);
+  g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(v, n + .012); g.gain.exponentialRampToValueAtTime(.0001, n + d);
+  o.connect(g).connect(AC.destination); o.start(n); o.stop(n + d + .02);
+}
+const SCALE = [523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319];
+const SFX = {
+  pop: n => { tone(SCALE[n - 1] || 523, 0, .24, 'triangle', .3); tone((SCALE[n - 1] || 523) * 2, 0, .1, 'sine', .08); },
+  back: () => tone(420, 0, .18, 'sine', .2, 240), no: () => { tone(260, 0, .12, 'triangle', .18); tone(220, .13, .16, 'triangle', .18); },
+  tap: () => tone(700, 0, .08, 'sine', .15), bell: () => { tone(1319, 0, .5, 'sine', .16); tone(1047, .16, .6, 'sine', .16); },
+  win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .1, .35, 'triangle', .22))
+};
+
+// ─────────────── ゲーム ───────────────
+const G = { mode: 'kuda', lv: 1, want: {}, tok: 0, busy: true, round: 0, kind: 'short', n: 1, put: [], last: 0, miss: 0, touched: 0 };
+const alive = t => t === G.tok;
+
+function buildShelf() {
+  $('#shelf').innerHTML = Object.entries(CAKE).map(([k, c]) => Array.from({ length: PER }, (_, i) =>
+    `<div class="cake" data-k="${k}" style="left:${c.x + i * 97}px;top:${c.y - 98}px"><img src="e/${k}.webp" alt=""></div>`).join('')).join('');
+}
+const inX = i => 175 + (i - 2) * 57 - 29; // 箱の中の 場所
+// 箱の中の ならび：★は 1れつ、★★は しゅるいごとに 2れつ、★★★は 5こで うしろの 1れつ
+function slots() {
+  const c = {}, ks = Object.keys(G.want);
+  return G.put.map((p, i) => {
+    if (G.lv === 1) return { p, r: 0, c: i };
+    if (G.lv === 3) return { p, r: i < 5 ? 1 : 0, c: i % 5 };
+    c[p.k] = (c[p.k] || 0) + 1; return { p, r: p.k === ks[0] ? 1 : 0, c: c[p.k] - 1 };
+  });
+}
+const RY = 48; // うしろの れつの 高さ
+function drawBox() {
+  $('#inbox').innerHTML = slots().sort((a, b) => b.r - a.r || a.c - b.c).map(s => `<img src="e/${s.p.k}.webp" style="left:${inX(s.c)}px;bottom:${290 - 214 + s.r * RY}px" alt="">`).join('');
+  $('#badge').textContent = G.lv === 1 ? G.put.length : '？'; // ★★からは、自分で 数える
+}
+const popEl = e => { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); };
+function dots(have) { // have：箱に 入っている 数（まちがえたときだけ くらべて 見せる）
+  const m = have == null ? G.n : Math.max(G.n, have);
+  return `<div class="dots${m > 5 ? ' s' : ''}">${Array.from({ length: m }, (_, i) => `<i class="dot${have == null ? '' : i >= G.n ? ' over' : i >= have ? ' off' : ''}"></i>`).join('')}</div>`;
+}
+function order(top, have) { // お客さんの ふきだし
+  const ich = G.mode === 'ichigo', L3 = G.lv === 3, d = G.lv === 1 || have != null;
+  if (!ich && G.lv === 2) {
+    $('#bubt').innerHTML = (top || '') + Object.keys(G.want).map(k => `<div class="o2"><img src="e/${k}.webp" alt=""><b>${G.want[k]}</b>こ</div>`).join('') + (top ? '' : '<div style="font-size:34px;line-height:52px">ください！</div>'); return;
+  }
+  const [name, img, ask] = ich ? ['いちごを', 'ichigo', L3 ? 'してね！' : 'のせてね！'] : [L3 ? 'ぜんぶで' : CAKE[G.kind].name, G.kind, 'ください！'];
+  $('#bubt').innerHTML = `${top || name}<div class="o"><img src="e/${img}.webp" alt=""><b>${G.n}</b>こ${ich && L3 ? 'に' : ''}</div>${d ? dots(have) : '<div style="height:14px"></div>'}<div style="font-size:${d ? 30 : 38}px;line-height:40px">${ask}</div>`;
+}
+const say = t => { // ながい ことばは、ふきだしに おさまる 大きさに する
+  const d = $('#say div'); $('#say').classList.toggle('hide', !t); d.textContent = t || ''; d.style.fontSize = '';
+  if (t) { d.style.width = 'auto'; d.style.fontSize = Math.min(48, Math.floor(48 * 364 / d.offsetWidth)) + 'px'; d.style.width = ''; }
+};
+function prog() {
+  $('#prog').innerHTML = Array.from({ length: ROUNDS }, (_, i) => `<i class="${i === G.round ? 'now' : ''}">${i < G.round ? `<img src="e/${MODE[G.mode].icon}.webp" alt="">` : ''}</i>`).join('');
+}
+function ui(m) { // order：えらぶ、wait：見ているだけ、next：つぎへ
+  $('#undo').classList.toggle('hide', m === 'next'); $('#done').classList.toggle('hide', m === 'next'); $('#next').classList.toggle('hide', m !== 'next');
+  $('#undo').textContent = G.mode === 'ichigo' && G.lv === 3 ? 'へらす' : 'もどす';
+  $('#undo').style.opacity = $('#done').style.opacity = m === 'order' ? 1 : .45;
+}
+
+// どの あそびも、はじめは ここから
+function newRound() {
+  const t = ++G.tok; G.busy = true; G.put = []; G.miss = 0; G.over = ''; prog(); ui('wait'); say('');
+  $$('.cf').forEach(e => e.classList.add('hide')); // まえの 紙ふぶきは かくす
+  MODE[G.mode].round(t);
+}
+// お客さんが 入ってくる
+async function come(t) {
+  const c = $('#cust'); c.className = 'a away'; c.firstChild.src = `e/${CATS[G.round % 2]}.webp`;
+  await sleep(350); if (!alive(t)) return false;
+  c.classList.remove('away'); SFX.bell(); return true;
+}
+const ready = () => { ui('order'); G.busy = false; G.touched = Date.now(); };
+
+const KUDA2 = [[3, 4], [4, 5], [5, 6], [6, 7], [7, 8]], KUDA3 = [[4, 5], [5, 7], [6, 8], [7, 9], [8, 10]]; // ★★・★★★の ぜんぶの 数
+async function kudaRound(t) {
+  const ks = Object.keys(CAKE).filter(k => k !== G.kind); G.kind = ks[rnd(ks.length)];
+  if (G.lv === 1) {
+    const max = G.round < 2 ? 3 : 5; do { G.n = 1 + rnd(max); } while (G.n === G.last); // はじめの 2人は 3こまで
+    G.want = { [G.kind]: G.n };
+  } else if (G.lv === 2) { // 2しゅるい
+    const k2 = pick(Object.keys(CAKE).filter(k => k !== G.kind)); let a;
+    do { G.n = span(KUDA2[G.round]); a = 1 + rnd(G.n - 1); } while (G.n === G.last || a > 5 || G.n - a > 5);
+    G.want = { [G.kind]: a, [k2]: G.n - a };
+  } else { // もう はいっている 箱に たす
+    let d; do { G.n = span(KUDA3[G.round]); d = span(G.round < 2 ? [1, 2] : [2, 4]); } while (G.n === G.last || G.n - d < 1);
+    G.want = { [G.kind]: G.n }; G.m = G.n - d; G.put = Array.from({ length: G.m }, () => ({ k: G.kind, pre: 1 }));
+  }
+  G.last = G.n; buildShelf(); drawBox(); pose('l_wave');
+  $('#cnt').textContent = ''; $('#bub').classList.add('hide');
+  const b = $('#box'); b.style.transition = 'none'; b.style.transform = b.style.opacity = ''; void b.offsetWidth; b.style.transition = '';
+  $('#boxr').classList.add('hide'); $('#boxb').classList.remove('hide'); $('#boxf').classList.remove('hide'); $('#inbox').classList.remove('hide'); $('#badge').classList.remove('hide');
+  if (!await come(t)) return; say('いらっしゃいませ！');
+  await sleep(1300); if (!alive(t)) return;
+  say(''); pose('l_stand'); order(); $('#bub').classList.remove('hide'); ready();
+}
+
+async function put(el) {
+  const t = G.tok; G.touched = Date.now();
+  const k = el.dataset.k;
+  if (!G.want[k]) { // ちがう ケーキ：ほしい ケーキを ゆらして 教える
+    SFX.no(); kick(el, 'no'); hint(); return;
+  }
+  if (G.put.length >= 10) { SFX.no(); return; }
+  const i = G.put.length; G.put.push({ k, el }); el.classList.add('gone'); SFX.pop(i + 1); const { r, c } = slots()[i];
+  const f = document.createElement('img'); f.className = 'fly'; f.src = `e/${k}.webp`;
+  f.style.left = el.offsetLeft + 'px'; f.style.top = el.offsetTop + 6 + 'px'; $('#play').appendChild(f);
+  const dx = 590 + inX(c) - 17 - el.offsetLeft, dy = 142 + 214 - 92 - r * RY - (el.offsetTop + 6);
+  const go = [{ transform: 'none' }, { transform: `translate(${dx * .55}px,${dy - 70}px) scale(.95)`, offset: .55 }, { transform: `translate(${dx}px,${dy + 14}px) scale(.64)` }];
+  f.animate(go, { duration: 380, easing: 'ease-out', fill: 'forwards' });
+  await sleep(370); f.remove(); if (!alive(t)) return;
+  drawBox(); popEl($('#badge'));
+}
+const kick = (e, c) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
+const has = k => G.put.filter(p => p.k === k).length;
+const hint = () => Object.keys(G.want).filter(k => has(k) < G.want[k]).forEach(k => $$(`.cake[data-k=${k}]:not(.gone)`).forEach(e => kick(e, 'hint')));
+
+async function countUp(t) { // 箱の ケーキ・いちごを 1こずつ 数える
+  const bd = G.mode === 'ichigo' ? $('#wbadge') : $('#badge'), its = () => G.mode === 'ichigo' ? $$('#ups .up') : $$('#inbox img');
+  for (let i = 0; i < G.put.length; i++) {
+    const im = its()[i]; if (im) kick(im, 'on'); SFX.pop(i + 1); $('#cnt').textContent = i + 1; popEl(bd); bd.textContent = i + 1;
+    await sleep(620); if (!alive(t)) return false;
+  }
+  return true;
+}
+async function check() {
+  if (!G.put.length) { SFX.no(); kick($('#bub'), 'no'); hint(); return; }
+  const t = G.tok; G.busy = true; ui('wait'); await sleep(400); if (!alive(t)) return; if (G.mode === 'kuda') drawBox();
+  if (!await countUp(t)) return;
+  const have = G.put.length; $('#cnt').textContent = '';
+  const bad = G.mode === 'kuda' && G.lv === 2 && Object.keys(G.want).find(k => has(k) !== G.want[k]);
+  if (bad) { // 2しゅるいの どちらかが ちがう
+    const d = G.want[bad] - has(bad); G.miss++; SFX.no(); G.over = d < 0 ? bad : '';
+    order(`<div class="ms"><img src="e/${bad}.webp" alt="">${d > 0 ? `あと ${d}こ ほしいな` : `${-d}こ おおいよ`}</div>`); kick($('#bub'), 'no');
+    await sleep(900); if (!alive(t)) return; ready(); if (d < 0) popEl($('#undo')); return;
+  }
+  if (have !== G.n) {
+    G.miss++; SFX.no();
+    order(have < G.n ? `あと ${G.n - have}こ ほしいな` : `${have - G.n}こ おおいよ`, have); kick($('#bub'), 'no');
+    await sleep(900); if (!alive(t)) return; ready(); if (have > G.n) popEl($('#undo')); return;
+  }
+  if (G.mode === 'ichigo') return ichigoWin(t);
+  $('#bub').classList.add('hide'); $('#inbox').classList.add('hide'); $('#boxb').classList.add('hide'); $('#boxf').classList.add('hide'); $('#badge').classList.add('hide'); $('#boxr').classList.remove('hide');
+  pose('l_douzo'); say(`${G.lv > 1 ? 'ぜんぶで ' : ''}${G.n}こ、どうぞ！`); SFX.bell();
+  await sleep(1500); if (!alive(t)) return;
+  $('#box').style.transform = 'translate(-610px,96px) scale(.42)';
+  await sleep(950); if (!alive(t)) return;
+  say(''); pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain();
+  const w = Object.values(G.want);
+  $('#bubt').innerHTML = G.lv > 1 ? `<div class="m">ありがとう！</div><div class="eq">${G.lv === 2 ? `${w[0]} ＋ ${w[1]}` : `${G.m} ＋ ${G.n - G.m}`} ＝ ${G.n}</div>` : `<div class="m">ありがとう！</div><div style="font-size:30px;line-height:50px">${CAKE[G.kind].name}</div><div style="font-size:60px;line-height:66px;color:#ff3d7f">${G.n}こ</div>`; $('#bub').classList.remove('hide');
+  clear(t);
+}
+async function clear(t) { // 1かい できた
+  G.round++; prog(); await sleep(1100); if (!alive(t)) return; ui('next'); G.busy = false;
+}
+// ─────────────── いちご のせ ───────────────
+const OOK3 = [[3, 5], [4, 6], [4, 8], [5, 9], [6, 10]];
+const STEP = [[1, 3], [2, 5], [3, 5], [5, 8], [6, 10]]; // 1かいごとの 数の はんい（だんだん 大きく）
+const ICHI = [[4, 6], [5, 7], [6, 8], [7, 9], [8, 10]];
+const span = ([a, b]) => a + rnd(b - a + 1);
+const pick = a => a[rnd(a.length)];
+async function ichigoRound(t) {
+  if (!G.round) G.sg = rnd(2); // ★★★：ふやす・へらすを じゅんばんに
+  do { G.n = span((G.lv === 1 ? STEP : ICHI)[G.round]); } while (G.n === G.last);
+  if (G.lv === 3) {
+    const up = (G.round + G.sg) % 2, d = span(G.round < 2 ? [1, 2] : [2, 3]); if (!up && G.n + d > 10) G.n = 10 - d;
+    G.m = up ? G.n - d : G.n + d; G.put = Array.from({ length: G.m }, () => ({}));
+  }
+  G.last = G.n;
+  $('#ibs').innerHTML = Array.from({ length: 12 }, (_, i) => `<img class="ib" src="e/ichigo.webp" alt="" style="left:${48 + i % 4 * 71}px;top:${42 + (i >> 2) * 62}px">`).join('');
+  drawUps(); $('#bub').classList.add('hide'); $('#cnt').textContent = ''; pose('l_wave');
+  if (!await come(t)) return; say('いらっしゃいませ！');
+  await sleep(1300); if (!alive(t)) return;
+  say(''); pose('l_stand'); order(); $('#bub').classList.remove('hide'); ready();
+}
+// ケーキの 上の いちごの 場所（まるく ならべる。5こまでは 大きめ）
+const upAt = (i, n) => { const a = (i / n - .25) * Math.PI * 2, b = n <= 5; return { w: b ? 17.5 : 14, x: 50 + (n === 1 ? 0 : (b ? 22 : 25.5) * Math.cos(a)), y: (n === 1 ? 44 : 41.5 + (b ? 11 : 13.5) * Math.sin(a)) }; };
+function drawUps() {
+  const b = $('#ups'), n = G.put.length;
+  while (b.childElementCount > n) b.lastChild.remove();
+  while (b.childElementCount < n) { const d = document.createElement('div'); d.className = 'up'; d.innerHTML = '<img src="e/ichigo_up.webp" alt="">'; b.appendChild(d); }
+  [...b.children].forEach((d, i) => { const p = upAt(i, n); d.style.cssText = `left:${p.x}%;top:${p.y / 100 * $('#whole').offsetHeight}px;width:${p.w}%;z-index:${Math.round(p.y)}`; });
+  $('#wbadge').textContent = G.lv === 1 ? n : '？';
+}
+async function putIchigo(e) {
+  const t = G.tok; G.touched = Date.now();
+  if (G.put.length >= 10) { SFX.no(); return; }
+  const el = e.target.classList.contains('ib') && !e.target.classList.contains('gone') ? e.target : $('#dish .ib:not(.gone)'), n = G.put.push({ el }), p = upAt(n - 1, n), W = $('#whole');
+  el.classList.add('gone'); SFX.pop(n);
+  const f = document.createElement('img'); f.className = 'fly'; f.src = 'e/ichigo.webp'; f.style.width = '66px';
+  const x0 = $('#dish').offsetLeft + el.offsetLeft, y0 = $('#dish').offsetTop + el.offsetTop, w = W.offsetWidth * p.w / 100;
+  f.style.left = x0 + 'px'; f.style.top = y0 + 'px'; $('#play').appendChild(f);
+  const dx = W.offsetLeft + W.offsetWidth * p.x / 100 - 33 - x0, dy = W.offsetTop + W.offsetHeight * p.y / 100 - w * .75 - 33 - y0;
+  // とんでいる あいだに くるっと さかさまに なる
+  f.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px,${dy - 90}px) rotate(-110deg) scale(1.1)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(-221deg) scale(${w * .75 / 66})` }], { duration: 400, easing: 'ease-out', fill: 'forwards' });
+  await sleep(390); f.remove(); if (!alive(t)) return;
+  drawUps(); popEl($('#wbadge'));
+}
+async function ichigoWin(t) {
+  $('#bub').classList.add('hide'); pose('l_jump'); say(`${G.n}こ、できた！`); kick($('#lulu'), 'hop'); SFX.win(); rain();
+  await sleep(1500); if (!alive(t)) return;
+  say(''); kick($('#cust'), 'hop'); SFX.bell();
+  if (G.lv === 3) $('#bubt').innerHTML = `<div class="m">ありがとう！</div><div class="eq">${G.m} ${G.m < G.n ? '＋' : '−'} ${Math.abs(G.n - G.m)} ＝ ${G.n}</div>`;
+  else $('#bubt').innerHTML = `<div class="m" style="padding-top:34px">おいしそう！</div><div class="m" style="padding-top:8px">ありがとう！</div>`; $('#bub').classList.remove('hide');
+  clear(t);
+}
+
+// ─────────────── おさら 2まいの あそび ───────────────
+const ROW = [, [[1]], [[2]], [[1, 2], [2, 1]], [[2, 2]], [[2, 3], [3, 2]], [[3, 3]], [[3, 4], [4, 3]], [[4, 4], [3, 2, 3]], [[3, 3, 3]], [[3, 4, 3]]];
+function fillPlate(i, kind, n, big) { // おさらの まん中に ならべる（big：2まいとも 5こまでの ときは 大きく）
+  const rows = pick(ROW[n]), w = big ? 112 : 80, gx = big ? 116 : 84, gy = big ? 112 : rows.length > 2 ? 78 : 92;
+  $(`#pl${i} .its`).innerHTML = rows.flatMap((m, y) => Array.from({ length: m }, (_, x) =>
+    `<div class="it" style="width:${w}px;height:${w}px;left:${220 - w / 2 + (x - (m - 1) / 2) * gx + rnd(7) - 3}px;top:${160 - w / 2 + (y - (rows.length - 1) / 2) * gy + rnd(5) - 2}px"><img src="e/${kind}.webp" alt=""></div>`)).join('');
+  $(`#pl${i}`).classList.remove('win');
+}
+function scatter(i, kind, n, big) { // ★★：ばらばらに おく。大きさも かえて、見ただけでは わからないように
+  const w = big ? 84 : 60, C = (big ? [3, 4, 3] : [4, 5, 4]).flatMap((m, y) => Array.from({ length: m }, (_, x) => [220 + (x - (m - 1) / 2) * (big ? 92 : 72), 160 + (y - 1) * (big ? 78 : 68)]));
+  while (C.length > n) C.splice(rnd(C.length), 1);
+  $(`#pl${i} .its`).innerHTML = C.map(([x, y]) => `<div class="it" style="width:${w}px;height:${w}px;left:${x - w / 2 + rnd(9) - 4}px;top:${y - w / 2 + rnd(9) - 4}px"><img src="e/${kind}.webp" alt=""></div>`).join(''); $(`#pl${i}`).classList.remove('win');
+}
+const its = i => $$(`#pl${i} .it`);
+const q = h => { $('#q').innerHTML = h; };
+
+// ─────────────── どっちが おおい？ ───────────────
+async function ookiiRound(t) {
+  const L3 = G.lv === 3, [a, b] = (G.lv === 1 ? STEP : L3 ? OOK3 : ICHI)[G.round]; if (!G.round) G.eq = L3 ? -1 : 2 + rnd(3); // 1かいだけ「おんなじ」（★★★は なし）
+  G.ask = 1; $('#ans').innerHTML = '';
+  let x, y; if (G.lv > 1) do { x = span([a, b]); y = G.round === G.eq ? x : x + pick(L3 && G.round > 1 ? [-4, -3, -2, 2, 3, 4] : [-2, -1, 1, 2]); } while (y < 1 || y > 10 || x + ',' + y === G.last);
+  else do { x = span([a, b]); y = G.round === G.eq ? x : span([a, b]); } while (G.round !== G.eq && (Math.abs(x - y) < (G.round < 2 ? 2 : 1)) || x + ',' + y === G.last); G.last = x + ',' + y;
+  G.ns = [x, y]; const k = pick(Object.keys(CAKE)), k1 = G.lv > 1 ? pick(Object.keys(CAKE).filter(e => e !== k)) : G.round < 2 ? k : pick(Object.keys(CAKE)); G.ks = [k, k1];
+  if (G.lv === 2) { const s = x === y ? rnd(2) : +(x > y); scatter(0, k, x, !s); scatter(1, k1, y, s); } // すくない ほうを 大きく
+  else { fillPlate(0, k, x, Math.max(x, y) < 6); fillPlate(1, k1, y, Math.max(x, y) < 6); }
+  $('#pn0').textContent = $('#pn1').textContent = ''; $('#cust').className = 'a'; $('#cust').firstChild.src = 'e/nya_wave.webp'; $('#same').classList.toggle('hide', L3);
+  pose('l_stand'); q('どっちが おおい？'); SFX.bell();
+  await sleep(500); if (!alive(t)) return; ready();
+}
+async function ookiiPick(c) { // c：0 ひだり、1 みぎ、2 おんなじ
+  if (G.busy || G.ask === 2) return; const t = G.tok, [x, y] = G.ns, ok = c === (x === y ? 2 : x > y ? 0 : 1); G.busy = true; SFX.tap();
+  if (ok) q('せいかい！'); else { SFX.no(); kick(c === 2 ? $('#same') : $(`#pl${c}`), 'no'); q('かぞえて みよう'); G.miss++; }
+  await sleep(500); if (!alive(t)) return;
+  if (ok && G.lv === 3) { // つぎは「なんこ おおい？」
+    G.ask = 2; $('#pn0').textContent = $('#pn1').textContent = ''; askDiff(); choices(Math.abs(x - y)); ready(); return;
+  }
+  const L = [its(0), its(1)]; // りょうほう いっしょに 1こずつ 数える → さきに なくなった ほうが すくない
+  for (let i = 0; i < Math.max(x, y); i++) {
+    SFX.pop(i + 1); L.forEach((l, k) => { if (l[i]) { kick(l[i], 'on'); $(`#pn${k}`).textContent = i + 1; } });
+    await sleep(440); if (!alive(t)) return;
+  }
+  if (!ok) { q('どっちが おおい？'); G.busy = false; G.touched = Date.now(); return; }
+  q(x === y ? `どっちも <b>${x}</b>こ。おんなじ！` : `<b>${Math.max(x, y)}</b>この ほうが おおい！`);
+  if (x >= y) { $('#pl0').classList.add('win'); kick($('#cust'), 'hop'); } if (y >= x) { $('#pl1').classList.add('win'); kick($('#cust2'), 'hop'); }
+  $('#same').classList.add('hide'); pose('l_jump'); kick($('#lulu'), 'hop'); SFX.win(); rain(); clear(t);
+}
+
+const askDiff = () => q(`<span style="font-size:42px">${CAKE[G.ks[G.ns[0] > G.ns[1] ? 0 : 1]].name}が なんこ おおい？</span>`);
+async function pairs(t, ms) { // 1こずつ ペアに して、のこった ぶんが「おおい」
+  $$('.plate .it').forEach(e => { e.classList.remove('dim'); e.querySelector('b')?.remove(); });
+  const [x, y] = G.ns, m = Math.min(x, y), L = [its(0), its(1)];
+  for (let i = 0; i < m; i++) { L.forEach(l => l[i].classList.add('dim')); SFX.tap(); await sleep(ms); if (!alive(t)) return false; }
+  const e = L[x > y ? 0 : 1].slice(m); for (let i = 0; i < e.length; i++) { num(e[i], i + 1); SFX.pop(i + 1); await sleep(ms * 1.6); if (!alive(t)) return false; } return true;
+}
+async function diffPick(b) {
+  if (G.busy || b.classList.contains('ng')) return; const t = G.tok, [x, y] = G.ns, d = Math.abs(x - y); G.busy = true; SFX.tap();
+  if (+b.dataset.v !== d) {
+    G.miss++; SFX.no(); kick(b, 'no'); b.classList.add('ng'); q('くらべて みよう'); await sleep(500); if (!alive(t)) return;
+    if (!await pairs(t, 300)) return; askDiff(); G.busy = false; G.touched = Date.now(); return;
+  }
+  SFX.bell(); q('せいかい！'); await sleep(500); if (!alive(t)) return; if (!await pairs(t, 220)) return;
+  $('#ans').innerHTML = ''; $('#pn0').textContent = x; $('#pn1').textContent = y; q(`<b>${d}</b>こ おおい！　${Math.max(x, y)} − ${Math.min(x, y)} ＝ <b>${d}</b>`);
+  ['#cust', '#cust2', '#lulu'].forEach(e => kick($(e), 'hop')); pose('l_jump'); SFX.win(); rain(); clear(t);
+}
+
+// ─────────────── あわせて いくつ ───────────────
+const SUM = [[3, 4], [3, 5], [4, 6], [5, 8], [7, 10]];
+const num = (e, n) => { if (!e.querySelector('b')) e.insertAdjacentHTML('beforeend', `<b>${n}</b>`); kick(e, 'on'); };
+const SUM2 = [[4, 5], [5, 7], [6, 8], [7, 9], [8, 10]];
+const choices = n => { // こたえは 3つから えらぶ（ちかい 数と いっしょに）
+  const c = new Set([n]); while (c.size < 3) { const v = n + pick([-2, -1, 1, 2]); if (v > 0 && v < 11) c.add(v); }
+  $('#ans').innerHTML = [...c].sort((a, b) => a - b).map((v, i) => `<div class="btn pink" data-v="${v}" style="left:${260 + i * 240}px">${v}</div>`).join('');
+};
+// G.n：こたえ、G.ns：★・★★は [ひだり, みぎ]、★★★は [はじめの 数, たべた 数]
+async function awaseRound(t) {
+  const L3 = G.lv === 3; let a;
+  do { a = span((G.lv === 1 ? SUM : SUM2)[G.round]); } while (a === G.last); G.last = a;
+  const k0 = pick(Object.keys(CAKE)), k1 = pick(Object.keys(CAKE).filter(k => k !== k0)); G.ks = [k0, k1];
+  const y = G.lv === 1 ? 1 + rnd(a - 1) : span(G.round < 2 ? [1, 2] : [2, 4]);
+  G.ns = L3 ? [a, y] : [a - y, y]; G.n = L3 ? a - y : a; const big = L3 ? a < 6 : Math.max(a - y, y) < 6;
+  $('#stage').classList.toggle('one', L3); $('#pl1').classList.remove('boxed'); $('.hid')?.remove();
+  fillPlate(0, k0, G.ns[0], big); fillPlate(1, k1, y, big);
+  if (G.lv === 2) { $('#pl1').classList.add('boxed'); $('#pl1').insertAdjacentHTML('beforeend', `<div class="hid"><img src="e/hako_ribbon.webp" alt=""><b>${y}</b></div>`); }
+  $('#to').textContent = 'と'; $('#ans').innerHTML = ''; pose('l_wave'); q(''); $('#q').classList.add('hide');
+  if (!await come(t)) return; await sleep(600); if (!alive(t)) return;
+  pose('l_stand'); $('#q').classList.remove('hide'); askAwase(); choices(G.n); ready();
+}
+function askAwase() {
+  const [x, y] = G.ns, [a, b] = G.ks.map(k => CAKE[k].name);
+  q(G.lv === 3 ? `${a} <b>${x}</b>こ。<b>${y}</b>こ たべたら<div class="big">のこりは なんこ？</div>` : `${a} <b>${x}</b>こと ${G.lv === 2 ? 'はこに' : b} <b>${y}</b>こ<div class="big">あわせて なんこ？</div>`);
+}
+const eat = (e, on) => { e.classList.toggle('ate', on); e.querySelector('img').src = `e/${G.ks[0]}${on ? '2' : ''}.webp`; };
+async function reveal(t, ms) { // こたえを 数えて 見せる
+  if (G.lv < 3) {
+    if ($('.hid')) { $('.hid').remove(); $('#pl1').classList.remove('boxed'); SFX.bell(); await sleep(400); if (!alive(t)) return false; } // 箱を あける
+    return countAll(t, ms);
+  }
+  const L = its(0), n = G.n; $$('.plate .it b').forEach(b => b.remove()); L.forEach(e => eat(e, false));
+  for (let i = L.length - 1; i >= n; i--) { eat(L[i], true); SFX.back(); await sleep(ms); if (!alive(t)) return false; }
+  for (let i = 0; i < n; i++) { num(L[i], i + 1); SFX.pop(i + 1); await sleep(ms); if (!alive(t)) return false; } return true;
+}
+async function countAll(t, ms) { // 2まいの おさらを つづけて 数える
+  $$('.plate .it b').forEach(b => b.remove());
+  const a = [...its(0), ...its(1)]; for (let i = 0; i < a.length; i++) { num(a[i], i + 1); SFX.pop(i + 1); await sleep(ms); if (!alive(t)) return false; } return true;
+}
+async function awasePick(b) {
+  if (G.busy || b.classList.contains('ng')) return; const t = G.tok; G.busy = true; SFX.tap();
+  if (+b.dataset.v !== G.n) {
+    G.miss++; SFX.no(); kick(b, 'no'); b.classList.add('ng'); await sleep(500); if (!alive(t)) return;
+    q('<div class="big" style="line-height:140px">かぞえて みよう</div>'); if (!await reveal(t, 560)) return;
+    askAwase(); G.busy = false; G.touched = Date.now(); return;
+  }
+  SFX.bell(); q('<div class="big" style="line-height:140px">せいかい！</div>'); await sleep(600); if (!alive(t)) return;
+  if (!await reveal(t, 400)) return;
+  $('#to').textContent = '＋'; $('#ans').innerHTML = '';
+  q(`<div style="font-size:74px;line-height:86px">${G.ns[0]} ${G.lv === 3 ? '−' : '＋'} ${G.ns[1]} ＝ <b style="font-size:1em">${G.n}</b></div><div style="font-size:36px;line-height:52px">${G.lv === 3 ? 'のこりは' : 'あわせて'} ${G.n}こ！</div>`);
+  pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain(); clear(t);
+}
+
+// ─────────────── あそびの 一覧（ふやすときは ここと #menu に 足す） ───────────────
+// idle：しばらく さわらないときの ヒント
+const basketIdle = h => () => { if (G.put.length < G.n) h(); else if (G.put.length > G.n) popEl($('#undo')); else if (G.put.length === G.n) popEl($('#done')); };
+const MODE = {
+  kuda: { name: 'ください', icon: 'hako_ribbon', end: '5にんに とどけたよ！', round: kudaRound, idle: basketIdle(hint) },
+  ichigo: { name: 'いちご のせ', icon: 'ichigo', end: 'ケーキが 5こ できたよ！', round: ichigoRound, idle: basketIdle(() => kick($('#dish'), 'hint')) },
+  ookii: { name: 'どっちが おおい？', icon: 'tart', end: '5かい できたよ！', round: ookiiRound, idle: () => { kick($('#pl0'), 'hint'); kick($('#pl1'), 'hint'); } },
+  awase: { name: 'あわせて いくつ', icon: 'mont', end: '5かい できたよ！', round: awaseRound, idle: () => [...its(0), ...its(1)].forEach(e => kick(e, 'on')) }
+};
+function rain() {
+  const c = ['#ff5c93', '#ffd43b', '#74c0fc', '#8ce99a', '#b197fc'];
+  for (let i = 0; i < 36; i++) { const e = document.createElement('i'); e.className = 'cf'; e.style.cssText = `left:${rnd(1180)}px;background:${c[i % 5]};animation-delay:${Math.random() * .7}s;--x:${rnd(160) - 80}px`; $('#stage').appendChild(e); setTimeout(() => e.remove(), 3300); }
+}
+// しばらく さわらないときは、ほしい ケーキを ゆらす
+setInterval(() => { if (!G.busy && $('#next').classList.contains('hide') && Date.now() - G.touched > 12000) { G.touched = Date.now(); MODE[G.mode].idle(); } }, 1000);
+
+// ─────────────── ★を えらぶ 画面 ───────────────
+const star = on => `<svg viewBox="0 0 40 40"><path d="M20 4l4.9 10.4 11.4 1.5-8.4 7.8 2.2 11.3L20 29.4 9.9 35l2.2-11.3-8.4-7.8 11.4-1.5z" fill="${on ? '#ffd43b' : '#fff'}" stroke="${on ? '#f08c00' : '#e3c7cf'}" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
+const im = (n, l, t, w) => `<img src="e/${n}.webp" alt="" style="left:${l}px;top:${t}px;width:${w}px">`, tx = (s, l, t, z) => `<span style="left:${l}px;top:${t}px;font-size:${z}px;line-height:1.2;color:#ff3d7f;white-space:nowrap">${s}</span>`;
+const LV = { // ことばと 小さな 絵
+  kuda: [['1しゅるい', im('short', 40, 60, 100) + tx('3こ', 160, 60, 80)], ['2しゅるい', im('short', 50, 4, 84) + tx('2こ', 160, 8, 62) + im('mont', 50, 104, 84) + tx('3こ', 160, 108, 62)], ['あと なんこ？', im('hako', 24, 30, 180) + tx('？', 220, 50, 90)]],
+  ichigo: [['●を みて', im('ichigo', 46, 50, 100) + tx('●●●', 160, 70, 46)], ['すうじだけ', im('ichigo', 46, 50, 100) + tx('8こ', 160, 50, 86)], ['ふやす・へらす', im('whole', 60, 0, 200) + tx('＋ −', 98, 120, 70)]],
+  ookii: [['ならべて', im('osara', 6, 50, 152) + im('osara', 162, 50, 152) + im('tart', 30, 76, 50) + im('tart', 84, 76, 50) + im('tart', 212, 76, 50)], ['ばらばら', im('osara', 6, 50, 152) + im('osara', 162, 50, 152) + im('short', 28, 62, 54) + im('short', 84, 88, 54) + im('mont', 190, 66, 34) + im('mont', 238, 70, 34) + im('mont', 212, 102, 34) + im('mont', 258, 104, 34)], ['なんこ おおい？', im('short', 60, 24, 64) + im('short', 130, 24, 64) + im('short', 200, 24, 64) + im('mont', 60, 108, 64) + tx('？', 160, 94, 72)]],
+  awase: [['みて かぞえる', im('mont', 20, 60, 84) + tx('と', 116, 66, 52) + im('short', 180, 60, 84)], ['はこの なか', im('mont', 20, 60, 84) + tx('と', 108, 66, 52) + im('hako_ribbon', 160, 40, 140)], ['のこりは？', im('mont2', 60, 40, 120) + tx('−', 190, 50, 84)]]
+};
+function drawLevel(m) {
+  $('#lvt').textContent = MODE[m].name;
+  $('#lvs').innerHTML = LV[m].map(([n, p], i) => `<div class="lv" data-g="${m}" data-lv="${i + 1}" style="left:${64 + i * 368}px;--c:${['#8ce99a', '#ffc53d', '#ff8787'][i]}"><div class="st">${star(1).repeat(i + 1)}</div><div class="pc">${p}</div><div class="nm">${n}</div><div class="ok">${SV.done[m + (i + 1)] ? 'できたよ！' : ''}</div></div>`).join('');
+}
+function drawMenu() {
+  $$('#menu .sts').forEach(e => e.remove());
+  $$('#menu .card').forEach(c => c.insertAdjacentHTML('beforeend', `<span class="sts">${[1, 2, 3].map(l => star(SV.done[c.dataset.g + l])).join('')}</span>`));
+  $('#tofig').innerHTML = `<img src="e/hako_ribbon.webp" alt="">ショーケース<br><b>${SV.got.filter(k => k[0] !== 's').length}</b>こ`;
+}
+
+// ─────────────── おかしの フィギュア（1かい あそぶと 1こ もらえる） ───────────────
+// 絵は f/ の 中（c：ケーキ、y：やきがし、w：ひんやり・わがし、s：とくべつ）。1だんに 10こ
+const FIG = {
+  c: ['ケーキ', ['いちごロールケーキ', 'チーズケーキ', 'シュークリーム', 'エクレア', 'ホットケーキ', 'カップケーキ', 'バウムクーヘン', 'フルーツタルト', 'ミルクレープ', 'ハートの ケーキ']],
+  y: ['やきがし', ['ドーナツ', 'マカロン', 'ほしの クッキー', 'マドレーヌ', 'ワッフル', 'アップルパイ', 'カヌレ', 'プレッツェル', 'クロワッサン', 'チョコチップクッキー']],
+  w: ['ひんやり・わがし', ['いちごパフェ', 'ソフトクリーム', 'プリン', 'かきごおり', 'クリームソーダ', 'おだんご', 'たいやき', 'いちごだいふく', 'どらやき', 'さくらもち']],
+  s: ['とくべつ', ['にゃたろう', 'ちゃちゃまる', 'なかよし ふたり', 'ゆめの 3だんケーキ', 'ルルちゃん']]
+};
+const ROWS = ['c', 'y', 'w'], fname = k => FIG[k[0]][1][k.slice(1) - 1], fsrc = k => `f/${k}.webp`;
+// きろく：この 名前（lulu_cake_v1）は かえない（かえると あつめた ものが きえる）
+const KEY = 'lulu_cake_v1', SV = { got: [], done: {} };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) { if (Array.isArray(o.got)) SV.got = [...new Set(o.got)].filter(k => /^[cyws]\d+$/.test(k) && fname(k)); if (o.done) SV.done = { ...o.done }; } } catch (e) { }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SV)); } catch (e) { } };
+const left = r => FIG[r][1].map((_, i) => r + (i + 1)).filter(k => !SV.got.includes(k));
+const allStar = () => Object.keys(MODE).every(m => [1, 2, 3].every(l => SV.done[m + l]));
+function award() { // まだ いっぱいに なっていない だんから 1こ。いっぱいに なったら、とくべつも もらえる
+  const r = ROWS.find(r => left(r).length), g = [];
+  if (r) { g.push(pick(left(r))); SV.got.push(g[0]); if (!left(r).length) { g.push('s' + (ROWS.indexOf(r) + 1)); if (r === 'w') g.push('s4'); } }
+  if (allStar() && !SV.got.includes('s5')) g.push('s5'); // ★を 12こ ぜんぶ できたら ルルちゃん
+  SV.got.push(...g.slice(r ? 1 : 0)); return g;
+}
+function finish() { // 5かい できた：さきに きろくしてから、箱を 出す
+  SV.done[G.mode + G.lv] = 1; const g = award(); save();
+  $('#endt').style.fontSize = '80px'; $('#endt').textContent = MODE[G.mode].end; $('#end').classList.remove('hide'); SFX.win(); rain();
+  $('#endl').classList.toggle('hide', !!g.length); $('#gift').classList.toggle('hide', !g.length); $('#endb').classList.toggle('hide', !!g.length);
+  G.gift = g; if (g.length) gift(); else $('#endm').textContent = 'フィギュア ぜんぶ あつめたね！';
+}
+function gift() { // リボンの 箱。さわると あく
+  const k = G.gift[0], sp = k[0] === 's'; G.opened = false; $('#gift').className = 'a' + (sp ? ' sp' : ''); $('#gift').innerHTML = '<img class="bx" src="e/hako_ribbon.webp" alt="">'; new Image().src = fsrc(k);
+  if (sp) { $('#endt').style.fontSize = '80px'; $('#endt').textContent = 'とくべつな はこ！'; } $('#endm').textContent = 'はこを さわってね！';
+}
+async function openGift() {
+  if (G.opened || !G.gift?.length) return; G.opened = true; const t = G.tok, k = G.gift.shift(), r = k[0], n = r === 's' ? 0 : left(r).length;
+  $('#gift').className = 'a open'; $('#gift').innerHTML = `<img class="fg" src="${fsrc(k)}" alt="">`; SFX.win(); rain();
+  $('#endt').textContent = fname(k) + '！'; $('#endt').style.fontSize = '72px';
+  $('#endm').innerHTML = r === 's' ? 'とくべつな フィギュアだよ！' : n ? `あと <b>${n}</b>こで いっぱい！` : `${FIG[r][0]}が いっぱいに なったよ！`;
+  G.tab = r; await sleep(G.gift.length ? 2600 : 900); if (!alive(t)) return;
+  if (G.gift.length) { gift(); SFX.bell(); } else $('#endb').classList.remove('hide');
+}
+function drawFig(r) { // ショーケース。5こ × 2れつ ＝ 10こ
+  G.tab = r; const n = FIG[r][1].length, h = n - left(r).length, sp = r === 's';
+  $('#tabs').innerHTML = Object.keys(FIG).map((k, i) => `<div class="tab${k === r ? ' now' : ''}" data-r="${k}" style="left:${68 + i * 270}px">${FIG[k][0]}</div>`).join('');
+  $('#fcase').innerHTML = FIG[r][1].map((m, i) => { const k = r + (i + 1), on = SV.got.includes(k); return `<div class="cell${on ? '' : ' no'}${sp ? ' big' : ''}" data-k="${k}" style="left:${sp ? 24 + i * 211 : 36 + i % 5 * 208}px;top:${sp ? 62 : 14 + (i > 4) * 236}px"><img src="${fsrc(k)}" alt=""><div${m.length > 8 ? '' : ' style="font-size:25px"'}>${on ? m : '？'}</div></div>`; }).join('');
+  $('#fmsg').innerHTML = sp ? (h === n ? 'ぜんぶ あつめたね！' : '<span style="font-size:34px">10こ いっぱいに なると もらえるよ。ルルちゃんは ★を ぜんぶ できたら！</span>') : h === n ? 'いっぱいに なったよ！' : h ? `<b>${h}</b>こ あつまったよ。あと <b>${n - h}</b>こで いっぱい！` : 'あそぶと 1こ もらえるよ！';
+}
+
+const tap = (s, f, ev = 'click') => $(s).addEventListener(ev, f);
+const show = id => ['start', 'menu', 'level', 'fig', 'end', 'play'].forEach(k => $('#' + k).classList.toggle('hide', k !== id));
+function home(id) { // はじめの 画面・あそびを えらぶ 画面
+  G.tok++; G.busy = true; G.mode = $('#stage').dataset.m = 'kuda'; G.lv = 1; $('#stage').classList.remove('one'); buildShelf(); show(id); if (id === 'menu') drawMenu();
+  $('#cust').className = 'a'; $('#cust').firstChild.src = 'e/nya_wave.webp'; pose('l_wave'); $$('.cf,.fly').forEach(e => e.remove());
+}
+function begin(m, lv) { unlock(); SFX.tap(); $('#stage').classList.remove('one'); G.lv = lv; G.mode = $('#stage').dataset.m = m; G.round = 0; G.last = 0; $$('.fly').forEach(e => e.remove()); show('play'); newRound(); }
+tap('#go', () => { unlock(); SFX.tap(); home('menu'); });
+tap('#menu', e => { const c = e.target.closest('.card'); if (c) { SFX.tap(); drawLevel(c.dataset.g); show('level'); } });
+tap('#lvs', e => { const c = e.target.closest('.lv'); if (c) begin(c.dataset.g, +c.dataset.lv); });
+tap('#lvback', () => { SFX.tap(); home('menu'); });
+tap('#again', () => begin(G.mode, G.lv));
+['#home', '#other'].forEach(s => tap(s, () => { SFX.tap(); home('menu'); }));
+tap('#gift', openGift);
+tap('#tofig', () => { SFX.tap(); drawFig(ROWS.find(r => left(r).length) || 's'); show('fig'); });
+tap('#tofig2', () => { const r = G.tab || 'c'; SFX.tap(); home('menu'); drawFig(r); show('fig'); });
+tap('#figback', () => { SFX.tap(); home('menu'); });
+tap('#tabs', e => { const d = e.target.closest('.tab'); if (d) { SFX.tap(); drawFig(d.dataset.r); } });
+tap('#fcase', e => { const d = e.target.closest('.cell:not(.no)'); if (!d) return; SFX.bell(); $('#zoom img').src = fsrc(d.dataset.k); $('#zoom div').textContent = fname(d.dataset.k); $('#zoom').classList.remove('hide'); });
+tap('#zoom', () => { SFX.tap(); $('#zoom').classList.add('hide'); });
+tap('#dish', e => { if (!G.busy) { unlock(); putIchigo(e); } }, 'pointerdown');
+[0, 1].forEach(i => tap('#pl' + i, e => { // どっちが おおい？は おさらを えらぶ。あわせて いくつは さわって 数えられる
+  if (G.busy) return; G.touched = Date.now(); if (G.mode === 'ookii') return ookiiPick(i);
+  const d = e.target.closest('.it'); if (d && G.lv === 3) { $$('.plate .it b').forEach(b => b.remove()); const on = !d.classList.contains('ate'); eat(d, on); on ? SFX.back() : SFX.tap(); return; } // ★★★：さわると たべて たしかめられる
+  if (d && !d.querySelector('b')) { const n = $$('.plate .it b').length + 1; num(d, n); SFX.pop(n); }
+}));
+tap('#same', () => ookiiPick(2));
+tap('#ans', e => { const b = e.target.closest('.btn'); if (b) G.mode === 'ookii' ? diffPick(b) : awasePick(b); });
+tap('#shelf', e => { const d = e.target.closest('.cake'); if (d && !G.busy) { unlock(); put(d); } }, 'pointerdown');
+function undo() {
+  if (G.busy || !G.put.length) return; G.touched = Date.now();
+  const i = G.over && has(G.over) > G.want[G.over] ? G.put.map(p => p.k).lastIndexOf(G.over) : G.put.length - 1; // おおいと 言われた ケーキから もどす
+  if (G.put[i].pre) { SFX.no(); return; }
+  SFX.back(); G.put.splice(i, 1)[0].el?.classList.remove('gone'); G.mode === 'ichigo' ? drawUps() : drawBox();
+}
+tap('#undo', undo);
+tap('#whole', () => { if (G.lv === 3) undo(); }, 'pointerdown'); // ★★★：ケーキの いちごを さわっても へらせる
+tap('#done', () => { if (!G.busy) check(); });
+tap('#next', () => { if (G.busy) return; SFX.tap(); if (G.round >= ROUNDS) { G.tok++; G.busy = true; finish(); } else newRound(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AC) unlock(); });
+// さきに 絵を 読んでおく
+[...Object.keys(CAKE), ...Object.keys(CAKE).map(k => k + '2'), ...Object.keys(POSE).filter(k => k !== 'l_point'), ...CATS, 'hako', 'hako_ribbon', 'nya_sit', 'cha_sit', 'whole', 'ichigo', 'ichigo_up', 'osara'].forEach(n => { new Image().src = `e/${n}.webp`; });
+home('start');
+})();
+</script>
+</body>
+</html>
