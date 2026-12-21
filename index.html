@@ -293,11 +293,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff0f6;touch-action:m
 #zgrid.z-ten .zc svg{width:112px;height:112px;margin:0}
 #zgrid.z-ten .zc div{font-size:64px;line-height:70px}
 #zgrid.z-ten .zc .qq{width:96px;height:96px;margin:0;line-height:96px}
-#zgrid.z-yoon{grid-template-columns:repeat(9,112px);gap:18px 14px}
-#zgrid.z-yoon .zc{width:112px;height:168px}
-#zgrid.z-yoon .zc svg{width:104px;height:104px}
-#zgrid.z-yoon .zc div{font-size:42px;line-height:46px}
-#zgrid.z-yoon .zc .qq{width:96px;height:96px;margin:10px auto 4px;font-size:56px;line-height:96px}
+#zgrid.z-yoon{grid-template-columns:repeat(11,92px);gap:22px 10px}
+#zgrid.z-yoon .zc{width:92px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#zgrid.z-yoon .zc svg{width:88px;height:88px;margin:0}
+#zgrid.z-yoon .zc div{font-size:38px;line-height:42px}
+#zgrid.z-yoon .zc .qq{width:80px;height:80px;margin:0;font-size:48px;line-height:80px}
 #zback,#pback,#nback{left:22px;top:20px;width:96px;height:96px;border-radius:28px;background:#fff;box-shadow:0 6px 0 #ffb3cc;display:flex;align-items:center;justify-content:center}
 
 #fx{left:0;top:0;width:1200px;height:900px;pointer-events:none}
@@ -548,6 +548,8 @@ const vname = ch => /[ァ-ヶ]/.test(ch) ? 'k' + ch.charCodeAt(0).toString(16).p
 function artInner(ch) {
   const a = D()[ch][1];
   if (a === 'lulu') return [luluNew({ pose: 'jump' }), '-70 60 540 560'];
+  // 絵は あたらしい 絵（動画の道具\ルルちゃん五十音の絵）。ねこ（neko・にゃんこ・みゃー・みょーん）は にゃたろう・ちゃちゃまるの 絵の まま
+  if (!['neko', 'nyanko', 'myaa', 'myoon'].includes(a)) return [`<image href="e/${({ hira: 'h', kata: 'k', ten: 't', yoon: 'y' })[S.kana]}_${a}.webp" x="4" y="4" width="192" height="192" preserveAspectRatio="xMidYMid meet"/>`, '0 0 200 200'];
   return [({ hira: ART2, kata: ART, ten: ART3, yoon: ART4 })[S.kana][a](), '0 0 200 200'];
 }
 const art = ch => { const [s, vb] = artInner(ch); return `<svg class="it" viewBox="${vb}">${s}</svg>`; };
@@ -1321,15 +1323,12 @@ function buildZukan() {
   $('#zttl').textContent = `ずかん ${z.length} / ${TOTAL[S.kana]}`;
   $$('#zkana div').forEach(d => d.classList.toggle('on', d.dataset.k === S.kana));
   const gr = $('#zgrid'); gr.className = 'abs z-' + S.kana; gr.innerHTML = '';
-  if (S.kana === 'ten' || S.kana === 'yoon') {
-    gr.innerHTML = units(r.join('')).map(c => z.includes(c) ? `<div class="zc btn" data-ch="${c}">${art(c)}<div>${c}</div></div>` : `<div class="zc no"><div class="qq">？</div><div>${c}</div></div>`).join('');
-    return;
-  }
-  const rows = [r[0], r[1], r[2], r[3].slice(0, 6) + '　' + r[3][6] + '　' + r[3][7], r[4].slice(0, 6) + '　' + r[4][6] + '　' + r[4][7]];
-  $('#zgrid').innerHTML = rows.join('').split('').map(c => {
-    if (c === '　') return '<div class="zc gap"></div>';
-    return z.includes(c) ? `<div class="zc btn" data-ch="${c}">${art(c)}<div>${c}</div></div>` : `<div class="zc no"><div class="qq">？</div><div>${c}</div></div>`;
-  }).join('');
+  // 五十音表と 同じ たて書き：右から あ行・か行…、上から あいうえお。や行・わ行は 2・4だんめを あける
+  const all = units(r.join('')), size = { hira: [5, 5, 5, 5, 5, 5, 5, 3, 5, 3], kata: [5, 5, 5, 5, 5, 5, 5, 3, 5, 3], ten: [5, 5, 5, 5, 5], yoon: Array(11).fill(3) }[S.kana];
+  let i = 0; const cols = size.map(n => { const g = all.slice(i, i += n); return n === 3 && S.kana !== 'yoon' ? [g[0], '', g[1], '', g[2]] : g; });
+  const cell = c => !c ? '<div class="zc gap"></div>' : z.includes(c) ? `<div class="zc btn" data-ch="${c}">${art(c)}<div>${c}</div></div>` : `<div class="zc no"><div class="qq">？</div><div>${c}</div></div>`;
+  let h = ''; for (let j = 0; j < cols[0].length; j++) for (let k = cols.length - 1; k >= 0; k--) h += cell(cols[k][j]);
+  gr.innerHTML = h;
 }
 
 // ─────────────── ボタン ───────────────
