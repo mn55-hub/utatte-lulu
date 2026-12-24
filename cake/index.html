@@ -214,6 +214,7 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
     <div class="ttl" style="left:-25px;top:160px;font-size:56px;line-height:80px">ルルちゃんの</div>
     <div class="ttl" style="left:-25px;top:236px;font-size:94px;line-height:120px">ケーキやさん</div>
     <div id="go" class="btn pink" style="left:400px;top:770px;width:400px;height:110px;border-radius:55px;font-size:58px;line-height:104px">はじめる</div>
+    <div class="a" style="left:275px;top:372px;width:600px;text-align:center;font-size:22px;line-height:36px;color:#8a4a62">おきゃくさんの こえ　VOICEVOX：雨晴はう／猫使ビィ</div>
   </div>
   <div id="menu" class="scr hide">
     <div class="ttl" style="left:-130px;top:38px;font-size:80px;line-height:110px">なにして あそぶ？</div>
@@ -246,6 +247,7 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
     <div id="tofig2" class="btn" style="left:800px;top:772px;width:350px;background:#f59f00;box-shadow:0 8px 0 #c77700">ショーケース</div></div>
   </div>
 </div>
+<script src="koe.js"></script><script src="koe_nya.js" async></script><script src="koe_cha.js" async></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -269,7 +271,7 @@ function pose(p) {
   im.src = `e/${p}.webp`; im.style.width = w * s + 'px'; e.style.left = X - cx * s + 'px'; e.style.top = Y - ft * s + 'px';
 }
 
-// ─────────────── 音（声は 歌が できたら say() に 入れる） ───────────────
+// ─────────────── 音 ───────────────
 let AC;
 function unlock() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { } }
 function tone(f, t = 0, d = .18, type = 'sine', v = .22, to) {
@@ -285,6 +287,24 @@ const SFX = {
   tap: () => tone(700, 0, .08, 'sine', .15), bell: () => { tone(1319, 0, .5, 'sine', .16); tone(1047, .16, .6, 'sine', .16); },
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .1, .35, 'triangle', .22))
 };
+
+// ─────────────── 声（2026-12-24） ───────────────
+// ルルちゃん（koe.js）：短い ひとこと。お客さん（koe_nya.js・koe_cha.js、VOICEVOX）：数の 入った 文を 丸ごと。声が なくても ゲームは すすむ
+// koe('nya.shortto_2', 'nya.mont_3') のように ならべると、つづけて 言う（息つぎの ところだけ）
+const VB = {}, V = { on: [], end: null, ask: [] };
+function vload(k) { if (!VB[k] && AC && window.KOE && KOE[k]) VB[k] = new Promise(res => { try { const b = Uint8Array.from(atob(KOE[k]), c => c.charCodeAt(0)); AC.decodeAudioData(b.buffer, res, () => res(null)); } catch (e) { res(null); } }); return VB[k] || Promise.resolve(null); }
+function hush() { V.on.forEach(n => { try { n.stop(); } catch (e) { } }); V.on = []; if (V.end) { V.end(); V.end = null; } }
+function koe(...ks) { // おわったら（とめたら）すすむ
+  hush(); if (!AC || AC.state !== 'running') return Promise.resolve();
+  return new Promise(res => { let tm; const end = () => { clearTimeout(tm); res(); }; V.end = end;
+    Promise.all(ks.map(vload)).then(bs => { if (V.end !== end) return; let t = AC.currentTime + .01;
+      for (const b of bs) if (b) { const n = AC.createBufferSource(); n.buffer = b; n.connect(AC.destination); n.start(t); V.on.push(n); t += b.duration - .07; }
+      tm = setTimeout(() => { if (V.end === end) V.end = null; res(); }, (t - AC.currentTime) * 1000); }); });
+}
+// 1こずつ 数える ときの まち時間（声が 言いおわる まで。ms より 短くは しない）
+async function kazu(i, ms) { const b = await vload('n' + i); koe('n' + i); await sleep(Math.max(ms, b && AC.state === 'running' ? b.duration * 1000 - 170 : 0)); }
+const cat = (...ks) => ks.map(k => (G.round % 2 ? 'cha.' : 'nya.') + k); // いま 来ている お客さんの 声
+const tell = () => V.ask.length ? koe(...V.ask) : Promise.resolve();
 
 // ─────────────── ゲーム ───────────────
 const G = { mode: 'kuda', lv: 1, want: {}, tok: 0, busy: true, round: 0, kind: 'short', n: 1, put: [], last: 0, miss: 0, touched: 0 };
@@ -314,7 +334,10 @@ function dots(have) { // have：箱に 入っている 数（まちがえたと�
   const m = have == null ? G.n : Math.max(G.n, have);
   return `<div class="dots${m > 5 ? ' s' : ''}">${Array.from({ length: m }, (_, i) => `<i class="dot${have == null ? '' : i >= G.n ? ' over' : i >= have ? ' off' : ''}"></i>`).join('')}</div>`;
 }
-function order(top, have) { // お客さんの ふきだし
+function order(top, have, miss) { // お客さんの ふきだし
+  const ws = Object.keys(G.want), g = G.want;
+  V.ask = cat(...(G.mode === 'ichigo' ? [(G.lv === 3 ? 'shite_' : 'nosete_') + G.n] : G.lv === 3 ? ['zenbu_' + G.n] : G.lv === 2 ? [`${ws[0]}to_${g[ws[0]]}`, `${ws[1]}_${g[ws[1]]}`] : [`${ws[0]}_${G.n}`]));
+  if (miss) koe(...cat(...miss)); else tell(); // まちがえたときは「あと 2こ ほしいな」だけ。ふきだしを さわると 注文を もういちど
   const ich = G.mode === 'ichigo', L3 = G.lv === 3, d = G.lv === 1 || have != null;
   if (!ich && G.lv === 2) {
     $('#bubt').innerHTML = (top || '') + Object.keys(G.want).map(k => `<div class="o2"><img src="e/${k}.webp" alt=""><b>${G.want[k]}</b>こ</div>`).join('') + (top ? '' : '<div style="font-size:34px;line-height:52px">ください！</div>'); return;
@@ -337,7 +360,7 @@ function ui(m) { // order：えらぶ、wait：見ているだけ、next：つ�
 
 // どの あそびも、はじめは ここから
 function newRound() {
-  const t = ++G.tok; G.busy = true; G.put = []; G.miss = 0; G.over = ''; prog(); ui('wait'); say('');
+  const t = ++G.tok; hush(); V.ask = []; G.busy = true; G.put = []; G.miss = 0; G.over = ''; prog(); ui('wait'); say('');
   $$('.cf').forEach(e => e.classList.add('hide')); // まえの 紙ふぶきは かくす
   MODE[G.mode].round(t);
 }
@@ -368,7 +391,7 @@ async function kudaRound(t) {
   const b = $('#box'); b.style.transition = 'none'; b.style.transform = b.style.opacity = ''; void b.offsetWidth; b.style.transition = '';
   $('#boxr').classList.add('hide'); $('#boxb').classList.remove('hide'); $('#boxf').classList.remove('hide'); $('#inbox').classList.remove('hide'); $('#badge').classList.remove('hide');
   if (!await come(t)) return; say('いらっしゃいませ！');
-  await sleep(1300); if (!alive(t)) return;
+  await Promise.all([sleep(1300), koe('irasshai')]); if (!alive(t)) return;
   say(''); pose('l_stand'); order(); $('#bub').classList.remove('hide'); ready();
 }
 
@@ -379,7 +402,7 @@ async function put(el) {
     SFX.no(); kick(el, 'no'); hint(); return;
   }
   if (G.put.length >= 10) { SFX.no(); return; }
-  const i = G.put.length; G.put.push({ k, el }); el.classList.add('gone'); SFX.pop(i + 1); const { r, c } = slots()[i];
+  const i = G.put.length; G.put.push({ k, el }); el.classList.add('gone'); SFX.pop(i + 1); if (G.lv === 1) koe('n' + (i + 1)); else hush(); const { r, c } = slots()[i];
   const f = document.createElement('img'); f.className = 'fly'; f.src = `e/${k}.webp`;
   f.style.left = el.offsetLeft + 'px'; f.style.top = el.offsetTop + 6 + 'px'; $('#play').appendChild(f);
   const dx = 590 + inX(c) - 17 - el.offsetLeft, dy = 142 + 214 - 92 - r * RY - (el.offsetTop + 6);
@@ -396,7 +419,7 @@ async function countUp(t) { // 箱の ケーキ・いちごを 1こずつ 数え
   const bd = G.mode === 'ichigo' ? $('#wbadge') : $('#badge'), its = () => G.mode === 'ichigo' ? $$('#ups .up') : $$('#inbox img');
   for (let i = 0; i < G.put.length; i++) {
     const im = its()[i]; if (im) kick(im, 'on'); SFX.pop(i + 1); $('#cnt').textContent = i + 1; popEl(bd); bd.textContent = i + 1;
-    await sleep(620); if (!alive(t)) return false;
+    await kazu(i + 1, 620); if (!alive(t)) return false;
   }
   return true;
 }
@@ -408,21 +431,21 @@ async function check() {
   const bad = G.mode === 'kuda' && G.lv === 2 && Object.keys(G.want).find(k => has(k) !== G.want[k]);
   if (bad) { // 2しゅるいの どちらかが ちがう
     const d = G.want[bad] - has(bad); G.miss++; SFX.no(); G.over = d < 0 ? bad : '';
-    order(`<div class="ms"><img src="e/${bad}.webp" alt="">${d > 0 ? `あと ${d}こ ほしいな` : `${-d}こ おおいよ`}</div>`); kick($('#bub'), 'no');
+    order(`<div class="ms"><img src="e/${bad}.webp" alt="">${d > 0 ? `あと ${d}こ ほしいな` : `${-d}こ おおいよ`}</div>`, null, [bad + 'ga', d > 0 ? 'hoshii_' + d : 'ooi_' + -d]); kick($('#bub'), 'no');
     await sleep(900); if (!alive(t)) return; ready(); if (d < 0) popEl($('#undo')); return;
   }
   if (have !== G.n) {
     G.miss++; SFX.no();
-    order(have < G.n ? `あと ${G.n - have}こ ほしいな` : `${have - G.n}こ おおいよ`, have); kick($('#bub'), 'no');
+    order(have < G.n ? `あと ${G.n - have}こ ほしいな` : `${have - G.n}こ おおいよ`, have, [have < G.n ? 'hoshii_' + (G.n - have) : 'ooi_' + (have - G.n)]); kick($('#bub'), 'no');
     await sleep(900); if (!alive(t)) return; ready(); if (have > G.n) popEl($('#undo')); return;
   }
   if (G.mode === 'ichigo') return ichigoWin(t);
   $('#bub').classList.add('hide'); $('#inbox').classList.add('hide'); $('#boxb').classList.add('hide'); $('#boxf').classList.add('hide'); $('#badge').classList.add('hide'); $('#boxr').classList.remove('hide');
   pose('l_douzo'); say(`${G.lv > 1 ? 'ぜんぶで ' : ''}${G.n}こ、どうぞ！`); SFX.bell();
-  await sleep(1500); if (!alive(t)) return;
+  await Promise.all([sleep(1500), koe('douzo')]); if (!alive(t)) return;
   $('#box').style.transform = 'translate(-610px,96px) scale(.42)';
   await sleep(950); if (!alive(t)) return;
-  say(''); pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain();
+  say(''); pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain(); const th = cat('arigatou'); setTimeout(() => alive(t) && koe(...th), 450);
   const w = Object.values(G.want);
   $('#bubt').innerHTML = G.lv > 1 ? `<div class="m">ありがとう！</div><div class="eq">${G.lv === 2 ? `${w[0]} ＋ ${w[1]}` : `${G.m} ＋ ${G.n - G.m}`} ＝ ${G.n}</div>` : `<div class="m">ありがとう！</div><div style="font-size:30px;line-height:50px">${CAKE[G.kind].name}</div><div style="font-size:60px;line-height:66px;color:#ff3d7f">${G.n}こ</div>`; $('#bub').classList.remove('hide');
   clear(t);
@@ -447,7 +470,7 @@ async function ichigoRound(t) {
   $('#ibs').innerHTML = Array.from({ length: 12 }, (_, i) => `<img class="ib" src="e/ichigo.webp" alt="" style="left:${48 + i % 4 * 71}px;top:${42 + (i >> 2) * 62}px">`).join('');
   drawUps(); $('#bub').classList.add('hide'); $('#cnt').textContent = ''; pose('l_wave');
   if (!await come(t)) return; say('いらっしゃいませ！');
-  await sleep(1300); if (!alive(t)) return;
+  await Promise.all([sleep(1300), koe('irasshai')]); if (!alive(t)) return;
   say(''); pose('l_stand'); order(); $('#bub').classList.remove('hide'); ready();
 }
 // ケーキの 上の いちごの 場所（まるく ならべる。5こまでは 大きめ）
@@ -463,7 +486,7 @@ async function putIchigo(e) {
   const t = G.tok; G.touched = Date.now();
   if (G.put.length >= 10) { SFX.no(); return; }
   const el = e.target.classList.contains('ib') && !e.target.classList.contains('gone') ? e.target : $('#dish .ib:not(.gone)'), n = G.put.push({ el }), p = upAt(n - 1, n), W = $('#whole');
-  el.classList.add('gone'); SFX.pop(n);
+  el.classList.add('gone'); SFX.pop(n); if (G.lv === 1) koe('n' + n); else hush();
   const f = document.createElement('img'); f.className = 'fly'; f.src = 'e/ichigo.webp'; f.style.width = '66px';
   const x0 = $('#dish').offsetLeft + el.offsetLeft, y0 = $('#dish').offsetTop + el.offsetTop, w = W.offsetWidth * p.w / 100;
   f.style.left = x0 + 'px'; f.style.top = y0 + 'px'; $('#play').appendChild(f);
@@ -475,8 +498,8 @@ async function putIchigo(e) {
 }
 async function ichigoWin(t) {
   $('#bub').classList.add('hide'); pose('l_jump'); say(`${G.n}こ、できた！`); kick($('#lulu'), 'hop'); SFX.win(); rain();
-  await sleep(1500); if (!alive(t)) return;
-  say(''); kick($('#cust'), 'hop'); SFX.bell();
+  await Promise.all([sleep(1500), koe('dekita')]); if (!alive(t)) return;
+  say(''); kick($('#cust'), 'hop'); SFX.bell(); koe(...cat(G.lv === 3 ? 'arigatou' : 'oishisou'));
   if (G.lv === 3) $('#bubt').innerHTML = `<div class="m">ありがとう！</div><div class="eq">${G.m} ${G.m < G.n ? '＋' : '−'} ${Math.abs(G.n - G.m)} ＝ ${G.n}</div>`;
   else $('#bubt').innerHTML = `<div class="m" style="padding-top:34px">おいしそう！</div><div class="m" style="padding-top:8px">ありがとう！</div>`; $('#bub').classList.remove('hide');
   clear(t);
@@ -508,25 +531,25 @@ async function ookiiRound(t) {
   if (G.lv === 2) { const s = x === y ? rnd(2) : +(x > y); scatter(0, k, x, !s); scatter(1, k1, y, s); } // すくない ほうを 大きく
   else { fillPlate(0, k, x, Math.max(x, y) < 6); fillPlate(1, k1, y, Math.max(x, y) < 6); }
   $('#pn0').textContent = $('#pn1').textContent = ''; $('#cust').className = 'a'; $('#cust').firstChild.src = 'e/nya_wave.webp'; $('#same').classList.toggle('hide', L3);
-  pose('l_stand'); q('どっちが おおい？'); SFX.bell();
-  await sleep(500); if (!alive(t)) return; ready();
+  pose('l_stand'); q('どっちが おおい？'); SFX.bell(); V.ask = ['docchiga'];
+  await sleep(500); if (!alive(t)) return; tell(); ready();
 }
 async function ookiiPick(c) { // c：0 ひだり、1 みぎ、2 おんなじ
   if (G.busy || G.ask === 2) return; const t = G.tok, [x, y] = G.ns, ok = c === (x === y ? 2 : x > y ? 0 : 1); G.busy = true; SFX.tap();
-  if (ok) q('せいかい！'); else { SFX.no(); kick(c === 2 ? $('#same') : $(`#pl${c}`), 'no'); q('かぞえて みよう'); G.miss++; }
-  await sleep(500); if (!alive(t)) return;
+  const v = koe(ok ? 'seikai' : 'kazoete'); if (ok) q('せいかい！'); else { SFX.no(); kick(c === 2 ? $('#same') : $(`#pl${c}`), 'no'); q('かぞえて みよう'); G.miss++; }
+  await Promise.all([sleep(500), v]); if (!alive(t)) return;
   if (ok && G.lv === 3) { // つぎは「なんこ おおい？」
-    G.ask = 2; $('#pn0').textContent = $('#pn1').textContent = ''; askDiff(); choices(Math.abs(x - y)); ready(); return;
+    G.ask = 2; V.ask = [`${x > y ? 'nya' : 'cha'}.${G.ks[x > y ? 0 : 1]}nanko`]; $('#pn0').textContent = $('#pn1').textContent = ''; askDiff(); tell(); choices(Math.abs(x - y)); ready(); return;
   }
   const L = [its(0), its(1)]; // りょうほう いっしょに 1こずつ 数える → さきに なくなった ほうが すくない
   for (let i = 0; i < Math.max(x, y); i++) {
     SFX.pop(i + 1); L.forEach((l, k) => { if (l[i]) { kick(l[i], 'on'); $(`#pn${k}`).textContent = i + 1; } });
-    await sleep(440); if (!alive(t)) return;
+    await kazu(i + 1, 440); if (!alive(t)) return;
   }
-  if (!ok) { q('どっちが おおい？'); G.busy = false; G.touched = Date.now(); return; }
+  if (!ok) { q('どっちが おおい？'); tell(); G.busy = false; G.touched = Date.now(); return; }
   q(x === y ? `どっちも <b>${x}</b>こ。おんなじ！` : `<b>${Math.max(x, y)}</b>この ほうが おおい！`);
   if (x >= y) { $('#pl0').classList.add('win'); kick($('#cust'), 'hop'); } if (y >= x) { $('#pl1').classList.add('win'); kick($('#cust2'), 'hop'); }
-  $('#same').classList.add('hide'); pose('l_jump'); kick($('#lulu'), 'hop'); SFX.win(); rain(); clear(t);
+  $('#same').classList.add('hide'); pose('l_jump'); kick($('#lulu'), 'hop'); SFX.win(); rain(); V.ask = []; koe(x === y ? 'nya.onnaji_' + x : x > y ? 'nya.hou_' + x : 'cha.hou_' + y); clear(t); // かった ほうの ねこが 言う
 }
 
 const askDiff = () => q(`<span style="font-size:42px">${CAKE[G.ks[G.ns[0] > G.ns[1] ? 0 : 1]].name}が なんこ おおい？</span>`);
@@ -534,17 +557,17 @@ async function pairs(t, ms) { // 1こずつ ペアに して、のこった ぶ�
   $$('.plate .it').forEach(e => { e.classList.remove('dim'); e.querySelector('b')?.remove(); });
   const [x, y] = G.ns, m = Math.min(x, y), L = [its(0), its(1)];
   for (let i = 0; i < m; i++) { L.forEach(l => l[i].classList.add('dim')); SFX.tap(); await sleep(ms); if (!alive(t)) return false; }
-  const e = L[x > y ? 0 : 1].slice(m); for (let i = 0; i < e.length; i++) { num(e[i], i + 1); SFX.pop(i + 1); await sleep(ms * 1.6); if (!alive(t)) return false; } return true;
+  const e = L[x > y ? 0 : 1].slice(m); for (let i = 0; i < e.length; i++) { num(e[i], i + 1); SFX.pop(i + 1); await kazu(i + 1, ms * 1.6); if (!alive(t)) return false; } return true;
 }
 async function diffPick(b) {
   if (G.busy || b.classList.contains('ng')) return; const t = G.tok, [x, y] = G.ns, d = Math.abs(x - y); G.busy = true; SFX.tap();
   if (+b.dataset.v !== d) {
     G.miss++; SFX.no(); kick(b, 'no'); b.classList.add('ng'); q('くらべて みよう'); await sleep(500); if (!alive(t)) return;
-    if (!await pairs(t, 300)) return; askDiff(); G.busy = false; G.touched = Date.now(); return;
+    if (!await pairs(t, 300)) return; askDiff(); tell(); G.busy = false; G.touched = Date.now(); return;
   }
-  SFX.bell(); q('せいかい！'); await sleep(500); if (!alive(t)) return; if (!await pairs(t, 220)) return;
+  SFX.bell(); q('せいかい！'); await Promise.all([sleep(500), koe('seikai')]); if (!alive(t)) return; if (!await pairs(t, 220)) return;
   $('#ans').innerHTML = ''; $('#pn0').textContent = x; $('#pn1').textContent = y; q(`<b>${d}</b>こ おおい！　${Math.max(x, y)} − ${Math.min(x, y)} ＝ <b>${d}</b>`);
-  ['#cust', '#cust2', '#lulu'].forEach(e => kick($(e), 'hop')); pose('l_jump'); SFX.win(); rain(); clear(t);
+  ['#cust', '#cust2', '#lulu'].forEach(e => kick($(e), 'hop')); pose('l_jump'); SFX.win(); rain(); V.ask = []; koe('sugoi'); clear(t);
 }
 
 // ─────────────── あわせて いくつ ───────────────
@@ -570,7 +593,8 @@ async function awaseRound(t) {
   pose('l_stand'); $('#q').classList.remove('hide'); askAwase(); choices(G.n); ready();
 }
 function askAwase() {
-  const [x, y] = G.ns, [a, b] = G.ks.map(k => CAKE[k].name);
+  const [x, y] = G.ns, [a, b] = G.ks.map(k => CAKE[k].name), [c, d] = G.ks;
+  V.ask = cat(...(G.lv === 3 ? [`${c}n_${x}`, 'tabetara_' + y, 'nokori'] : [`${c}q_${x}`, G.lv === 2 ? 'hakoni_' + y : `${d}n_${y}`, 'awasete'])); tell();
   q(G.lv === 3 ? `${a} <b>${x}</b>こ。<b>${y}</b>こ たべたら<div class="big">のこりは なんこ？</div>` : `${a} <b>${x}</b>こと ${G.lv === 2 ? 'はこに' : b} <b>${y}</b>こ<div class="big">あわせて なんこ？</div>`);
 }
 const eat = (e, on) => { e.classList.toggle('ate', on); e.querySelector('img').src = `e/${G.ks[0]}${on ? '2' : ''}.webp`; };
@@ -581,29 +605,29 @@ async function reveal(t, ms) { // こたえを 数えて 見せる
   }
   const L = its(0), n = G.n; $$('.plate .it b').forEach(b => b.remove()); L.forEach(e => eat(e, false));
   for (let i = L.length - 1; i >= n; i--) { eat(L[i], true); SFX.back(); await sleep(ms); if (!alive(t)) return false; }
-  for (let i = 0; i < n; i++) { num(L[i], i + 1); SFX.pop(i + 1); await sleep(ms); if (!alive(t)) return false; } return true;
+  for (let i = 0; i < n; i++) { num(L[i], i + 1); SFX.pop(i + 1); await kazu(i + 1, ms); if (!alive(t)) return false; } return true;
 }
 async function countAll(t, ms) { // 2まいの おさらを つづけて 数える
   $$('.plate .it b').forEach(b => b.remove());
-  const a = [...its(0), ...its(1)]; for (let i = 0; i < a.length; i++) { num(a[i], i + 1); SFX.pop(i + 1); await sleep(ms); if (!alive(t)) return false; } return true;
+  const a = [...its(0), ...its(1)]; for (let i = 0; i < a.length; i++) { num(a[i], i + 1); SFX.pop(i + 1); await kazu(i + 1, ms); if (!alive(t)) return false; } return true;
 }
 async function awasePick(b) {
   if (G.busy || b.classList.contains('ng')) return; const t = G.tok; G.busy = true; SFX.tap();
   if (+b.dataset.v !== G.n) {
     G.miss++; SFX.no(); kick(b, 'no'); b.classList.add('ng'); await sleep(500); if (!alive(t)) return;
-    q('<div class="big" style="line-height:140px">かぞえて みよう</div>'); if (!await reveal(t, 560)) return;
+    q('<div class="big" style="line-height:140px">かぞえて みよう</div>'); await koe('kazoete'); if (!alive(t) || !await reveal(t, 560)) return;
     askAwase(); G.busy = false; G.touched = Date.now(); return;
   }
-  SFX.bell(); q('<div class="big" style="line-height:140px">せいかい！</div>'); await sleep(600); if (!alive(t)) return;
+  SFX.bell(); q('<div class="big" style="line-height:140px">せいかい！</div>'); await Promise.all([sleep(600), koe('seikai')]); if (!alive(t)) return;
   if (!await reveal(t, 400)) return;
   $('#to').textContent = '＋'; $('#ans').innerHTML = '';
   q(`<div style="font-size:74px;line-height:86px">${G.ns[0]} ${G.lv === 3 ? '−' : '＋'} ${G.ns[1]} ＝ <b style="font-size:1em">${G.n}</b></div><div style="font-size:36px;line-height:52px">${G.lv === 3 ? 'のこりは' : 'あわせて'} ${G.n}こ！</div>`);
-  pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain(); clear(t);
+  pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain(); V.ask = []; koe(...cat((G.lv === 3 ? 'noko_' : 'awa_') + G.n)); clear(t);
 }
 
 // ─────────────── あそびの 一覧（ふやすときは ここと #menu に 足す） ───────────────
 // idle：しばらく さわらないときの ヒント
-const basketIdle = h => () => { if (G.put.length < G.n) h(); else if (G.put.length > G.n) popEl($('#undo')); else if (G.put.length === G.n) popEl($('#done')); };
+const basketIdle = h => () => { if (G.put.length < G.n) h(); else if (G.put.length > G.n) popEl($('#undo')); else if (G.put.length === G.n) popEl($('#done')); if (!G.put.length) tell(); };
 const MODE = {
   kuda: { name: 'ください', icon: 'hako_ribbon', end: '5にんに とどけたよ！', round: kudaRound, idle: basketIdle(hint) },
   ichigo: { name: 'いちご のせ', icon: 'ichigo', end: 'ケーキが 5こ できたよ！', round: ichigoRound, idle: basketIdle(() => kick($('#dish'), 'hint')) },
@@ -670,9 +694,9 @@ function award() { // まだ いっぱいに なっていない だんから 1�
 }
 function finish() { // 5かい できた：さきに きろくしてから、箱を 出す
   SV.done[G.mode + G.lv] = 1; const g = award(); save();
-  $('#endt').style.fontSize = '80px'; $('#endt').textContent = MODE[G.mode].end; $('#end').classList.remove('hide'); SFX.win(); rain();
+  $('#endt').style.fontSize = '80px'; $('#endt').textContent = MODE[G.mode].end; $('#end').classList.remove('hide'); SFX.win(); rain(); setTimeout(() => !$('#end').classList.contains('hide') && !G.opened && koe({ kuda: 'todoketa', ichigo: 'dekita' }[G.mode] || 'dekitayo'), 500);
   $('#endl').classList.toggle('hide', !!g.length); $('#gift').classList.toggle('hide', !g.length); $('#endb').classList.toggle('hide', !!g.length);
-  G.gift = g; if (g.length) gift(); else $('#endm').textContent = 'フィギュア ぜんぶ あつめたね！';
+  G.gift = g; G.opened = false; if (g.length) gift(); else $('#endm').textContent = 'フィギュア ぜんぶ あつめたね！';
 }
 function gift() { // リボンの 箱。さわると あく
   const k = G.gift[0], sp = k[0] === 's'; G.opened = false; $('#gift').className = 'a' + (sp ? ' sp' : ''); $('#gift').innerHTML = '<img class="bx" src="e/hako_ribbon.webp" alt="">'; new Image().src = fsrc(k);
@@ -680,7 +704,7 @@ function gift() { // リボンの 箱。さわると あく
 }
 async function openGift() {
   if (G.opened || !G.gift?.length) return; G.opened = true; const t = G.tok, k = G.gift.shift(), r = k[0], n = r === 's' ? 0 : left(r).length;
-  $('#gift').className = 'a open'; $('#gift').innerHTML = `<img class="fg" src="${fsrc(k)}" alt="">`; SFX.win(); rain();
+  $('#gift').className = 'a open'; $('#gift').innerHTML = `<img class="fg" src="${fsrc(k)}" alt="">`; SFX.win(); rain(); koe('sugoi');
   $('#endt').textContent = fname(k) + '！'; $('#endt').style.fontSize = '72px';
   $('#endm').innerHTML = r === 's' ? 'とくべつな フィギュアだよ！' : n ? `あと <b>${n}</b>こで いっぱい！` : `${FIG[r][0]}が いっぱいに なったよ！`;
   G.tab = r; await sleep(G.gift.length ? 2600 : 900); if (!alive(t)) return;
@@ -696,11 +720,12 @@ function drawFig(r) { // ショーケース。5こ × 2れつ ＝ 10こ
 const tap = (s, f, ev = 'click') => $(s).addEventListener(ev, f);
 const show = id => ['start', 'menu', 'level', 'fig', 'end', 'play'].forEach(k => $('#' + k).classList.toggle('hide', k !== id));
 function home(id) { // はじめの 画面・あそびを えらぶ 画面
-  G.tok++; G.busy = true; G.mode = $('#stage').dataset.m = 'kuda'; G.lv = 1; $('#stage').classList.remove('one'); buildShelf(); show(id); if (id === 'menu') drawMenu();
+  G.tok++; hush(); V.ask = []; G.busy = true; G.mode = $('#stage').dataset.m = 'kuda'; G.lv = 1; $('#stage').classList.remove('one'); buildShelf(); show(id); if (id === 'menu') drawMenu();
   $('#cust').className = 'a'; $('#cust').firstChild.src = 'e/nya_wave.webp'; pose('l_wave'); $$('.cf,.fly').forEach(e => e.remove());
 }
 function begin(m, lv) { unlock(); SFX.tap(); $('#stage').classList.remove('one'); G.lv = lv; G.mode = $('#stage').dataset.m = m; G.round = 0; G.last = 0; $$('.fly').forEach(e => e.remove()); show('play'); newRound(); }
-tap('#go', () => { unlock(); SFX.tap(); home('menu'); });
+tap('#go', async () => { unlock(); SFX.tap(); home('menu'); try { if (AC.state !== 'running') await AC.resume(); } catch (e) { } if (!$('#menu').classList.contains('hide')) koe('nanishite'); Object.keys(window.KOE || {}).filter(k => !k.includes('.')).forEach(vload); });
+['#bub', '#q'].forEach(s => tap(s, () => { if (!G.busy) { unlock(); tell(); G.touched = Date.now(); } })); // ふきだし・もんだいを さわると もういちど 言う
 tap('#menu', e => { const c = e.target.closest('.card'); if (c) { SFX.tap(); drawLevel(c.dataset.g); show('level'); } });
 tap('#lvs', e => { const c = e.target.closest('.lv'); if (c) begin(c.dataset.g, +c.dataset.lv); });
 tap('#lvback', () => { SFX.tap(); home('menu'); });
@@ -717,7 +742,7 @@ tap('#dish', e => { if (!G.busy) { unlock(); putIchigo(e); } }, 'pointerdown');
 [0, 1].forEach(i => tap('#pl' + i, e => { // どっちが おおい？は おさらを えらぶ。あわせて いくつは さわって 数えられる
   if (G.busy) return; G.touched = Date.now(); if (G.mode === 'ookii') return ookiiPick(i);
   const d = e.target.closest('.it'); if (d && G.lv === 3) { $$('.plate .it b').forEach(b => b.remove()); const on = !d.classList.contains('ate'); eat(d, on); on ? SFX.back() : SFX.tap(); return; } // ★★★：さわると たべて たしかめられる
-  if (d && !d.querySelector('b')) { const n = $$('.plate .it b').length + 1; num(d, n); SFX.pop(n); }
+  if (d && !d.querySelector('b')) { const n = $$('.plate .it b').length + 1; num(d, n); SFX.pop(n); koe('n' + n); }
 }));
 tap('#same', () => ookiiPick(2));
 tap('#ans', e => { const b = e.target.closest('.btn'); if (b) G.mode === 'ookii' ? diffPick(b) : awasePick(b); });
