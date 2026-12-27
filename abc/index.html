@@ -47,6 +47,9 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 .card:active{transform:translateY(6px) scale(.98)}
 .card .nm{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:50px;line-height:64px;color:var(--c)}
 .card img{position:absolute}
+#mroom{inset:0;border-radius:36px;overflow:hidden;background:radial-gradient(circle,#fff8 7px,transparent 8px) 0 0/50px 50px,linear-gradient(#ffe3ee 0 500px,#f7c9a6 500px)}
+#mroom i{position:absolute;left:62px;top:536px;width:260px;height:46px;border-radius:50%;background:#ff9fc0;border:6px solid #fff}
+.card[data-g=kise] .nm{bottom:4px;-webkit-text-stroke:12px #fff;paint-order:stroke fill}
 /* ずかん */
 #grid{left:39px;top:118px;width:1122px}
 .tile{position:absolute;width:150px;height:166px;border-radius:26px;background:#fff;border:6px solid var(--c);box-shadow:0 6px 0 var(--c);cursor:pointer;transition:transform .1s}
@@ -220,43 +223,42 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 <div id="stage">
   <!-- はじめ -->
   <div id="start" class="scr">
-    <div id="bigabc" class="en a" style="left:0;width:1200px;top:70px;text-align:center;font-size:170px;line-height:200px;-webkit-text-stroke:18px #fff;paint-order:stroke fill"><span style="color:#ff5c93">A</span> <span style="color:#fcc419;animation-delay:.2s">B</span> <span style="color:#339af0;animation-delay:.4s">C</span></div>
-    <div class="ttl" style="top:280px;font-size:92px;line-height:120px">ルルちゃんの えいご</div>
-    <div class="lu a" data-p="wave" style="left:465px;top:390px;width:270px"></div>
+    <div id="bigabc" class="en a" style="left:0;width:1200px;top:14px;text-align:center;font-size:150px;line-height:170px;-webkit-text-stroke:18px #fff;paint-order:stroke fill"><span style="color:#ff5c93">A</span> <span style="color:#fcc419;animation-delay:.2s">B</span> <span style="color:#339af0;animation-delay:.4s">C</span></div>
+    <div class="ttl" style="top:186px;font-size:92px;line-height:120px">ルルちゃんの えいご</div>
+    <div id="sdoll" class="doll" style="left:465px;top:334px;transform:scale(.33)"></div>
     <img src="e/apple.webp" alt="" style="position:absolute;left:180px;top:520px;width:170px">
     <img src="e/dog.webp" alt="" style="position:absolute;left:860px;top:500px;width:190px">
-    <div id="go" class="btn pink" style="left:400px;top:770px;width:400px;height:110px;border-radius:55px;font-size:58px;line-height:104px">はじめる</div>
+    <div id="go" class="btn pink" style="left:400px;top:782px;width:400px;height:104px;border-radius:55px;font-size:58px;line-height:104px">はじめる</div>
   </div>
   <!-- メニュー -->
   <div id="menu" class="scr hide">
     <div class="ttl" style="top:44px;font-size:80px;line-height:110px">なにして あそぶ？</div>
-    <div class="card" data-g="mise" style="left:60px;top:176px;--c:#ff9f43">
-      <img src="e/stall.webp" alt="" style="left:26px;top:76px;width:462px">
-      <img src="e/apple.webp" alt="" style="left:120px;top:128px;height:76px">
-      <img src="e/hat.webp" alt="" style="left:205px;top:134px;height:66px">
-      <img src="e/key.webp" alt="" style="left:322px;top:128px;height:76px">
-      <img src="e/nya_wave.webp" alt="" style="left:6px;top:120px;height:112px">
+    <div class="card" data-g="kise" style="left:30px;top:176px;width:400px;height:676px;--c:#ff7fb0">
+      <div class="a" id="mroom"><i></i><div id="mdoll" class="doll" style="left:28px;top:42px;transform:scale(.4)"></div></div>
+      <div class="nm" style="color:#f0508a">きせかえ</div>
+    </div>
+    <div class="card sm" data-g="mise" style="left:454px;top:176px;--c:#ff9f43">
+      <div class="a" style="left:8px;top:-16px;transform:scale(.66);transform-origin:0 0">
+        <img src="e/stall.webp" alt="" style="left:26px;top:76px;width:462px;max-width:none">
+        <img src="e/apple.webp" alt="" style="left:120px;top:128px;height:76px">
+        <img src="e/hat.webp" alt="" style="left:205px;top:134px;height:66px">
+        <img src="e/key.webp" alt="" style="left:322px;top:128px;height:76px">
+      </div>
+      <img src="e/nya_wave.webp" alt="" style="left:100px;top:98px;height:128px">
       <div class="nm" style="color:#f07c12">おみせやさん</div>
     </div>
-    <div class="card" data-g="kise" style="left:610px;top:176px;--c:#ff7fb0">
-      <div class="a" style="left:24px;top:20px;width:210px;height:212px;border-radius:30px;background:#ffeaf2;overflow:hidden"><div id="mdoll" class="doll" style="left:-5px;top:34px;transform:scale(.27)"></div></div>
-      <img src="e/k/dress1_pink.webp" alt="" style="left:254px;top:30px;height:150px">
-      <img src="e/k/tiara_blue.webp" alt="" style="left:410px;top:30px;width:92px">
-      <img src="e/k/bag_yellow.webp" alt="" style="left:416px;top:104px;width:82px">
-      <div class="nm" style="left:200px;color:#f0508a">きせかえ</div>
-    </div>
-    <div class="card sm" data-g="aisatsu" style="left:60px;top:532px;--c:#69c96f">
+    <div class="card sm" data-g="aisatsu" style="left:824px;top:176px;--c:#69c96f">
       <img src="e/l_wave.webp" alt="" style="left:52px;top:18px;height:206px">
       <img src="e/cha_wave.webp" alt="" style="left:190px;top:88px;height:134px">
       <div class="nm" style="color:#3aa646">あいさつ</div>
     </div>
-    <div class="card sm" data-g="zukan" style="left:427px;top:532px;--c:#ff9f7a">
+    <div class="card sm" data-g="zukan" style="left:454px;top:532px;--c:#ff9f7a">
       <div class="en a" style="left:26px;top:22px;font-size:108px;line-height:130px;color:#ff7a45">Aa</div>
       <img src="e/apple.webp" alt="" style="left:196px;top:34px;width:112px">
       <img src="e/banana.webp" alt="" style="left:112px;top:150px;width:76px">
       <div class="nm" style="color:#f0713c">ABC ずかん</div>
     </div>
-    <div class="card sm" data-g="kiite" style="left:794px;top:532px;--c:#74c0fc">
+    <div class="card sm" data-g="kiite" style="left:824px;top:532px;--c:#74c0fc">
       <div class="spk a" style="left:28px;top:36px;width:100px;height:100px">__SPK__</div>
       <img src="e/dog.webp" alt="" style="left:156px;top:26px;width:138px">
       <img src="e/sun.webp" alt="" style="left:110px;top:138px;width:92px">
@@ -476,9 +478,9 @@ const luPose = p => { $('#lulu').dataset.p = p; drawLulu(); };
 
 // ─────────────── 画面 ───────────────
 function show(id) { $$('.cf').forEach(e => e.remove()); $$('.scr').forEach(e => e.classList.toggle('hide', e.id !== id)); drawLulu(); }
-function menu() {
-  fixWear(); $('#mdoll').innerHTML = dollHTML(SV.wear); show('menu');
-}
+function menu() { myLulu(); show('menu'); }
+// いま きている 服の ルルちゃんを、はじめの 画面と メニューに 出す
+function myLulu() { fixWear(); $('#mdoll').innerHTML = $('#sdoll').innerHTML = dollHTML(SV.wear); }
 $('#go').onclick = () => { unlock(); SFX.tap(); speak('Hello!', 'hello'); menu(); };
 $$('[data-back]').forEach(b => b.onclick = () => { SFX.tap(); G.tok++; S.tok++; speak(''); menu(); });
 $$('.card').forEach(c => c.onclick = () => { unlock(); SFX.tap(); ({ zukan, kiite: level, mise: slevel, aisatsu, kise: () => SV.pend > 0 && gift() || kise() })[c.dataset.g](); });
@@ -806,6 +808,8 @@ $('#giftb').onclick = () => { unlock(); SFX.tap(); gift(); };
 $('#gagain').onclick = () => { SFX.tap(); AGAIN(); };
 $('#gmenu').onclick = () => { SFX.tap(); speak(''); menu(); };
 
+myLulu();
+
 // ─────────────── 公開ページの 案内（ルルちゃんゲーム/公開用/oki.js）が つかう ───────────────
 // 入れるときは 今の きろくに 合わせる（消さない）
 window.KIROKU = {
@@ -819,7 +823,7 @@ window.KIROKU = {
     SV.own = add(SV.own, o.own, x => ALLK.includes(x)); SV.nw = add(SV.nw, o.nw, x => ALLK.includes(x)); SV.seen = add(SV.seen, o.seen, x => /^[A-Z]$/.test(x)); SV.ai = add(SV.ai, o.ai, x => !!GR[x]);
     for (const c in o.clear || {}) if (/^s?[123]$/.test(c) && o.clear[c] > 0) SV.clear[c] = Math.max(SV.clear[c] || 0, Math.floor(o.clear[c]));
     if (o.pend > 0) SV.pend = 1; if (fresh && o.wear && typeof o.wear === 'object') SV.wear = { ...o.wear };
-    fixWear(); save(); return true;
+    save(); myLulu(); return true;
   }
 };
 
