@@ -1007,7 +1007,7 @@ function mkTray(g) {
 function openMk(o) { // o：アルバムから なおすとき
   home('mk'); G.mode = $('#stage').dataset.m = 'make'; pose('l_wave'); $('#mk').className = 'scr'; MK.off = false; MK.d = null; MK.un = []; MK.o = o || SV.now || fresh(); mkSave(); mkDraw();
   mkTray(MK.o.c ? 'fr' : MK.o.s ? 'cr' : pgrp('pl').filter(own).length > 1 ? 'pl' : 'sp'); mkHint(ASK[MK.t]);
-  if (SV.bonus) { mkHint(`がんばった ごほうび！ パーツが ${SV.bonus}こ ふえたよ`, 1); SFX.win(); delete SV.bonus; save(); }
+  if (SV.bonus) { mkHint(`ごほうび！ パーツ ${SV.bonus}こ ゲット！`, 1); SFX.win(); delete SV.bonus; save(); }
 }
 const mkMark = () => { MK.un.push(JSON.stringify(MK.o)); if (MK.un.length > 60) MK.un.shift(); };
 function mkBase(k) { // おさら・だい・クリームを えらぶ
