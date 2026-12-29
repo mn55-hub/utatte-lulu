@@ -15,96 +15,98 @@
 <script>try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch {}</script>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{margin:0;height:100%;overflow:hidden;background:#ffc2d4;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#stage{position:absolute;left:50%;top:50%;width:1200px;height:900px;margin:-450px 0 0 -600px;overflow:hidden;border-radius:24px;background:#fef0d8;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif;font-weight:900;color:#5d3a2e}
+body{position:fixed;left:0;top:0;right:0;bottom:0;width:100%} /* iPad・スマホで さわったときに、画面が 横や 上下に ずれないように とめる（2026-12-29） */
+#stage{position:absolute;left:0;top:0;width:12rem;height:9rem;font-size:0.16rem;overflow:hidden;border-radius:0.24rem;background:#fef0d8;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif;font-weight:900;color:#5d3a2e}
 #stage *{box-sizing:border-box}
 .a{position:absolute}
 img{display:block;-webkit-user-drag:none;pointer-events:none}
-.btn{position:absolute;height:96px;border-radius:48px;color:#fff;font-size:48px;line-height:92px;text-align:center;cursor:pointer;transition:transform .1s;white-space:nowrap}
-.btn:active{transform:translateY(5px) scale(.98)}
-.pink{background:#ff5c93;box-shadow:0 8px 0 #d6336c}
-.gray{background:#8e9cbc;box-shadow:0 8px 0 #69779a}
+.btn{position:absolute;height:0.96rem;border-radius:0.48rem;color:#fff;font-size:0.48rem;line-height:0.92rem;text-align:center;cursor:pointer;transition:transform .1s;white-space:nowrap}
+.btn:active{transform:translateY(0.05rem) scale(.98)}
+.pink{background:#ff5c93;box-shadow:0 0.08rem 0 #d6336c}
+.gray{background:#8e9cbc;box-shadow:0 0.08rem 0 #69779a}
 .hide{display:none!important}
-#bg{left:0;top:0;width:1200px;height:900px}
-#cust{left:40px;top:178px;width:240px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-#cust.away{transform:translateY(330px)}
+#bg{left:0;top:0;width:12rem;height:9rem}
+#cust{left:0.4rem;top:1.78rem;width:2.4rem;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#cust.away{transform:translateY(3.3rem)}
 #cust.hop{animation:hop .5s 2}
 #lulu.hop{animation:hop .5s 3}
-@keyframes hop{50%{transform:translateY(-26px)}}
+@keyframes hop{50%{transform:translateY(-0.26rem)}}
 #case{left:0;top:0}
-.cake{position:absolute;width:92px;height:98px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
-.cake::after{content:'';position:absolute;left:-2px;right:-3px;top:-22px;bottom:-22px}
-.cake img{max-width:92px;max-height:92px}
+.cake{position:absolute;width:0.92rem;height:0.98rem;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.cake::after{content:'';position:absolute;left:-0.02rem;right:-0.03rem;top:-0.22rem;bottom:-0.22rem}
+.cake img{max-width:0.92rem;max-height:0.92rem}
 .cake.gone{visibility:hidden}
 .cake.no{animation:no .35s}
 .cake.hint{animation:hint .6s 2}
-@keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-@keyframes hint{50%{transform:translateY(-14px) scale(1.08)}}
-#box{left:590px;top:142px;width:350px;height:290px;transition:transform .9s cubic-bezier(.5,0,.3,1)}
-#box>img{position:absolute;left:0;top:0;width:350px}
-#boxf{clip-path:inset(206px 0 0 0)}
-#boxr{top:auto!important;bottom:0;left:-6px!important;width:362px!important}
-#inbox img{position:absolute;width:58px;transform-origin:50% 100%}
+@keyframes no{25%{transform:translateX(-0.09rem)}75%{transform:translateX(0.09rem)}}
+@keyframes hint{50%{transform:translateY(-0.14rem) scale(1.08)}}
+#box{left:5.9rem;top:1.42rem;width:3.5rem;height:2.9rem;transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#box>img{position:absolute;left:0;top:0;width:3.5rem}
+#boxf{clip-path:inset(2.06rem 0 0 0)}
+#boxr{top:auto!important;bottom:0;left:-0.06rem!important;width:3.62rem!important}
+#inbox img{position:absolute;width:0.58rem;transform-origin:50% 100%}
 #inbox img.on{animation:hint .4s}
-#badge{left:290px;top:214px;width:88px;height:88px;border-radius:50%;background:#ff5c93;border:6px solid #fff;color:#fff;font-size:58px;line-height:72px;text-align:center}
+#badge{left:2.9rem;top:2.14rem;width:0.88rem;height:0.88rem;border-radius:50%;background:#ff5c93;border:0.06rem solid #fff;color:#fff;font-size:0.58rem;line-height:0.72rem;text-align:center}
 #badge.pop,.btn.pop{animation:pop .3s}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}}
-#bub{left:258px;top:126px;width:330px;height:236px}
+#bub{left:2.58rem;top:1.26rem;width:3.3rem;height:2.36rem}
 #bub svg{position:absolute;left:0;top:0}
-#bubt{position:absolute;left:38px;right:4px;top:14px;text-align:center;font-size:34px;line-height:46px}
-#bubt .o{display:flex;align-items:center;justify-content:center;height:88px;font-size:46px}
-#bubt .o img{height:80px;margin-right:12px}
-#bubt .o b{font-size:88px;line-height:88px;color:#ff3d7f;margin:-12px 4px 0 0}
-#bubt .m{font-size:44px;line-height:60px;padding-top:26px}
+#bubt{position:absolute;left:0.38rem;right:0.04rem;top:0.14rem;text-align:center;font-size:0.34rem;line-height:0.46rem}
+#bubt .o{display:flex;align-items:center;justify-content:center;height:0.88rem;font-size:0.46rem}
+#bubt .o img{height:0.8rem;margin-right:0.12rem}
+#bubt .o b{font-size:0.88rem;line-height:0.88rem;color:#ff3d7f;margin:-0.12rem 0.04rem 0 0}
+#bubt .m{font-size:0.44rem;line-height:0.6rem;padding-top:0.26rem}
 #bub.no{animation:no .35s}
-#bubt .o2{display:flex;align-items:center;justify-content:center;height:72px;font-size:38px}
-#bubt .o2 img{height:62px;margin-right:12px}
-#bubt .o2 b{font-size:68px;line-height:72px;color:#ff3d7f;margin:-10px 4px 0 0}
-#bubt .ms{display:flex;align-items:center;justify-content:center;height:50px;font-size:26px;white-space:nowrap}
-#bubt .ms img{height:46px;margin-right:8px}
-#bubt .eq{font-size:50px;line-height:76px;color:#ff3d7f;white-space:nowrap}
-.dots{display:flex;justify-content:center;gap:9px;height:40px;align-items:center}
-.dot{width:34px;height:34px;border-radius:50%;background:#ff3d7f;border:4px solid #ff3d7f}
+#bubt .o2{display:flex;align-items:center;justify-content:center;height:0.72rem;font-size:0.38rem}
+#bubt .o2 img{height:0.62rem;margin-right:0.12rem}
+#bubt .o2 b{font-size:0.68rem;line-height:0.72rem;color:#ff3d7f;margin:-0.1rem 0.04rem 0 0}
+#bubt .ms{display:flex;align-items:center;justify-content:center;height:0.5rem;font-size:0.26rem;white-space:nowrap}
+#bubt .ms img{height:0.46rem;margin-right:0.08rem}
+#bubt .eq{font-size:0.5rem;line-height:0.76rem;color:#ff3d7f;white-space:nowrap}
+.dots{display:flex;justify-content:center;gap:0.09rem;height:0.4rem;align-items:center}
+.dot{width:0.34rem;height:0.34rem;border-radius:50%;background:#ff3d7f;border:0.04rem solid #ff3d7f}
 .dot.off{background:#fff}
 .dot.over{background:#8e9cbc;border-color:#8e9cbc}
-#say{left:262px;top:122px;width:438px;height:130px}
+#say{left:2.62rem;top:1.22rem;width:4.38rem;height:1.3rem}
 #say svg{position:absolute;left:0;top:0}
-#say div{position:absolute;left:0;width:400px;top:0;line-height:124px;text-align:center;font-size:48px;white-space:nowrap}
-#prog{left:380px;top:14px;display:flex;gap:14px}
-#prog i{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.75);border:5px solid #ffb3cc;display:flex;align-items:center;justify-content:center}
-#prog i img{width:58px}
+#say div{position:absolute;left:0;width:4rem;top:0;line-height:1.24rem;text-align:center;font-size:0.48rem;white-space:nowrap}
+#prog{left:3.8rem;top:0.14rem;display:flex;gap:0.14rem}
+#prog i{width:0.76rem;height:0.76rem;border-radius:50%;background:rgba(255,255,255,.75);border:0.05rem solid #ffb3cc;display:flex;align-items:center;justify-content:center}
+#prog i img{width:0.58rem}
 #prog i.now{border-color:#ff5c93}
-#home{left:22px;top:20px;width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid #ffb3cc;cursor:pointer}
-#cnt{left:590px;top:108px;width:350px;text-align:center;font-size:150px;line-height:150px;color:#ff3d7f;-webkit-text-stroke:14px #fff;paint-order:stroke fill;pointer-events:none}
-.fly{position:absolute;z-index:50;width:92px;pointer-events:none}
-.cf{position:absolute;top:-30px;width:20px;height:20px;border-radius:5px;z-index:60;pointer-events:none;animation:fall 2.4s linear forwards}
-@keyframes fall{to{transform:translate(var(--x),960px) rotate(700deg)}}
+#home{left:0.22rem;top:0.2rem;width:0.74rem;height:0.74rem;border-radius:50%;background:#fff;border:0.05rem solid #ffb3cc;cursor:pointer}
+#cnt{left:5.9rem;top:1.08rem;width:3.5rem;text-align:center;font-size:1.5rem;line-height:1.5rem;color:#ff3d7f;-webkit-text-stroke:0.14rem #fff;paint-order:stroke fill;pointer-events:none}
+.fly{position:absolute;z-index:50;width:0.92rem;pointer-events:none}
+.cf{position:absolute;top:-0.3rem;width:0.2rem;height:0.2rem;border-radius:0.05rem;z-index:60;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translate(var(--x),9.6rem) rotate(700deg)}}
 .scr{position:absolute;inset:0;z-index:80}
-.ttl{position:absolute;left:0;width:1200px;text-align:center;color:#ff3d7f;-webkit-text-stroke:16px #fff;paint-order:stroke fill;white-space:nowrap}
+.ttl{position:absolute;left:0;width:12rem;text-align:center;color:#ff3d7f;-webkit-text-stroke:0.16rem #fff;paint-order:stroke fill;white-space:nowrap}
 /* あそびごとに 見せるもの（#stage の data-m が あそびの 名前） */
 .only{display:none}
 #stage[data-m=kuda] .kuda,#stage[data-m=ichigo] .ichigo,#stage[data-m=ookii] .ookii,#stage[data-m=awase] .awase,#stage[data-m=kuku] .kuku{display:block}
-#stage[data-m=ookii] #cust{left:165px;top:205px;width:225px}
-#cust2{left:810px;top:205px;width:225px}
+#stage[data-m=ookii] #cust{left:1.65rem;top:2.05rem;width:2.25rem}
+#cust2{left:8.1rem;top:2.05rem;width:2.25rem}
 #cust2.hop{animation:hop .5s 2}
 #table{left:0;top:0}
 /* いちご のせ */
-#whole{left:372px;top:372px;width:440px}
+#whole{left:3.72rem;top:3.72rem;width:4.4rem}
 #whole>img{width:100%}
 #whole .up{position:absolute;transform:translate(-50%,-92%);transition:left .25s,top .25s,width .25s}
 #whole .up img{width:100%}
 #whole .up.on img{animation:hint .4s}
-#wbadge{left:352px;top:262px;width:88px;height:88px;border-radius:50%;background:#ff5c93;border:6px solid #fff;color:#fff;font-size:58px;line-height:72px;text-align:center}
+#wbadge{left:3.52rem;top:2.62rem;width:0.88rem;height:0.88rem;border-radius:50%;background:#ff5c93;border:0.06rem solid #fff;color:#fff;font-size:0.58rem;line-height:0.72rem;text-align:center}
 #wbadge.pop{animation:pop .3s}
-#dish{left:812px;top:462px;width:376px;height:288px;cursor:pointer}
+#dish{left:8.12rem;top:4.62rem;width:3.76rem;height:2.88rem;cursor:pointer}
 #dish>img{width:100%}
-#dish .ib{position:absolute;width:66px}
+#dish .ib{position:absolute;width:0.66rem}
 #dish .ib.gone{visibility:hidden}
 #dish.hint .ib{animation:hint .6s 2}
 /* おさら 2まい（どっちが おおい？・あわせて いくつ） */
-.plate{top:440px;width:440px;height:338px;transition:transform .25s}
+.plate{top:4.4rem;width:4.4rem;height:3.38rem;transition:transform .25s}
 .plate>img{width:100%}
-#pl0{left:60px}#pl1{left:700px}
+#pl0{left:0.6rem}#pl1{left:7rem}
 #stage[data-m=ookii] .plate{cursor:pointer}
 #stage[data-m=ookii] .plate:active{transform:scale(.97)}
 .plate.win{transform:scale(1.07)}
@@ -113,158 +115,164 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 .it{position:absolute;display:flex;align-items:flex-end;justify-content:center}
 .it img{max-width:100%;max-height:100%}
 .it.on{animation:hint .4s}
-.it b{position:absolute;right:-8px;top:-12px;width:44px;height:44px;border-radius:50%;background:#ff5c93;border:4px solid #fff;color:#fff;font-size:30px;line-height:35px;text-align:center}
+.it b{position:absolute;right:-0.08rem;top:-0.12rem;width:0.44rem;height:0.44rem;border-radius:50%;background:#ff5c93;border:0.04rem solid #fff;color:#fff;font-size:0.3rem;line-height:0.35rem;text-align:center}
 .it.dim{opacity:.28}
 .it.ate{opacity:.4}
-.hid{position:absolute;left:78px;top:24px;width:284px}
+.hid{position:absolute;left:0.78rem;top:0.24rem;width:2.84rem}
 .hid img{width:100%}
-.hid b{position:absolute;right:-14px;top:104px;min-width:104px;height:104px;border-radius:52px;background:#ff5c93;border:6px solid #fff;color:#fff;font-size:66px;line-height:88px;text-align:center}
+.hid b{position:absolute;right:-0.14rem;top:1.04rem;min-width:1.04rem;height:1.04rem;border-radius:0.52rem;background:#ff5c93;border:0.06rem solid #fff;color:#fff;font-size:0.66rem;line-height:0.88rem;text-align:center}
 .boxed .its{visibility:hidden}
 #stage.one #pl1,#stage.one #to{display:none}
-#stage.one #pl0{left:380px}
-.pn{top:372px;width:150px;text-align:center;font-size:110px;line-height:110px;color:#ff3d7f;-webkit-text-stroke:14px #fff;paint-order:stroke fill;pointer-events:none}
-#pn0{left:205px}#pn1{left:845px}
-#to{left:530px;top:560px;width:140px;text-align:center;font-size:88px;line-height:100px;color:#ff3d7f;-webkit-text-stroke:14px #fff;paint-order:stroke fill}
-#q{text-align:center;background:#fff;border:5px solid #5d3a2e;border-radius:44px;white-space:nowrap}
-#stage[data-m=ookii] #q{left:250px;top:100px;width:700px;height:84px;font-size:46px;line-height:72px}
-#stage[data-m=awase] #q{left:286px;top:108px;width:600px;height:176px;font-size:31px;line-height:56px;padding-top:12px}
-#stage[data-m=awase] #q::after{content:'';position:absolute;right:-26px;top:66px;width:30px;height:30px;background:#fff;border:solid #5d3a2e;border-width:5px 5px 0 0;transform:translateX(-12px) rotate(45deg)}
-#q b{color:#ff3d7f;font-size:1.3em;margin:0 2px}
-#q .big{font-size:56px;line-height:86px}
-#ans .btn{top:780px;width:200px;height:104px;border-radius:52px;font-size:74px;line-height:98px}
-#ans .btn.ng{background:#c9b8bd;box-shadow:0 8px 0 #a8969b}
+#stage.one #pl0{left:3.8rem}
+.pn{top:3.72rem;width:1.5rem;text-align:center;font-size:1.1rem;line-height:1.1rem;color:#ff3d7f;-webkit-text-stroke:0.14rem #fff;paint-order:stroke fill;pointer-events:none}
+#pn0{left:2.05rem}#pn1{left:8.45rem}
+#to{left:5.3rem;top:5.6rem;width:1.4rem;text-align:center;font-size:0.88rem;line-height:1rem;color:#ff3d7f;-webkit-text-stroke:0.14rem #fff;paint-order:stroke fill}
+#q{text-align:center;background:#fff;border:0.05rem solid #5d3a2e;border-radius:0.44rem;white-space:nowrap}
+#stage[data-m=ookii] #q{left:2.5rem;top:1rem;width:7rem;height:0.84rem;font-size:0.46rem;line-height:0.72rem}
+#stage[data-m=awase] #q{left:2.86rem;top:1.08rem;width:6rem;height:1.76rem;font-size:0.31rem;line-height:0.56rem;padding-top:0.12rem}
+#stage[data-m=awase] #q::after{content:'';position:absolute;right:-0.26rem;top:0.66rem;width:0.3rem;height:0.3rem;background:#fff;border:solid #5d3a2e;border-width:0.05rem 0.05rem 0 0;transform:translateX(-0.12rem) rotate(45deg)}
+#q b{color:#ff3d7f;font-size:1.3em;margin:0 0.02rem}
+#q .big{font-size:0.56rem;line-height:0.86rem}
+#ans .btn{top:7.8rem;width:2rem;height:1.04rem;border-radius:0.52rem;font-size:0.74rem;line-height:0.98rem}
+#ans .btn.ng{background:#c9b8bd;box-shadow:0 0.08rem 0 #a8969b}
 /* ★を えらぶ */
 #level,#fig{background:rgba(255,240,246,.94)}
-.lv{position:absolute;top:214px;width:336px;height:520px;border-radius:48px;background:#fff;border:8px solid var(--c);box-shadow:0 10px 0 var(--c);cursor:pointer;text-align:center;transition:transform .1s}
-.lv:active{transform:translateY(6px) scale(.98)}
-.lv .st{height:100px;margin-top:22px;display:flex;justify-content:center;gap:6px}
-.lv .st svg{width:88px;height:88px}
-.lv .pc{position:absolute;left:0;right:0;top:140px;height:200px}
+.lv{position:absolute;top:2.14rem;width:3.36rem;height:5.2rem;border-radius:0.48rem;background:#fff;border:0.08rem solid var(--c);box-shadow:0 0.1rem 0 var(--c);cursor:pointer;text-align:center;transition:transform .1s}
+.lv:active{transform:translateY(0.06rem) scale(.98)}
+.lv .st{height:1rem;margin-top:0.22rem;display:flex;justify-content:center;gap:0.06rem}
+.lv .st svg{width:0.88rem;height:0.88rem}
+.lv .pc{position:absolute;left:0;right:0;top:1.4rem;height:2rem}
 .lv .pc>*{position:absolute}
-.lv .nm{position:absolute;left:0;right:0;top:350px;font-size:42px;line-height:64px;white-space:nowrap}
-.lv .ok{position:absolute;left:0;right:0;top:428px;font-size:34px;line-height:54px;color:#ff3d7f}
-.card .sts{position:absolute;right:26px;top:-30px;display:flex;gap:2px;padding:3px 14px;border-radius:28px;background:#fff;border:6px solid var(--c)}
-.sts svg{width:38px;height:38px}
+.lv .nm{position:absolute;left:0;right:0;top:3.5rem;font-size:0.42rem;line-height:0.64rem;white-space:nowrap}
+.lv .ok{position:absolute;left:0;right:0;top:4.28rem;font-size:0.34rem;line-height:0.54rem;color:#ff3d7f}
+.card .sts{position:absolute;right:0.26rem;top:-0.3rem;display:flex;gap:0.02rem;padding:0.03rem 0.14rem;border-radius:0.28rem;background:#fff;border:0.06rem solid var(--c)}
+.sts svg{width:0.38rem;height:0.38rem}
 /* おかしの フィギュア */
-#tofig{left:900px;top:36px;width:272px;height:108px;border-radius:54px;background:#fff;border:6px solid #ffb3cc;box-shadow:0 7px 0 #ffb3cc;color:#5d3a2e;font-size:28px;line-height:40px;padding:8px 14px 0 84px;text-align:center}
-#tofig img{position:absolute;left:14px;top:12px;width:72px}
-#tofig b{font-size:40px;color:#ff3d7f}
-.tab{position:absolute;top:128px;width:212px;height:84px;border-radius:28px 28px 0 0;background:#ffd6e3;font-size:25px;line-height:84px;text-align:center;cursor:pointer;white-space:nowrap}
+#tofig{left:9rem;top:0.36rem;width:2.72rem;height:1.08rem;border-radius:0.54rem;background:#fff;border:0.06rem solid #ffb3cc;box-shadow:0 0.07rem 0 #ffb3cc;color:#5d3a2e;font-size:0.28rem;line-height:0.4rem;padding:0.08rem 0.14rem 0 0.84rem;text-align:center}
+#tofig img{position:absolute;left:0.14rem;top:0.12rem;width:0.72rem}
+#tofig b{font-size:0.4rem;color:#ff3d7f}
+.tab{position:absolute;top:1.28rem;width:2.12rem;height:0.84rem;border-radius:0.28rem 0.28rem 0 0;background:#ffd6e3;font-size:0.25rem;line-height:0.84rem;text-align:center;cursor:pointer;white-space:nowrap}
 .tab.now{background:#fff;color:#ff3d7f}
-#fcase{left:50px;top:212px;width:1100px;height:486px;background:#fff;border-radius:0 0 40px 40px;box-shadow:0 10px 0 #ffb3cc}
-.cell{position:absolute;width:196px;height:226px;cursor:pointer}
-.cell::before{content:'';position:absolute;left:4px;right:4px;bottom:34px;height:22px;border-radius:50%;background:#ffe3ec}
-.cell img{position:absolute;left:50%;bottom:42px;max-width:176px;max-height:176px;transform:translateX(-50%)}
+#fcase{left:0.5rem;top:2.12rem;width:11rem;height:4.86rem;background:#fff;border-radius:0 0 0.4rem 0.4rem;box-shadow:0 0.1rem 0 #ffb3cc}
+.cell{position:absolute;width:1.96rem;height:2.26rem;cursor:pointer}
+.cell::before{content:'';position:absolute;left:0.04rem;right:0.04rem;bottom:0.34rem;height:0.22rem;border-radius:50%;background:#ffe3ec}
+.cell img{position:absolute;left:50%;bottom:0.42rem;max-width:1.76rem;max-height:1.76rem;transform:translateX(-50%)}
 .cell.no{cursor:default;animation:none}
 .cell.no img{filter:brightness(0);opacity:.13}
-.cell div{position:absolute;left:-10px;right:-10px;bottom:0;text-align:center;font-size:21px;line-height:34px;white-space:nowrap}
-.cell.big{width:208px;height:340px}.cell.big img{max-width:204px;max-height:280px}
-#fmsg{left:0;width:1200px;top:712px;text-align:center;font-size:40px;line-height:64px}
+.cell div{position:absolute;left:-0.1rem;right:-0.1rem;bottom:0;text-align:center;font-size:0.21rem;line-height:0.34rem;white-space:nowrap}
+.cell.big{width:2.08rem;height:3.4rem}.cell.big img{max-width:2.04rem;max-height:2.8rem}
+#fmsg{left:0;width:12rem;top:7.12rem;text-align:center;font-size:0.4rem;line-height:0.64rem}
 #fmsg b{color:#ff3d7f;font-size:1.4em}
 #zoom{background:rgba(93,58,46,.6);z-index:85;cursor:pointer}
-#zoom img{position:absolute;left:350px;top:140px;width:500px;height:500px;object-fit:contain}
-#zoom div{position:absolute;left:0;right:0;top:690px;text-align:center;font-size:68px;line-height:100px;color:#ff3d7f;-webkit-text-stroke:16px #fff;paint-order:stroke fill}
-#gift{left:340px;top:170px;width:520px;height:480px;cursor:pointer}
-#gift .bx{position:absolute;left:75px;top:80px;width:370px;animation:hint .8s infinite}
-#gift.sp .bx{filter:drop-shadow(0 0 22px #ffc53d) drop-shadow(0 0 22px #ffc53d)}
-#gift .fg{position:absolute;left:45px;top:25px;width:430px;height:430px;object-fit:contain;animation:born .7s cubic-bezier(.3,1.6,.5,1)}
+#zoom img{position:absolute;left:3.5rem;top:1.4rem;width:5rem;height:5rem;object-fit:contain}
+#zoom div{position:absolute;left:0;right:0;top:6.9rem;text-align:center;font-size:0.68rem;line-height:1rem;color:#ff3d7f;-webkit-text-stroke:0.16rem #fff;paint-order:stroke fill}
+#gift{left:3.4rem;top:1.7rem;width:5.2rem;height:4.8rem;cursor:pointer}
+#gift .bx{position:absolute;left:0.75rem;top:0.8rem;width:3.7rem;animation:hint .8s infinite}
+#gift.sp .bx{filter:drop-shadow(0 0 0.22rem #ffc53d) drop-shadow(0 0 0.22rem #ffc53d)}
+#gift .fg{position:absolute;left:0.45rem;top:0.25rem;width:4.3rem;height:4.3rem;object-fit:contain;animation:born .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes born{from{transform:scale(0) rotate(-40deg)}}
-#gift.open::before{content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(#fff 20%,#fff3bf 45%,rgba(255,243,191,0) 70%)}
+#gift.open::before{content:'';position:absolute;inset:-0.3rem;border-radius:50%;background:radial-gradient(#fff 20%,#fff3bf 45%,rgba(255,243,191,0) 70%)}
 #endm b{color:#ff3d7f;font-size:1.4em}
 /* あそびを えらぶ */
 #menu{background:rgba(255,240,246,.86)}
-.card{position:absolute;width:675px;height:320px;transform:scale(.77);transform-origin:0 0;border-radius:48px;background:#fff;border:8px solid var(--c);box-shadow:0 10px 0 var(--c);cursor:pointer;transition:transform .1s}
-.card:active{transform:translateY(5px) scale(.76)}
-.card:not(.wide)>img,.card:not(.wide)>span:not(.sts){margin-left:77px}
-.card.wide{width:1390px;height:166px}
-.card.wide>div{left:430px;right:auto;bottom:22px;font-size:76px;line-height:110px}
-.card>div{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:60px;line-height:72px;white-space:nowrap}
+.card{position:absolute;width:6.75rem;height:3.2rem;transform:scale(.77);transform-origin:0 0;border-radius:0.48rem;background:#fff;border:0.08rem solid var(--c);box-shadow:0 0.1rem 0 var(--c);cursor:pointer;transition:transform .1s}
+.card:active{transform:translateY(0.05rem) scale(.76)}
+.card:not(.wide)>img,.card:not(.wide)>span:not(.sts){margin-left:0.77rem}
+.card.wide{width:13.9rem;height:1.66rem}
+.card.wide>div{left:4.3rem;right:auto;bottom:0.22rem;font-size:0.76rem;line-height:1.1rem}
+.card>div{position:absolute;left:0;right:0;bottom:0.08rem;text-align:center;font-size:0.6rem;line-height:0.72rem;white-space:nowrap}
 .card img{position:absolute}
-.dots.s{gap:5px}
-.dots.s .dot{width:23px;height:23px;border-width:3px}
+.dots.s{gap:0.05rem}
+.dots.s .dot{width:0.23rem;height:0.23rem;border-width:0.03rem}
 /* くく（九九） */
 img[src*=k_sasami]{clip-path:inset(0 0 0 6%)}
-#kq{left:290px;top:102px;width:610px;min-height:216px;padding:14px 10px 12px;text-align:center;background:#fff;border:5px solid #5d3a2e;border-radius:44px;font-size:38px;line-height:54px;white-space:nowrap;display:none}
+#kq{left:2.9rem;top:1.02rem;width:6.1rem;min-height:2.16rem;padding:0.14rem 0.1rem 0.12rem;text-align:center;background:#fff;border:0.05rem solid #5d3a2e;border-radius:0.44rem;font-size:0.38rem;line-height:0.54rem;white-space:nowrap;display:none}
 #stage[data-m=kuku] #kq{display:flex;flex-direction:column;justify-content:center}
-#kq b{color:#ff3d7f;font-size:78px;line-height:84px;margin-right:4px}
-#kq .f{font-size:96px;line-height:112px}
-#kq .y{font-size:46px;line-height:60px}
+#kq b{color:#ff3d7f;font-size:0.78rem;line-height:0.84rem;margin-right:0.04rem}
+#kq .f{font-size:0.96rem;line-height:1.12rem}
+#kq .y{font-size:0.46rem;line-height:0.6rem}
 #kq i,.ur i{font-style:normal;color:#ff6b3d}
 #kq .h{color:#4dabf7}
-#kq .m{font-size:52px;line-height:76px;color:#ff3d7f}
-.kp{position:absolute;width:200px;height:128px}
+#kq .m{font-size:0.52rem;line-height:0.76rem;color:#ff3d7f}
+.kp{position:absolute;width:2rem;height:1.28rem}
 .kp img{position:absolute}
 .kp.in{animation:kin .35s cubic-bezier(.3,1.5,.5,1)}
-@keyframes kin{from{transform:translateY(-60px) scale(.5);opacity:0}}
+@keyframes kin{from{transform:translateY(-0.6rem) scale(.5);opacity:0}}
 .kp.on{animation:hint .4s}
-.kp b{position:absolute;right:-14px;bottom:-14px;min-width:66px;height:58px;padding:0 10px;border-radius:29px;background:#ff5c93;border:4px solid #fff;color:#fff;font-size:38px;line-height:48px;text-align:center}
-#kbtn .btn{top:782px}
+.kp b{position:absolute;right:-0.14rem;bottom:-0.14rem;min-width:0.66rem;height:0.58rem;padding:0 0.1rem;border-radius:0.29rem;background:#ff5c93;border:0.04rem solid #fff;color:#fff;font-size:0.38rem;line-height:0.48rem;text-align:center}
+#kbtn .btn{top:7.82rem}
 #dan,#uta{background:rgba(255,240,246,.94)}
-.dn{position:absolute;width:336px;height:190px;border-radius:36px;background:#fff;border:7px solid var(--c);box-shadow:0 8px 0 var(--c);cursor:pointer;transition:transform .1s}
-.dn:active{transform:translateY(5px) scale(.98)}
-.dn>div{position:absolute;left:20px;top:14px;font-size:54px;line-height:70px;white-space:nowrap}
-.dn>img{position:absolute;right:16px;bottom:18px;width:104px}
-.dn .ss{position:absolute;left:18px;bottom:18px;display:flex;gap:2px;font-size:30px;line-height:44px}
-.dn .ss svg{width:50px;height:50px}
+.dn{position:absolute;width:3.36rem;height:1.9rem;border-radius:0.36rem;background:#fff;border:0.07rem solid var(--c);box-shadow:0 0.08rem 0 var(--c);cursor:pointer;transition:transform .1s}
+.dn:active{transform:translateY(0.05rem) scale(.98)}
+.dn>div{position:absolute;left:0.2rem;top:0.14rem;font-size:0.54rem;line-height:0.7rem;white-space:nowrap}
+.dn>img{position:absolute;right:0.16rem;bottom:0.18rem;width:1.04rem}
+.dn .ss{position:absolute;left:0.18rem;bottom:0.18rem;display:flex;gap:0.02rem;font-size:0.3rem;line-height:0.44rem}
+.dn .ss svg{width:0.5rem;height:0.5rem}
 .dn.no{cursor:default;opacity:.5;box-shadow:none}
 .dn.no:active{transform:none}
-.ur{position:absolute;width:530px;height:112px;border-radius:32px;background:#fff;border:6px solid #ffd6e3;font-size:52px;line-height:62px;text-align:center;white-space:nowrap;opacity:.45;transition:transform .15s,opacity .2s}
-.ur>div{font-size:32px;line-height:38px}
+.ur{position:absolute;width:5.3rem;height:1.12rem;border-radius:0.32rem;background:#fff;border:0.06rem solid #ffd6e3;font-size:0.52rem;line-height:0.62rem;text-align:center;white-space:nowrap;opacity:.45;transition:transform .15s,opacity .2s}
+.ur>div{font-size:0.32rem;line-height:0.38rem}
 .ur i{visibility:hidden}
 .ur.a1,.ur.a2{opacity:1}.ur.a2 i{visibility:visible}
 .ur.now{border-color:#ff5c93;transform:scale(1.05);z-index:2}
-#ucat{left:640px;top:654px;height:128px;display:flex;gap:40px;width:530px;justify-content:center}
-#ucat img{height:128px;width:auto;flex:none;object-fit:contain}
+#ucat{left:6.4rem;top:6.54rem;height:1.28rem;display:flex;gap:0.4rem;width:5.3rem;justify-content:center}
+#ucat img{height:1.28rem;width:auto;flex:none;object-fit:contain}
 #ucat.hop img{animation:uhop .52s infinite}
-@keyframes uhop{50%{transform:translateY(-14px)}}
+@keyframes uhop{50%{transform:translateY(-0.14rem)}}
 /* ケーキづくり */
 #stage[data-m=make] .make{display:block}
 #stage[data-m=make] #cust{display:none}
 #mk{touch-action:none}
-#mkw{left:0;top:0;width:1200px;height:600px;transform-origin:600px 560px;transition:transform .4s}
-#mk.fin #mkw{transform:translateY(96px) scale(1.16)}
+#mkw{left:0;top:0;width:12rem;height:6rem;transform-origin:6rem 5.6rem;transition:transform .4s}
+#mk.fin #mkw{transform:translate(-0.5rem,0.96rem) scale(1.16)} /* 右に 3人が ならべるように、すこし 左へ */
+#mk.fin.wide #mkw{transform:translate(-0.52rem,0.8rem) scale(1.03)} /* タルト・モンブランは はばが 広いので、すこし 小さく */
 .cz img{position:absolute}
 .di{position:absolute;transform:translate(-50%,-100%);cursor:pointer}
-.di::after{content:'';position:absolute;inset:-8px}
+.di::after{content:'';position:absolute;inset:-0.08rem}
 .di img{position:static;width:100%}
 .di.tp{transform:translate(-50%,-91%)}
 .di.tp img{clip-path:inset(0 0 9% 0)}
-.di.held{z-index:9;filter:drop-shadow(0 12px 6px rgba(93,58,46,.35))}
+.di.held{z-index:9;filter:drop-shadow(0 0.12rem 0.06rem rgba(93,58,46,.35))}
 .di.del{opacity:.4}
 .di.new{animation:dnew .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes dnew{from{translate:0 -70px;opacity:0}}
+@keyframes dnew{from{translate:0 -0.7rem;opacity:0}}
 .di b{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff6e0;line-height:1.12;white-space:nowrap}
-#mkh{left:240px;top:14px;width:680px;text-align:center;font-size:42px;line-height:64px;color:#ff3d7f;-webkit-text-stroke:12px #fff;paint-order:stroke fill;white-space:nowrap}
+#mkh{left:2.4rem;top:0.14rem;width:6.8rem;text-align:center;font-size:0.42rem;line-height:0.64rem;color:#ff3d7f;-webkit-text-stroke:0.12rem #fff;paint-order:stroke fill;white-space:nowrap}
 #mkh.pop{animation:pop .3s}
-#mkt{left:0;top:606px;width:1200px;height:294px;background:#fff;border-top:6px solid #ffb3cc}
+#mkt{left:0;top:6.06rem;width:12rem;height:2.94rem;background:#fff;border-top:0.06rem solid #ffb3cc}
 #mkt.del{background:#ffe3e3}
-#mktabs div{position:absolute;top:8px;height:66px;border-radius:33px;background:#ffe3ec;font-size:25px;line-height:66px;text-align:center;cursor:pointer;white-space:nowrap}
+#mktabs div{position:absolute;top:0.08rem;height:0.66rem;border-radius:0.33rem;background:#ffe3ec;font-size:0.25rem;line-height:0.66rem;text-align:center;cursor:pointer;white-space:nowrap}
 #mktabs .now{background:#ff5c93;color:#fff}
 #mktabs .off{opacity:.4}
-.pc2{position:absolute;top:84px;width:142px;height:196px;cursor:pointer;border-radius:26px;border:5px solid transparent}
-.pc2.s{height:98px}.pc2.s img{top:47px;max-height:90px;max-width:120px}.pc2.s div{top:32px}
+.pc2{position:absolute;top:0.84rem;width:1.42rem;height:1.96rem;cursor:pointer;border-radius:0.26rem;border:0.05rem solid transparent}
+.pc2.s{height:0.98rem}.pc2.s img{top:0.47rem;max-height:0.9rem;max-width:1.2rem}.pc2.s div{top:0.32rem}
 .pc2.sel{border-color:#ff5c93;background:#fff0f5}
-.pc2 img{position:absolute;left:50%;top:70px;max-width:124px;max-height:124px;transform:translate(-50%,-50%)}
-.pc2 div{position:absolute;left:-10px;right:-10px;top:131px;text-align:center;font-size:21px;line-height:26px}
+.pc2 img{position:absolute;left:50%;top:0.7rem;max-width:1.24rem;max-height:1.24rem;transform:translate(-50%,-50%)}
+.pc2 div{position:absolute;left:-0.1rem;right:-0.1rem;top:1.31rem;text-align:center;font-size:0.21rem;line-height:0.26rem}
 .pc2.no img{filter:brightness(0);opacity:.13}
-.pc2.no div{font-size:30px;opacity:.5}
-#mkb .btn{height:84px;line-height:80px;font-size:40px;left:950px;width:226px}
+.pc2.no div{font-size:0.3rem;opacity:.5}
+#mkb .btn{height:0.84rem;line-height:0.8rem;font-size:0.4rem;left:9.5rem;width:2.26rem}
 #mk.fin #mkt,#mk.fin #mkb,#mkf,#mkcat{display:none}
-#mk.fin #mkcat{display:block}
+#mk.fin #mkcat,#mk.fin #mkkids{display:block}
+#mkkids{display:none;left:7.8rem;top:0;width:4.2rem;height:4.25rem;overflow:hidden}
+#mkkids img{position:absolute}
+#mkkids.hop img{animation:uhop .52s 8}
+#mkkids.hop img:nth-child(2){animation-delay:.13s}
+#mkkids.hop img:nth-child(3){animation-delay:.26s}
 #mk.done #mkf{display:block}
-#mkcat img{position:absolute;top:520px;height:160px}
+#mkcat img{position:absolute;top:5.2rem;height:1.6rem}
 #mkcat.hop img{animation:uhop .52s 8}
-.xb{left:22px;top:20px;width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid #ffb3cc;cursor:pointer}
+.xb{left:0.22rem;top:0.2rem;width:0.74rem;height:0.74rem;border-radius:50%;background:#fff;border:0.05rem solid #ffb3cc;cursor:pointer}
 #alb,#mktx{background:rgba(255,240,246,.97)}
-.mc{position:absolute;width:264px;height:290px;border-radius:32px;background:#fff;border:6px solid #ffb3cc;cursor:pointer;overflow:hidden}
-.mc .cz{position:absolute;left:-114px;top:4px;width:1200px;height:600px;transform:scale(.4);transform-origin:0 0;pointer-events:none}
+.mc{position:absolute;width:2.64rem;height:2.9rem;border-radius:0.32rem;background:#fff;border:0.06rem solid #ffb3cc;cursor:pointer;overflow:hidden}
+.mc .cz{position:absolute;left:-1.14rem;top:0.04rem;width:12rem;height:6rem;transform:scale(.4);transform-origin:0 0;pointer-events:none}
 #albz{background:#fff0f6;z-index:86}
-#albz .cz{position:absolute;left:0;top:60px;width:1200px;height:600px;transform:scale(1.1);transform-origin:600px 300px;pointer-events:none}
-.tk{position:absolute;height:76px;border-radius:20px;background:#fff;border:4px solid #ffb3cc;font-size:44px;line-height:66px;text-align:center;cursor:pointer}
+#albz .cz{position:absolute;left:0;top:0.6rem;width:12rem;height:6rem;transform:scale(1.1);transform-origin:6rem 3rem;pointer-events:none}
+.tk{position:absolute;height:0.76rem;border-radius:0.2rem;background:#fff;border:0.04rem solid #ffb3cc;font-size:0.44rem;line-height:0.66rem;text-align:center;cursor:pointer}
 .tk:active{background:#ffe3ec}
-#mktv{left:300px;top:110px;width:600px;height:110px;border-radius:24px;background:#8a4223;border:8px solid #5f2408;color:#fff6e0;font-size:64px;line-height:92px;text-align:center;letter-spacing:4px}
-.card.half{width:675px;height:166px}
-.card.half>div{left:300px;right:auto;bottom:22px;font-size:54px;line-height:110px}
+#mktv{left:3rem;top:1.1rem;width:6rem;height:1.1rem;border-radius:0.24rem;background:#8a4223;border:0.08rem solid #5f2408;color:#fff6e0;font-size:0.64rem;line-height:0.92rem;text-align:center;letter-spacing:0.04rem}
+.card.half{width:6.75rem;height:1.66rem}
+.card.half>div{left:3rem;right:auto;bottom:0.22rem;font-size:0.54rem;line-height:1.1rem}
 .card.half>img,.card.half>span:not(.sts){margin-left:0!important}
 .di img.lit{position:absolute;left:0;top:0}
 .pf{position:absolute;pointer-events:none;z-index:8}
@@ -278,8 +286,9 @@ img[src*=k_sasami]{clip-path:inset(0 0 0 6%)}
   <div id="cust" class="a away"><img src="e/nya_wave.webp" alt="" style="width:100%"></div>
   <div id="cust2" class="a only ookii"><img src="e/cha_wave.webp" alt="" style="width:100%"></div>
   <div id="lulu" class="a"><img alt=""></div>
-  <svg id="case" class="a only kuda" width="1200" height="900" viewBox="0 0 1448 1086" style="pointer-events:none"><defs><clipPath id="k"><path d="M28 905C36 780 55 650 92 590Q130 518 185 517H1265Q1325 518 1357 590C1394 650 1410 780 1420 905V1086H28Z"/></clipPath></defs><image href="e/omise.webp" width="1448" height="1086" clip-path="url(#k)"/></svg>
-  <svg id="table" class="a only ichigo ookii awase kuku make" width="1200" height="900" viewBox="0 0 1200 900" style="pointer-events:none"><defs><pattern id="gi" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M0 0H80V80H0Z" fill="#fff5f8"/><path d="M0 0H40V80H0ZM0 0H80V40H0Z" fill="#ffc2d4" opacity=".42"/></pattern></defs><path d="M0 428H1200V900H0Z" fill="url(#gi)"/><path d="M0 428H1200" stroke="#7a3b22" stroke-width="7"/><path d="M0 770H1200V900H0Z" fill="#ff9fbd"/><path d="M0 766H1200V796Q1150 836 1100 796Q1050 836 1000 796Q950 836 900 796Q850 836 800 796Q750 836 700 796Q650 836 600 796Q550 836 500 796Q450 836 400 796Q350 836 300 796Q250 836 200 796Q150 836 100 796Q50 836 0 796Z" fill="#fff" stroke="#e8799c" stroke-width="5"/></svg>
+  <svg id="case" class="a only kuda" viewBox="0 0 1448 1086" style="width:12rem;height:9rem;pointer-events:none"><defs><clipPath id="k"><path d="M28 905C36 780 55 650 92 590Q130 518 185 517H1265Q1325 518 1357 590C1394 650 1410 780 1420 905V1086H28Z"/></clipPath></defs><image href="e/omise.webp" width="1448" height="1086" clip-path="url(#k)"/></svg>
+  <!-- テーブルクロスは 絵（e/table.webp）で おく。もようを その場で かかせると、iPadで いちごを さわったとき 右がわが ピンクに なった（2026-12-29） -->
+  <img id="table" class="a only ichigo ookii awase kuku make" src="e/table.webp" alt="" style="left:0;top:4.2rem;width:12rem;height:4.8rem">
   <div id="shelf" class="only kuda"></div>
   <div id="play">
     <div id="box" class="a only kuda"><img id="boxb" src="e/hako.webp" alt=""><div id="inbox"></div><img id="boxf" src="e/hako.webp" alt=""><img id="boxr" src="e/hako_ribbon.webp" alt=""><div id="badge" class="a">0</div></div>
@@ -292,87 +301,88 @@ img[src*=k_sasami]{clip-path:inset(0 0 0 6%)}
     <div id="q" class="a only ookii awase"></div>
     <div id="ans" class="only ookii awase kuku"></div>
     <div id="kq" class="a"></div><div id="kpl" class="only kuku"></div>
-    <div id="kbtn" class="only kuku"><div id="kundo" class="btn gray" style="left:60px;width:230px">もどす</div><div id="kadd" class="btn" style="left:330px;width:470px;background:#4dabf7;box-shadow:0 8px 0 #2b7fc4">おさらを だす</div><div id="kdone" class="btn pink" style="left:840px;width:300px">できた！</div></div>
-    <div id="same" class="btn pink only ookii" style="left:420px;top:786px;width:360px">おんなじ</div>
-    <div id="bub" class="a only kuda ichigo"><svg width="330" height="236" viewBox="0 0 330 236"><path d="M74 4H288Q326 4 326 42V192Q326 230 288 230H74Q36 230 36 192V164L4 150L36 126V42Q36 4 74 4Z" fill="#fff" stroke="#5d3a2e" stroke-width="5" stroke-linejoin="round"/></svg><div id="bubt"></div></div>
-    <div id="say" class="a only kuda ichigo"><svg width="438" height="130" viewBox="0 0 438 130"><path d="M44 4H356Q396 4 396 44V50L432 62L396 78V84Q396 124 356 124H44Q4 124 4 84V44Q4 4 44 4Z" fill="#fff" stroke="#5d3a2e" stroke-width="5" stroke-linejoin="round"/></svg><div></div></div>
+    <div id="kbtn" class="only kuku"><div id="kundo" class="btn gray" style="left:0.6rem;width:2.3rem">もどす</div><div id="kadd" class="btn" style="left:3.3rem;width:4.7rem;background:#4dabf7;box-shadow:0 0.08rem 0 #2b7fc4">おさらを だす</div><div id="kdone" class="btn pink" style="left:8.4rem;width:3rem">できた！</div></div>
+    <div id="same" class="btn pink only ookii" style="left:4.2rem;top:7.86rem;width:3.6rem">おんなじ</div>
+    <div id="bub" class="a only kuda ichigo"><svg viewBox="0 0 330 236" style="width:3.3rem;height:2.36rem"><path d="M74 4H288Q326 4 326 42V192Q326 230 288 230H74Q36 230 36 192V164L4 150L36 126V42Q36 4 74 4Z" fill="#fff" stroke="#5d3a2e" stroke-width="5" stroke-linejoin="round"/></svg><div id="bubt"></div></div>
+    <div id="say" class="a only kuda ichigo"><svg viewBox="0 0 438 130" style="width:4.38rem;height:1.3rem"><path d="M44 4H356Q396 4 396 44V50L432 62L396 78V84Q396 124 356 124H44Q4 124 4 84V44Q4 4 44 4Z" fill="#fff" stroke="#5d3a2e" stroke-width="5" stroke-linejoin="round"/></svg><div></div></div>
     <div id="cnt" class="a"></div>
     <div id="prog" class="a"></div>
-    <div id="home" class="a"><svg viewBox="0 0 64 64" width="64" height="64"><path d="M38 14L20 32L38 50" fill="none" stroke="#ff5c93" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="undo" class="btn gray only kuda ichigo" style="left:150px;top:786px;width:270px">もどす</div>
-    <div id="done" class="btn pink only kuda ichigo" style="left:720px;top:786px;width:330px">できた！</div>
-    <div id="next" class="btn pink" style="left:425px;top:786px;width:350px">つぎへ</div>
+    <div id="home" class="a"><svg viewBox="0 0 64 64" style="width:0.64rem;height:0.64rem"><path d="M38 14L20 32L38 50" fill="none" stroke="#ff5c93" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="undo" class="btn gray only kuda ichigo" style="left:1.5rem;top:7.86rem;width:2.7rem">もどす</div>
+    <div id="done" class="btn pink only kuda ichigo" style="left:7.2rem;top:7.86rem;width:3.3rem">できた！</div>
+    <div id="next" class="btn pink" style="left:4.25rem;top:7.86rem;width:3.5rem">つぎへ</div>
   </div>
   <div id="start" class="scr">
-    <div class="ttl" style="left:-25px;top:160px;font-size:56px;line-height:80px">ルルちゃんの</div>
-    <div class="ttl" style="left:-25px;top:236px;font-size:94px;line-height:120px">ケーキやさん</div>
-    <div id="go" class="btn pink" style="left:400px;top:770px;width:400px;height:110px;border-radius:55px;font-size:58px;line-height:104px">はじめる</div>
-    <div class="a" style="left:275px;top:372px;width:600px;text-align:center;font-size:22px;line-height:36px;color:#8a4a62">おきゃくさんの こえ　VOICEVOX：雨晴はう／猫使ビィ</div>
+    <div class="ttl" style="left:-0.25rem;top:1.6rem;font-size:0.56rem;line-height:0.8rem">ルルちゃんの</div>
+    <div class="ttl" style="left:-0.25rem;top:2.36rem;font-size:0.94rem;line-height:1.2rem">ケーキやさん</div>
+    <div id="go" class="btn pink" style="left:4rem;top:7.7rem;width:4rem;height:1.1rem;border-radius:0.55rem;font-size:0.58rem;line-height:1.04rem">はじめる</div>
+    <div class="a" style="left:2.75rem;top:3.72rem;width:6rem;text-align:center;font-size:0.22rem;line-height:0.36rem;color:#8a4a62">おきゃくさんの こえ　VOICEVOX：雨晴はう／猫使ビィ</div>
   </div>
   <div id="menu" class="scr hide">
-    <div class="ttl" style="left:-130px;top:38px;font-size:80px;line-height:110px">なにして あそぶ？</div>
+    <div class="ttl" style="left:-1.3rem;top:0.38rem;font-size:0.8rem;line-height:1.1rem">なにして あそぶ？</div>
     <div id="tofig" class="btn"></div>
-    <div class="card" data-g="kuda" style="left:65px;top:174px;--c:#ff8fb1"><img src="e/hako.webp" alt="" style="left:52px;top:26px;width:236px"><img src="e/short.webp" alt="" style="left:294px;top:108px;width:90px"><img src="e/mont.webp" alt="" style="left:382px;top:108px;width:90px"><img src="e/choco.webp" alt="" style="left:338px;top:22px;width:90px"><div>ください</div></div>
-    <div class="card" data-g="ichigo" style="left:615px;top:174px;--c:#ff8787"><img src="e/whole.webp" alt="" style="left:72px;top:16px;width:250px"><img src="e/ichigo_up.webp" alt="" style="left:135px;top:16px;width:52px"><img src="e/ichigo_up.webp" alt="" style="left:204px;top:16px;width:52px"><img src="e/ichigo_up.webp" alt="" style="left:170px;top:50px;width:52px"><img src="e/ichigo.webp" alt="" style="left:360px;top:92px;width:104px"><div>いちご のせ</div></div>
-    <div class="card" data-g="ookii" style="left:65px;top:462px;--c:#74c0fc"><img src="e/osara.webp" alt="" style="left:24px;top:40px;width:224px"><img src="e/osara.webp" alt="" style="left:256px;top:40px;width:224px"><img src="e/tart.webp" alt="" style="left:62px;top:64px;width:72px"><img src="e/tart.webp" alt="" style="left:138px;top:64px;width:72px"><img src="e/tart.webp" alt="" style="left:100px;top:124px;width:72px"><img src="e/tart.webp" alt="" style="left:294px;top:92px;width:72px"><img src="e/tart.webp" alt="" style="left:370px;top:92px;width:72px"><div>どっちが おおい？</div></div>
-    <div class="card" data-g="awase" style="left:615px;top:462px;--c:#ffc53d"><img src="e/mont.webp" alt="" style="left:26px;top:80px;width:98px"><img src="e/mont.webp" alt="" style="left:122px;top:80px;width:98px"><span style="position:absolute;left:222px;top:78px;width:62px;text-align:center;font-size:56px;line-height:100px;color:#ff3d7f">と</span><img src="e/short.webp" alt="" style="left:284px;top:80px;width:98px"><img src="e/short.webp" alt="" style="left:380px;top:80px;width:98px"><div>あわせて いくつ</div></div>
-    <div class="card half" data-g="kuku" style="left:65px;top:750px;--c:#b197fc"><img src="e/k_sara.webp" alt="" style="left:20px;top:34px;width:180px"><img src="e/k_fish_o.webp" alt="" style="left:26px;top:20px;width:86px"><img src="e/k_fish_y.webp" alt="" style="left:110px;top:20px;width:86px"><img src="e/k_fish_p.webp" alt="" style="left:68px;top:50px;width:86px"><span style="position:absolute;left:208px;top:30px;font-size:58px;line-height:100px;color:#ff3d7f">×4</span><div style="font-size:50px;left:300px">くく<span style="font-size:36px">（かけざん）</span></div></div>
-    <div class="card half" data-g="make" style="left:615px;top:750px;--c:#ff8cc6"><img src="e/d_ck31.webp" alt="" style="left:44px;top:18px;width:142px"><img src="e/ichigo_up.webp" alt="" style="left:78px;top:14px;width:34px"><img src="e/d_melon.webp" alt="" style="left:118px;top:20px;width:32px"><img src="e/d_blue.webp" alt="" style="left:96px;top:44px;width:36px"><img src="e/d_tp_s.webp" alt="" style="left:196px;top:26px;width:88px"><div>ケーキづくり</div></div>
+    <div class="card" data-g="kuda" style="left:0.65rem;top:1.74rem;--c:#ff8fb1"><img src="e/hako.webp" alt="" style="left:0.52rem;top:0.26rem;width:2.36rem"><img src="e/short.webp" alt="" style="left:2.94rem;top:1.08rem;width:0.9rem"><img src="e/mont.webp" alt="" style="left:3.82rem;top:1.08rem;width:0.9rem"><img src="e/choco.webp" alt="" style="left:3.38rem;top:0.22rem;width:0.9rem"><div>ください</div></div>
+    <div class="card" data-g="ichigo" style="left:6.15rem;top:1.74rem;--c:#ff8787"><img src="e/whole.webp" alt="" style="left:0.72rem;top:0.16rem;width:2.5rem"><img src="e/ichigo_up.webp" alt="" style="left:1.35rem;top:0.16rem;width:0.52rem"><img src="e/ichigo_up.webp" alt="" style="left:2.04rem;top:0.16rem;width:0.52rem"><img src="e/ichigo_up.webp" alt="" style="left:1.7rem;top:0.5rem;width:0.52rem"><img src="e/ichigo.webp" alt="" style="left:3.6rem;top:0.92rem;width:1.04rem"><div>いちご のせ</div></div>
+    <div class="card" data-g="ookii" style="left:0.65rem;top:4.62rem;--c:#74c0fc"><img src="e/osara.webp" alt="" style="left:0.24rem;top:0.4rem;width:2.24rem"><img src="e/osara.webp" alt="" style="left:2.56rem;top:0.4rem;width:2.24rem"><img src="e/tart.webp" alt="" style="left:0.62rem;top:0.64rem;width:0.72rem"><img src="e/tart.webp" alt="" style="left:1.38rem;top:0.64rem;width:0.72rem"><img src="e/tart.webp" alt="" style="left:1rem;top:1.24rem;width:0.72rem"><img src="e/tart.webp" alt="" style="left:2.94rem;top:0.92rem;width:0.72rem"><img src="e/tart.webp" alt="" style="left:3.7rem;top:0.92rem;width:0.72rem"><div>どっちが おおい？</div></div>
+    <div class="card" data-g="awase" style="left:6.15rem;top:4.62rem;--c:#ffc53d"><img src="e/mont.webp" alt="" style="left:0.26rem;top:0.8rem;width:0.98rem"><img src="e/mont.webp" alt="" style="left:1.22rem;top:0.8rem;width:0.98rem"><span style="position:absolute;left:2.22rem;top:0.78rem;width:0.62rem;text-align:center;font-size:0.56rem;line-height:1rem;color:#ff3d7f">と</span><img src="e/short.webp" alt="" style="left:2.84rem;top:0.8rem;width:0.98rem"><img src="e/short.webp" alt="" style="left:3.8rem;top:0.8rem;width:0.98rem"><div>あわせて いくつ</div></div>
+    <div class="card half" data-g="kuku" style="left:0.65rem;top:7.5rem;--c:#b197fc"><img src="e/k_sara.webp" alt="" style="left:0.2rem;top:0.34rem;width:1.8rem"><img src="e/k_fish_o.webp" alt="" style="left:0.26rem;top:0.2rem;width:0.86rem"><img src="e/k_fish_y.webp" alt="" style="left:1.1rem;top:0.2rem;width:0.86rem"><img src="e/k_fish_p.webp" alt="" style="left:0.68rem;top:0.5rem;width:0.86rem"><span style="position:absolute;left:2.08rem;top:0.3rem;font-size:0.58rem;line-height:1rem;color:#ff3d7f">×4</span><div style="font-size:0.5rem;left:3rem">くく<span style="font-size:0.36rem">（かけざん）</span></div></div>
+    <div class="card half" data-g="make" style="left:6.15rem;top:7.5rem;--c:#ff8cc6"><img src="e/d_ck31.webp" alt="" style="left:0.44rem;top:0.18rem;width:1.42rem"><img src="e/ichigo_up.webp" alt="" style="left:0.78rem;top:0.14rem;width:0.34rem"><img src="e/d_melon.webp" alt="" style="left:1.18rem;top:0.2rem;width:0.32rem"><img src="e/d_blue.webp" alt="" style="left:0.96rem;top:0.44rem;width:0.36rem"><img src="e/d_tp_s.webp" alt="" style="left:1.96rem;top:0.26rem;width:0.88rem"><div>ケーキづくり</div></div>
   </div>
   <div id="mk" class="scr hide">
     <div id="mkh" class="a"></div>
+    <div id="mkkids" class="a"><img src="e/leo_clap.webp" alt="" style="left:1.36rem;top:1.62rem;width:1.5rem"><img src="e/lili_clap.webp" alt="" style="left:0.02rem;top:2.34rem;width:1.46rem"><img src="e/lolo_clap.webp" alt="" style="left:2.72rem;top:2.34rem;width:1.46rem"></div>
     <div id="mkw" class="a cz"></div>
-    <div id="mkcat" class="a"><img src="e/nya_sit.webp" alt="" style="left:936px"><img src="e/cha_sit.webp" alt="" style="left:1062px;scale:-1 1"></div>
-    <div id="mkback" class="a xb"><svg viewBox="0 0 64 64" width="64" height="64"><path d="M38 14L20 32L38 50" fill="none" stroke="#ff5c93" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="mkb"><div id="mkalb" class="btn" style="top:18px;background:#f59f00;box-shadow:0 8px 0 #c77700;font-size:27px">わたしの ケーキ</div><div id="mknew" class="btn gray" style="top:200px;font-size:36px">はじめから</div><div id="mkundo" class="btn gray" style="top:308px">もどす</div><div id="mkdone" class="btn pink" style="top:430px;height:110px;line-height:104px;border-radius:55px;font-size:48px">できた！</div></div>
+    <div id="mkcat" class="a"><img src="e/nya_sit.webp" alt="" style="left:9.36rem"><img src="e/cha_sit.webp" alt="" style="left:10.62rem;scale:-1 1"></div>
+    <div id="mkback" class="a xb"><svg viewBox="0 0 64 64" style="width:0.64rem;height:0.64rem"><path d="M38 14L20 32L38 50" fill="none" stroke="#ff5c93" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="mkb"><div id="mkalb" class="btn" style="top:0.18rem;background:#f59f00;box-shadow:0 0.08rem 0 #c77700;font-size:0.27rem">わたしの ケーキ</div><div id="mknew" class="btn gray" style="top:2rem;font-size:0.36rem">はじめから</div><div id="mkundo" class="btn gray" style="top:3.08rem">もどす</div><div id="mkdone" class="btn pink" style="top:4.3rem;height:1.1rem;line-height:1.04rem;border-radius:0.55rem;font-size:0.48rem">できた！</div></div>
     <div id="mkt" class="a"><div id="mktabs"></div><div id="mkp"></div></div>
-    <div id="mkf"><div id="mkmore" class="btn gray" style="left:50px;top:782px;width:350px">もっと かざる</div><div id="mkagain" class="btn pink" style="left:425px;top:782px;width:350px;font-size:40px">あたらしい ケーキ</div><div id="mkalb2" class="btn" style="left:800px;top:782px;width:350px;font-size:42px;background:#f59f00;box-shadow:0 8px 0 #c77700">わたしの ケーキ</div></div>
+    <div id="mkf"><div id="mkmore" class="btn gray" style="left:0.5rem;top:7.82rem;width:3.5rem">もっと かざる</div><div id="mkagain" class="btn pink" style="left:4.25rem;top:7.82rem;width:3.5rem;font-size:0.4rem">あたらしい ケーキ</div><div id="mkalb2" class="btn" style="left:8rem;top:7.82rem;width:3.5rem;font-size:0.42rem;background:#f59f00;box-shadow:0 0.08rem 0 #c77700">わたしの ケーキ</div></div>
   </div>
   <div id="mktx" class="scr hide">
-    <div class="ttl" style="top:10px;font-size:58px;line-height:90px">なんて かく？</div>
+    <div class="ttl" style="top:0.1rem;font-size:0.58rem;line-height:0.9rem">なんて かく？</div>
     <div id="mktv" class="a"></div><div id="mktk"></div>
   </div>
   <div id="alb" class="scr hide">
-    <div class="ttl" style="top:20px;font-size:68px;line-height:100px">わたしの ケーキ</div>
+    <div class="ttl" style="top:0.2rem;font-size:0.68rem;line-height:1rem">わたしの ケーキ</div>
     <div id="albl"></div>
-    <div id="albp" class="btn gray" style="left:60px;top:792px;width:200px;height:84px;line-height:80px;font-size:42px">まえ</div>
-    <div id="albback" class="btn gray" style="left:450px;top:792px;width:300px;height:84px;line-height:80px;font-size:42px">もどる</div>
-    <div id="albn" class="btn gray" style="left:940px;top:792px;width:200px;height:84px;line-height:80px;font-size:42px">つぎ</div>
+    <div id="albp" class="btn gray" style="left:0.6rem;top:7.92rem;width:2rem;height:0.84rem;line-height:0.8rem;font-size:0.42rem">まえ</div>
+    <div id="albback" class="btn gray" style="left:4.5rem;top:7.92rem;width:3rem;height:0.84rem;line-height:0.8rem;font-size:0.42rem">もどる</div>
+    <div id="albn" class="btn gray" style="left:9.4rem;top:7.92rem;width:2rem;height:0.84rem;line-height:0.8rem;font-size:0.42rem">つぎ</div>
   </div>
   <div id="albz" class="scr hide"><div class="cz"></div><div id="albb"></div></div>
   <div id="dan" class="scr hide">
-    <div class="ttl" style="top:20px;font-size:72px;line-height:100px">なんのだんに する？</div>
+    <div class="ttl" style="top:0.2rem;font-size:0.72rem;line-height:1rem">なんのだんに する？</div>
     <div id="dns"></div>
-    <div id="danback" class="btn gray" style="left:450px;top:796px;width:300px;height:80px;line-height:76px;font-size:42px">もどる</div>
+    <div id="danback" class="btn gray" style="left:4.5rem;top:7.96rem;width:3rem;height:0.8rem;line-height:0.76rem;font-size:0.42rem">もどる</div>
   </div>
   <div id="uta" class="scr hide">
-    <div id="utat" class="ttl" style="top:14px;font-size:66px;line-height:96px"></div>
+    <div id="utat" class="ttl" style="top:0.14rem;font-size:0.66rem;line-height:0.96rem"></div>
     <div id="utal"></div><div id="ucat" class="a"><img src="e/nya_sit.webp" alt=""><img src="e/cha_sit.webp" alt="" style="scale:-1 1"></div>
-    <div id="utaback" class="btn gray" style="left:220px;top:796px;width:300px;height:80px;line-height:76px;font-size:42px">もどる</div>
-    <div id="utamo" class="btn pink" style="left:580px;top:796px;width:400px;height:80px;line-height:76px;font-size:42px">もういちど きく</div>
+    <div id="utaback" class="btn gray" style="left:2.2rem;top:7.96rem;width:3rem;height:0.8rem;line-height:0.76rem;font-size:0.42rem">もどる</div>
+    <div id="utamo" class="btn pink" style="left:5.8rem;top:7.96rem;width:4rem;height:0.8rem;line-height:0.76rem;font-size:0.42rem">もういちど きく</div>
   </div>
   <div id="level" class="scr hide">
-    <div id="lvt" class="ttl" style="top:70px;font-size:80px;line-height:110px"></div>
+    <div id="lvt" class="ttl" style="top:0.7rem;font-size:0.8rem;line-height:1.1rem"></div>
     <div id="lvs"></div>
-    <div id="lvuta" class="btn hide" style="left:580px;top:782px;width:420px;height:88px;line-height:84px;font-size:42px;background:#845ef7;box-shadow:0 8px 0 #5f3dc4">うたを きく</div>
-    <div id="lvback" class="btn gray" style="left:450px;top:782px;width:300px;height:88px;line-height:84px;font-size:42px">もどる</div>
+    <div id="lvuta" class="btn hide" style="left:5.8rem;top:7.82rem;width:4.2rem;height:0.88rem;line-height:0.84rem;font-size:0.42rem;background:#845ef7;box-shadow:0 0.08rem 0 #5f3dc4">うたを きく</div>
+    <div id="lvback" class="btn gray" style="left:4.5rem;top:7.82rem;width:3rem;height:0.88rem;line-height:0.84rem;font-size:0.42rem">もどる</div>
   </div>
   <div id="fig" class="scr hide">
-    <div class="ttl" style="top:14px;font-size:68px;line-height:100px">おかしの ショーケース</div>
+    <div class="ttl" style="top:0.14rem;font-size:0.68rem;line-height:1rem">おかしの ショーケース</div>
     <div id="tabs"></div><div id="fcase" class="a"></div><div id="fmsg" class="a"></div>
-    <div id="figback" class="btn gray" style="left:450px;top:792px;width:300px;height:84px;line-height:80px;font-size:42px">もどる</div>
+    <div id="figback" class="btn gray" style="left:4.5rem;top:7.92rem;width:3rem;height:0.84rem;line-height:0.8rem;font-size:0.42rem">もどる</div>
   </div>
   <div id="zoom" class="scr hide"><img alt=""><div></div></div>
   <div id="end" class="scr" style="background:rgba(255,240,246,.95)">
-    <div id="endt" class="ttl" style="top:70px;font-size:80px;line-height:110px"></div>
-    <div id="endl"><img src="e/l_jump.webp" alt="" style="position:absolute;left:385px;top:190px;width:430px"></div>
+    <div id="endt" class="ttl" style="top:0.7rem;font-size:0.8rem;line-height:1.1rem"></div>
+    <div id="endl"><img src="e/l_jump.webp" alt="" style="position:absolute;left:3.85rem;top:1.9rem;width:4.3rem"></div>
     <div id="gift" class="a"></div>
-    <img src="e/nya_sit.webp" alt="" style="position:absolute;left:70px;top:470px;height:260px">
-    <img src="e/cha_sit.webp" alt="" style="position:absolute;right:70px;top:470px;height:260px;transform:scaleX(-1)">
-    <div id="endm" class="a" style="left:0;width:1200px;top:660px;text-align:center;font-size:48px;line-height:80px"></div>
-    <div id="endb"><div id="again" class="btn pink" style="left:50px;top:772px;width:350px">もういっかい</div>
-    <div id="other" class="btn gray" style="left:425px;top:772px;width:350px">ほかの あそび</div>
-    <div id="tofig2" class="btn" style="left:800px;top:772px;width:350px;background:#f59f00;box-shadow:0 8px 0 #c77700">ショーケース</div></div>
+    <img src="e/nya_sit.webp" alt="" style="position:absolute;left:0.7rem;top:4.7rem;height:2.6rem">
+    <img src="e/cha_sit.webp" alt="" style="position:absolute;right:0.7rem;top:4.7rem;height:2.6rem;transform:scaleX(-1)">
+    <div id="endm" class="a" style="left:0;width:12rem;top:6.6rem;text-align:center;font-size:0.48rem;line-height:0.8rem"></div>
+    <div id="endb"><div id="again" class="btn pink" style="left:0.5rem;top:7.72rem;width:3.5rem">もういっかい</div>
+    <div id="other" class="btn gray" style="left:4.25rem;top:7.72rem;width:3.5rem">ほかの あそび</div>
+    <div id="tofig2" class="btn" style="left:8rem;top:7.72rem;width:3.5rem;background:#f59f00;box-shadow:0 0.08rem 0 #c77700">ショーケース</div></div>
   </div>
 </div>
 <script src="koe.js"></script><script src="koe_nya.js" async></script><script src="koe_cha.js" async></script>
@@ -381,8 +391,14 @@ img[src*=k_sasami]{clip-path:inset(0 0 0 6%)}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const rnd = n => Math.floor(Math.random() * n);
-const fit = () => { $('#stage').style.transform = `scale(${Math.min(innerWidth / 1200, innerHeight / 900)})`; };
-addEventListener('resize', fit); fit();
+// 画面の まん中に、入る いちばん 大きい 大きさで おく。1200×900 の 絵の 1ドット＝.01rem。rem の 大きさを 画面に 合わせる
+// （transform:scale だと iPad で、中の 絵が うごく たびに 右がわが きえて ピンクに なった。zoom だと iPad で 字だけ 小さく ならない。2026-12-29。だから この ファイルの 大きさは px で 書かない）
+const ZS = { s: 1, x: 0, y: 0 };
+const fit = () => { const r = document.body.getBoundingClientRect(), s = Math.min(r.width / 1200, r.height / 900), e = $('#stage').style; if (!(s > 0)) return; ZS.s = s; ZS.x = (r.width - 1200 * s) / 2; ZS.y = (r.height - 900 * s) / 2; document.documentElement.style.fontSize = s * 100 + 'px'; e.left = ZS.x + 'px'; e.top = ZS.y + 'px'; };
+const px = v => v / 100 + 'rem', oL = e => e.offsetLeft / ZS.s, oT = e => e.offsetTop / ZS.s, oW = e => e.offsetWidth / ZS.s, oH = e => e.offsetHeight / ZS.s; // 絵の 1ドットで 書く・はかる
+const home0 = () => { const e = document.scrollingElement; if (e.scrollLeft || e.scrollTop) e.scrollLeft = e.scrollTop = 0; if ($('#stage').scrollLeft || $('#stage').scrollTop) $('#stage').scrollLeft = $('#stage').scrollTop = 0; }; // ずれたら すぐ もどす
+['resize', 'orientationchange', 'pageshow'].forEach(k => addEventListener(k, () => { fit(); home0(); })); addEventListener('scroll', home0, true); document.addEventListener('gesturestart', e => e.preventDefault());
+if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body); fit();
 
 // ─────────────── ケーキと お客さん ───────────────
 // x・y は たなの はじめの 場所（y は ケーキの 下）
@@ -390,13 +406,21 @@ const CAKE = {
   short: { name: 'ショートケーキ', x: 112, y: 592 }, mont: { name: 'モンブラン', x: 612, y: 592 },
   choco: { name: 'チョコケーキ', x: 112, y: 738 }, tart: { name: 'いちごタルト', x: 612, y: 738 }
 };
-const CATS = ['nya_wave', 'cha_wave'];
+// お客さん：ねこ 2ひきと、ルルちゃんの お友だち（絵は ルルちゃんのお友だち/切り抜き.py）。1回の あそびに 5人が じゅんばんに くる。くく は ねこの おやつなので ねこだけ
+// お友だちの 絵：[はば, 足もとの まん中]。wave＝くる・ちゅうもん、think＝まちがい、jump＝うれしい
+const WHO = ['nya', 'cha', 'leo', 'lili', 'lolo'], FR = { leo_wave: [275, 155], leo_think: [254, 148], leo_jump: [305, 156], lili_wave: [314, 178], lili_think: [320, 182], lili_jump: [316, 164], lolo_wave: [314, 135], lolo_think: [320, 138], lolo_jump: [316, 150] };
+function guest(e, w, p) { // e：#cust か #cust2。ねこは いつも 手を ふる 絵
+  const s = e.style, o = G.mode === 'ookii', f = FR[`${w}_${p}`]; e.firstChild.src = `e/${w}_${f ? p : 'wave'}.webp`; if (!f) { s.left = s.top = s.width = ''; return; }
+  const k = w === 'leo' ? .82 : o ? .6 : .64, y = w === 'leo' ? 160 : o ? 212 : 184;
+  s.width = px(f[0] * k); s.left = px((e.id === 'cust2' ? 922 : o ? 278 : 160) - f[1] * k); s.top = px(y);
+}
+const cust = p => guest($('#cust'), G.w, p); // いま 来ている お客さんの ポーズ
 const PER = 5, ROUNDS = 5; // たなに ならぶ 数、1回に くる お客さん
 // ルルちゃんの ポーズ：[はば, 高さ, 体の まん中, 足の 下]（絵の 中の 場所）
 const POSE = { l_stand: [286, 474, 143, 472], l_wave: [323, 473, 180, 471], l_douzo: [287, 475, 143, 473], l_point: [302, 475, 159, 473], l_jump: [395, 457, 202, 455], l_fuu2: [351, 479, 145, 477] };
 function pose(p) {
   const [w, , cx, ft] = POSE[p], [X, Y, s] = G.mode === 'ookii' ? [600, 545, .75] : G.mode === 'make' ? [130, 548, .9] : [1034, 548, .9], e = $('#lulu'), im = e.firstChild;
-  im.src = `e/${p}.webp`; im.style.width = w * s + 'px'; e.style.left = X - cx * s + 'px'; e.style.top = Y - ft * s + 'px';
+  im.src = `e/${p}.webp`; im.style.width = px(w * s); e.style.left = px(X - cx * s); e.style.top = px(Y - ft * s);
 }
 
 // ─────────────── 音 ───────────────
@@ -431,16 +455,16 @@ function koe(...ks) { // おわったら（とめたら）すすむ
 }
 // 1こずつ 数える ときの まち時間（声が 言いおわる まで。ms より 短くは しない）
 async function kazu(i, ms) { const b = await vload('n' + i); koe('n' + i); await sleep(Math.max(ms, b && AC.state === 'running' ? b.duration * 1000 - 170 : 0)); }
-const cat = (...ks) => ks.map(k => (G.round % 2 ? 'cha.' : 'nya.') + k); // いま 来ている お客さんの 声
+const cat = (...ks) => ks.map(k => G.w + '.' + k); // いま 来ている お客さんの 声
 const tell = () => V.ask.length ? koe(...V.ask) : Promise.resolve();
 
 // ─────────────── ゲーム ───────────────
-const G = { mode: 'kuda', lv: 1, want: {}, tok: 0, busy: true, round: 0, kind: 'short', n: 1, put: [], last: 0, miss: 0, touched: 0 };
+const G = { mode: 'kuda', lv: 1, want: {}, tok: 0, busy: true, round: 0, w: 'nya', who: WHO, kind: 'short', n: 1, put: [], last: 0, miss: 0, touched: 0 };
 const alive = t => t === G.tok;
 
 function buildShelf() {
   $('#shelf').innerHTML = Object.entries(CAKE).map(([k, c]) => Array.from({ length: PER }, (_, i) =>
-    `<div class="cake" data-k="${k}" style="left:${c.x + i * 97}px;top:${c.y - 98}px"><img src="e/${k}.webp" alt=""></div>`).join('')).join('');
+    `<div class="cake" data-k="${k}" style="left:${(c.x + i * 97) / 100}rem;top:${(c.y - 98) / 100}rem"><img src="e/${k}.webp" alt=""></div>`).join('')).join('');
 }
 const inX = i => 175 + (i - 2) * 57 - 29; // 箱の中の 場所
 // 箱の中の ならび：★は 1れつ、★★は しゅるいごとに 2れつ、★★★は 5こで うしろの 1れつ
@@ -454,7 +478,7 @@ function slots() {
 }
 const RY = 48; // うしろの れつの 高さ
 function drawBox() {
-  $('#inbox').innerHTML = slots().sort((a, b) => b.r - a.r || a.c - b.c).map(s => `<img src="e/${s.p.k}.webp" style="left:${inX(s.c)}px;bottom:${290 - 214 + s.r * RY}px" alt="">`).join('');
+  $('#inbox').innerHTML = slots().sort((a, b) => b.r - a.r || a.c - b.c).map(s => `<img src="e/${s.p.k}.webp" style="left:${(inX(s.c)) / 100}rem;bottom:${(290 - 214 + s.r * RY) / 100}rem" alt="">`).join('');
   $('#badge').textContent = G.lv === 1 ? G.put.length : '？'; // ★★からは、自分で 数える
 }
 const popEl = e => { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); };
@@ -465,17 +489,17 @@ function dots(have) { // have：箱に 入っている 数（まちがえたと�
 function order(top, have, miss) { // お客さんの ふきだし
   const ws = Object.keys(G.want), g = G.want;
   V.ask = cat(...(G.mode === 'ichigo' ? [(G.lv === 3 ? 'shite_' : 'nosete_') + G.n] : G.lv === 3 ? ['zenbu_' + G.n] : G.lv === 2 ? [`${ws[0]}to_${g[ws[0]]}`, `${ws[1]}_${g[ws[1]]}`] : [`${ws[0]}_${G.n}`]));
-  if (miss) koe(...cat(...miss)); else tell(); // まちがえたときは「あと 2こ ほしいな」だけ。ふきだしを さわると 注文を もういちど
+  cust(miss ? 'think' : 'wave'); if (miss) koe(...cat(...miss)); else tell(); // まちがえたときは「あと 2こ ほしいな」だけ。ふきだしを さわると 注文を もういちど
   const ich = G.mode === 'ichigo', L3 = G.lv === 3, d = G.lv === 1 || have != null;
   if (!ich && G.lv === 2) {
-    $('#bubt').innerHTML = (top || '') + Object.keys(G.want).map(k => `<div class="o2"><img src="e/${k}.webp" alt=""><b>${G.want[k]}</b>こ</div>`).join('') + (top ? '' : '<div style="font-size:34px;line-height:52px">ください！</div>'); return;
+    $('#bubt').innerHTML = (top || '') + Object.keys(G.want).map(k => `<div class="o2"><img src="e/${k}.webp" alt=""><b>${G.want[k]}</b>こ</div>`).join('') + (top ? '' : '<div style="font-size:0.34rem;line-height:0.52rem">ください！</div>'); return;
   }
   const [name, img, ask] = ich ? ['いちごを', 'ichigo', L3 ? 'してね！' : 'のせてね！'] : [L3 ? 'ぜんぶで' : CAKE[G.kind].name, G.kind, 'ください！'];
-  $('#bubt').innerHTML = `${top || name}<div class="o"><img src="e/${img}.webp" alt=""><b>${G.n}</b>こ${ich && L3 ? 'に' : ''}</div>${d ? dots(have) : '<div style="height:14px"></div>'}<div style="font-size:${d ? 30 : 38}px;line-height:40px">${ask}</div>`;
+  $('#bubt').innerHTML = `${top || name}<div class="o"><img src="e/${img}.webp" alt=""><b>${G.n}</b>こ${ich && L3 ? 'に' : ''}</div>${d ? dots(have) : '<div style="height:0.14rem"></div>'}<div style="font-size:${(d ? 30 : 38) / 100}rem;line-height:0.4rem">${ask}</div>`;
 }
 const say = t => { // ながい ことばは、ふきだしに おさまる 大きさに する
   const d = $('#say div'); $('#say').classList.toggle('hide', !t); d.textContent = t || ''; d.style.fontSize = '';
-  if (t) { d.style.width = 'auto'; d.style.fontSize = Math.min(48, Math.floor(48 * 364 / d.offsetWidth)) + 'px'; d.style.width = ''; }
+  if (t) { d.style.width = 'auto'; d.style.fontSize = px(Math.min(48, Math.floor(48 * 364 / oW(d)))); d.style.width = ''; }
 };
 function prog() {
   $('#prog').innerHTML = Array.from({ length: ROUNDS }, (_, i) => `<i class="${i === G.round ? 'now' : ''}">${i < G.round ? `<img src="e/${G.mode === 'kuku' ? kimg(G.dan) : MODE[G.mode].icon}.webp" alt="">` : ''}</i>`).join('');
@@ -495,7 +519,7 @@ function newRound() {
 }
 // お客さんが 入ってくる
 async function come(t) {
-  const c = $('#cust'); c.className = 'a away'; c.firstChild.src = `e/${CATS[G.round % 2]}.webp`;
+  const c = $('#cust'); c.className = 'a away'; G.w = G.mode === 'kuku' ? WHO[G.round % 2] : G.who[G.round]; cust('wave');
   await sleep(350); if (!alive(t)) return false;
   c.classList.remove('away'); SFX.bell(); return true;
 }
@@ -533,9 +557,9 @@ async function put(el) {
   if (G.put.length >= 10) { SFX.no(); return; }
   const i = G.put.length; G.put.push({ k, el }); el.classList.add('gone'); SFX.pop(i + 1); if (G.lv === 1) koe('n' + (i + 1)); else hush(); const { r, c } = slots()[i];
   const f = document.createElement('img'); f.className = 'fly'; f.src = `e/${k}.webp`;
-  f.style.left = el.offsetLeft + 'px'; f.style.top = el.offsetTop + 6 + 'px'; $('#play').appendChild(f);
-  const dx = 590 + inX(c) - 17 - el.offsetLeft, dy = 142 + 214 - 92 - r * RY - (el.offsetTop + 6);
-  const go = [{ transform: 'none' }, { transform: `translate(${dx * .55}px,${dy - 70}px) scale(.95)`, offset: .55 }, { transform: `translate(${dx}px,${dy + 14}px) scale(.64)` }];
+  f.style.left = px(oL(el)); f.style.top = px(oT(el) + 6); $('#play').appendChild(f);
+  const dx = 590 + inX(c) - 17 - oL(el), dy = 142 + 214 - 92 - r * RY - (oT(el) + 6);
+  const go = [{ transform: 'none' }, { transform: `translate(${(dx * .55) / 100}rem,${(dy - 70) / 100}rem) scale(.95)`, offset: .55 }, { transform: `translate(${(dx) / 100}rem,${(dy + 14) / 100}rem) scale(.64)` }];
   f.animate(go, { duration: 380, easing: 'ease-out', fill: 'forwards' });
   await sleep(370); f.remove(); if (!alive(t)) return;
   drawBox(); popEl($('#badge'));
@@ -572,11 +596,11 @@ async function check() {
   $('#bub').classList.add('hide'); $('#inbox').classList.add('hide'); $('#boxb').classList.add('hide'); $('#boxf').classList.add('hide'); $('#badge').classList.add('hide'); $('#boxr').classList.remove('hide');
   pose('l_douzo'); say(`${G.lv > 1 ? 'ぜんぶで ' : ''}${G.n}こ、どうぞ！`); SFX.bell();
   await Promise.all([sleep(1500), koe('douzo')]); if (!alive(t)) return;
-  $('#box').style.transform = 'translate(-610px,96px) scale(.42)';
+  $('#box').style.transform = 'translate(-6.1rem,0.96rem) scale(.42)';
   await sleep(950); if (!alive(t)) return;
-  say(''); pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain(); const th = cat('arigatou'); setTimeout(() => alive(t) && koe(...th), 450);
+  say(''); pose('l_jump'); kick($('#lulu'), 'hop'); cust('jump'); kick($('#cust'), 'hop'); SFX.win(); rain(); const th = cat('arigatou'); setTimeout(() => alive(t) && koe(...th), 450);
   const w = Object.values(G.want);
-  $('#bubt').innerHTML = G.lv > 1 ? `<div class="m">ありがとう！</div><div class="eq">${G.lv === 2 ? `${w[0]} ＋ ${w[1]}` : `${G.m} ＋ ${G.n - G.m}`} ＝ ${G.n}</div>` : `<div class="m">ありがとう！</div><div style="font-size:30px;line-height:50px">${CAKE[G.kind].name}</div><div style="font-size:60px;line-height:66px;color:#ff3d7f">${G.n}こ</div>`; $('#bub').classList.remove('hide');
+  $('#bubt').innerHTML = G.lv > 1 ? `<div class="m">ありがとう！</div><div class="eq">${G.lv === 2 ? `${w[0]} ＋ ${w[1]}` : `${G.m} ＋ ${G.n - G.m}`} ＝ ${G.n}</div>` : `<div class="m">ありがとう！</div><div style="font-size:0.3rem;line-height:0.5rem">${CAKE[G.kind].name}</div><div style="font-size:0.6rem;line-height:0.66rem;color:#ff3d7f">${G.n}こ</div>`; $('#bub').classList.remove('hide');
   clear(t);
 }
 async function clear(t) { // 1かい できた
@@ -596,7 +620,7 @@ async function ichigoRound(t) {
     G.m = up ? G.n - d : G.n + d; G.put = Array.from({ length: G.m }, () => ({}));
   }
   G.last = G.n;
-  $('#ibs').innerHTML = Array.from({ length: 12 }, (_, i) => `<img class="ib" src="e/ichigo.webp" alt="" style="left:${48 + i % 4 * 71}px;top:${42 + (i >> 2) * 62}px">`).join('');
+  $('#ibs').innerHTML = Array.from({ length: 12 }, (_, i) => `<img class="ib" src="e/ichigo.webp" alt="" style="left:${(48 + i % 4 * 71) / 100}rem;top:${(42 + (i >> 2) * 62) / 100}rem">`).join('');
   drawUps(); $('#bub').classList.add('hide'); $('#cnt').textContent = ''; pose('l_wave');
   if (!await come(t)) return; say('いらっしゃいませ！');
   await Promise.all([sleep(1300), koe('irasshai')]); if (!alive(t)) return;
@@ -608,7 +632,7 @@ function drawUps() {
   const b = $('#ups'), n = G.put.length;
   while (b.childElementCount > n) b.lastChild.remove();
   while (b.childElementCount < n) { const d = document.createElement('div'); d.className = 'up'; d.innerHTML = '<img src="e/ichigo_up.webp" alt="">'; b.appendChild(d); }
-  [...b.children].forEach((d, i) => { const p = upAt(i, n); d.style.cssText = `left:${p.x}%;top:${p.y / 100 * $('#whole').offsetHeight}px;width:${p.w}%;z-index:${Math.round(p.y)}`; });
+  [...b.children].forEach((d, i) => { const p = upAt(i, n); d.style.cssText = `left:${p.x}%;top:${(p.y / 100 * oH($('#whole'))) / 100}rem;width:${p.w}%;z-index:${Math.round(p.y)}`; });
   $('#wbadge').textContent = G.lv === 1 ? n : '？';
 }
 async function putIchigo(e) {
@@ -616,21 +640,21 @@ async function putIchigo(e) {
   if (G.put.length >= 10) { SFX.no(); return; }
   const el = e.target.classList.contains('ib') && !e.target.classList.contains('gone') ? e.target : $('#dish .ib:not(.gone)'), n = G.put.push({ el }), p = upAt(n - 1, n), W = $('#whole');
   el.classList.add('gone'); SFX.pop(n); if (G.lv === 1) koe('n' + n); else hush();
-  const f = document.createElement('img'); f.className = 'fly'; f.src = 'e/ichigo.webp'; f.style.width = '66px';
-  const x0 = $('#dish').offsetLeft + el.offsetLeft, y0 = $('#dish').offsetTop + el.offsetTop, w = W.offsetWidth * p.w / 100;
-  f.style.left = x0 + 'px'; f.style.top = y0 + 'px'; $('#play').appendChild(f);
-  const dx = W.offsetLeft + W.offsetWidth * p.x / 100 - 33 - x0, dy = W.offsetTop + W.offsetHeight * p.y / 100 - w * .75 - 33 - y0;
+  const f = document.createElement('img'); f.className = 'fly'; f.src = 'e/ichigo.webp'; f.style.width = '0.66rem';
+  const x0 = oL($('#dish')) + oL(el), y0 = oT($('#dish')) + oT(el), w = oW(W) * p.w / 100;
+  f.style.left = px(x0); f.style.top = px(y0); $('#play').appendChild(f);
+  const dx = oL(W) + oW(W) * p.x / 100 - 33 - x0, dy = oT(W) + oH(W) * p.y / 100 - w * .75 - 33 - y0;
   // とんでいる あいだに くるっと さかさまに なる
-  f.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px,${dy - 90}px) rotate(-110deg) scale(1.1)`, offset: .5 }, { transform: `translate(${dx}px,${dy}px) rotate(-221deg) scale(${w * .75 / 66})` }], { duration: 400, easing: 'ease-out', fill: 'forwards' });
+  f.animate([{ transform: 'none' }, { transform: `translate(${(dx * .5) / 100}rem,${(dy - 90) / 100}rem) rotate(-110deg) scale(1.1)`, offset: .5 }, { transform: `translate(${(dx) / 100}rem,${(dy) / 100}rem) rotate(-221deg) scale(${w * .75 / 66})` }], { duration: 400, easing: 'ease-out', fill: 'forwards' });
   await sleep(390); f.remove(); if (!alive(t)) return;
   drawUps(); popEl($('#wbadge'));
 }
 async function ichigoWin(t) {
   $('#bub').classList.add('hide'); pose('l_jump'); say(`${G.n}こ、できた！`); kick($('#lulu'), 'hop'); SFX.win(); rain();
   await Promise.all([sleep(1500), koe('dekita')]); if (!alive(t)) return;
-  say(''); kick($('#cust'), 'hop'); SFX.bell(); koe(...cat(G.lv === 3 ? 'arigatou' : 'oishisou'));
+  say(''); cust('jump'); kick($('#cust'), 'hop'); SFX.bell(); koe(...cat(G.lv === 3 ? 'arigatou' : 'oishisou'));
   if (G.lv === 3) $('#bubt').innerHTML = `<div class="m">ありがとう！</div><div class="eq">${G.m} ${G.m < G.n ? '＋' : '−'} ${Math.abs(G.n - G.m)} ＝ ${G.n}</div>`;
-  else $('#bubt').innerHTML = `<div class="m" style="padding-top:34px">おいしそう！</div><div class="m" style="padding-top:8px">ありがとう！</div>`; $('#bub').classList.remove('hide');
+  else $('#bubt').innerHTML = `<div class="m" style="padding-top:0.34rem">おいしそう！</div><div class="m" style="padding-top:0.08rem">ありがとう！</div>`; $('#bub').classList.remove('hide');
   clear(t);
 }
 
@@ -639,13 +663,13 @@ const ROW = [, [[1]], [[2]], [[1, 2], [2, 1]], [[2, 2]], [[2, 3], [3, 2]], [[3, 
 function fillPlate(i, kind, n, big) { // おさらの まん中に ならべる（big：2まいとも 5こまでの ときは 大きく）
   const rows = pick(ROW[n]), w = big ? 112 : 80, gx = big ? 116 : 84, gy = big ? 112 : rows.length > 2 ? 78 : 92;
   $(`#pl${i} .its`).innerHTML = rows.flatMap((m, y) => Array.from({ length: m }, (_, x) =>
-    `<div class="it" style="width:${w}px;height:${w}px;left:${220 - w / 2 + (x - (m - 1) / 2) * gx + rnd(7) - 3}px;top:${160 - w / 2 + (y - (rows.length - 1) / 2) * gy + rnd(5) - 2}px"><img src="e/${kind}.webp" alt=""></div>`)).join('');
+    `<div class="it" style="width:${(w) / 100}rem;height:${(w) / 100}rem;left:${(220 - w / 2 + (x - (m - 1) / 2) * gx + rnd(7) - 3) / 100}rem;top:${(160 - w / 2 + (y - (rows.length - 1) / 2) * gy + rnd(5) - 2) / 100}rem"><img src="e/${kind}.webp" alt=""></div>`)).join('');
   $(`#pl${i}`).classList.remove('win');
 }
 function scatter(i, kind, n, big) { // ★★：ばらばらに おく。大きさも かえて、見ただけでは わからないように
   const w = big ? 84 : 60, C = (big ? [3, 4, 3] : [4, 5, 4]).flatMap((m, y) => Array.from({ length: m }, (_, x) => [220 + (x - (m - 1) / 2) * (big ? 92 : 72), 160 + (y - 1) * (big ? 78 : 68)]));
   while (C.length > n) C.splice(rnd(C.length), 1);
-  $(`#pl${i} .its`).innerHTML = C.map(([x, y]) => `<div class="it" style="width:${w}px;height:${w}px;left:${x - w / 2 + rnd(9) - 4}px;top:${y - w / 2 + rnd(9) - 4}px"><img src="e/${kind}.webp" alt=""></div>`).join(''); $(`#pl${i}`).classList.remove('win');
+  $(`#pl${i} .its`).innerHTML = C.map(([x, y]) => `<div class="it" style="width:${(w) / 100}rem;height:${(w) / 100}rem;left:${(x - w / 2 + rnd(9) - 4) / 100}rem;top:${(y - w / 2 + rnd(9) - 4) / 100}rem"><img src="e/${kind}.webp" alt=""></div>`).join(''); $(`#pl${i}`).classList.remove('win');
 }
 const its = i => $$(`#pl${i} .it`);
 const q = h => { $('#q').innerHTML = h; };
@@ -659,7 +683,7 @@ async function ookiiRound(t) {
   G.ns = [x, y]; const k = pick(Object.keys(CAKE)), k1 = G.lv > 1 ? pick(Object.keys(CAKE).filter(e => e !== k)) : G.round < 2 ? k : pick(Object.keys(CAKE)); G.ks = [k, k1];
   if (G.lv === 2) { const s = x === y ? rnd(2) : +(x > y); scatter(0, k, x, !s); scatter(1, k1, y, s); } // すくない ほうを 大きく
   else { fillPlate(0, k, x, Math.max(x, y) < 6); fillPlate(1, k1, y, Math.max(x, y) < 6); }
-  $('#pn0').textContent = $('#pn1').textContent = ''; $('#cust').className = 'a'; $('#cust').firstChild.src = 'e/nya_wave.webp'; $('#same').classList.toggle('hide', L3);
+  $('#pn0').textContent = $('#pn1').textContent = ''; $('#cust').className = 'a'; guest($('#cust'), 'lili', 'wave'); guest($('#cust2'), 'lolo', 'wave'); $('#same').classList.toggle('hide', L3);
   pose('l_stand'); q('どっちが おおい？'); SFX.bell(); V.ask = ['docchiga'];
   await sleep(500); if (!alive(t)) return; tell(); ready();
 }
@@ -668,7 +692,7 @@ async function ookiiPick(c) { // c：0 ひだり、1 みぎ、2 おんなじ
   const v = koe(ok ? 'seikai' : 'kazoete'); if (ok) q('せいかい！'); else { SFX.no(); kick(c === 2 ? $('#same') : $(`#pl${c}`), 'no'); q('かぞえて みよう'); G.miss++; }
   await Promise.all([sleep(500), v]); if (!alive(t)) return;
   if (ok && G.lv === 3) { // つぎは「なんこ おおい？」
-    G.ask = 2; V.ask = [`${x > y ? 'nya' : 'cha'}.${G.ks[x > y ? 0 : 1]}nanko`]; $('#pn0').textContent = $('#pn1').textContent = ''; askDiff(); tell(); choices(Math.abs(x - y)); ready(); return;
+    G.ask = 2; V.ask = [`${x > y ? 'lili' : 'lolo'}.${G.ks[x > y ? 0 : 1]}nanko`]; $('#pn0').textContent = $('#pn1').textContent = ''; askDiff(); tell(); choices(Math.abs(x - y)); ready(); return;
   }
   const L = [its(0), its(1)]; // りょうほう いっしょに 1こずつ 数える → さきに なくなった ほうが すくない
   for (let i = 0; i < Math.max(x, y); i++) {
@@ -677,11 +701,11 @@ async function ookiiPick(c) { // c：0 ひだり、1 みぎ、2 おんなじ
   }
   if (!ok) { q('どっちが おおい？'); tell(); G.busy = false; G.touched = Date.now(); return; }
   q(x === y ? `どっちも <b>${x}</b>こ。おんなじ！` : `<b>${Math.max(x, y)}</b>この ほうが おおい！`);
-  if (x >= y) { $('#pl0').classList.add('win'); kick($('#cust'), 'hop'); } if (y >= x) { $('#pl1').classList.add('win'); kick($('#cust2'), 'hop'); }
-  $('#same').classList.add('hide'); pose('l_jump'); kick($('#lulu'), 'hop'); SFX.win(); rain(); V.ask = []; koe(x === y ? 'nya.onnaji_' + x : x > y ? 'nya.hou_' + x : 'cha.hou_' + y); clear(t); // かった ほうの ねこが 言う
+  if (x >= y) { $('#pl0').classList.add('win'); guest($('#cust'), 'lili', 'jump'); kick($('#cust'), 'hop'); } if (y >= x) { $('#pl1').classList.add('win'); guest($('#cust2'), 'lolo', 'jump'); kick($('#cust2'), 'hop'); }
+  $('#same').classList.add('hide'); pose('l_jump'); kick($('#lulu'), 'hop'); SFX.win(); rain(); V.ask = []; koe(x === y ? 'lili.onnaji_' + x : x > y ? 'lili.hou_' + x : 'lolo.hou_' + y); clear(t); // かった ほうの 子が 言う
 }
 
-const askDiff = () => q(`<span style="font-size:42px">${CAKE[G.ks[G.ns[0] > G.ns[1] ? 0 : 1]].name}が なんこ おおい？</span>`);
+const askDiff = () => q(`<span style="font-size:0.42rem">${CAKE[G.ks[G.ns[0] > G.ns[1] ? 0 : 1]].name}が なんこ おおい？</span>`);
 async function pairs(t, ms) { // 1こずつ ペアに して、のこった ぶんが「おおい」
   $$('.plate .it').forEach(e => { e.classList.remove('dim'); e.querySelector('b')?.remove(); });
   const [x, y] = G.ns, m = Math.min(x, y), L = [its(0), its(1)];
@@ -696,7 +720,7 @@ async function diffPick(b) {
   }
   SFX.bell(); q('せいかい！'); await Promise.all([sleep(500), koe('seikai')]); if (!alive(t)) return; if (!await pairs(t, 220)) return;
   $('#ans').innerHTML = ''; $('#pn0').textContent = x; $('#pn1').textContent = y; q(`<b>${d}</b>こ おおい！　${Math.max(x, y)} − ${Math.min(x, y)} ＝ <b>${d}</b>`);
-  ['#cust', '#cust2', '#lulu'].forEach(e => kick($(e), 'hop')); pose('l_jump'); SFX.win(); rain(); V.ask = []; koe('sugoi'); clear(t);
+  guest($('#cust'), 'lili', 'jump'); guest($('#cust2'), 'lolo', 'jump'); ['#cust', '#cust2', '#lulu'].forEach(e => kick($(e), 'hop')); pose('l_jump'); SFX.win(); rain(); V.ask = []; koe('sugoi'); clear(t);
 }
 
 // ─────────────── あわせて いくつ ───────────────
@@ -705,7 +729,7 @@ const num = (e, n) => { if (!e.querySelector('b')) e.insertAdjacentHTML('beforee
 const SUM2 = [[4, 5], [5, 7], [6, 8], [7, 9], [8, 10]];
 const choices = n => { // こたえは 3つから えらぶ（ちかい 数と いっしょに）
   const c = new Set([n]); while (c.size < 3) { const v = n + pick([-2, -1, 1, 2]); if (v > 0 && v < 11) c.add(v); }
-  $('#ans').innerHTML = [...c].sort((a, b) => a - b).map((v, i) => `<div class="btn pink" data-v="${v}" style="left:${260 + i * 240}px">${v}</div>`).join('');
+  $('#ans').innerHTML = [...c].sort((a, b) => a - b).map((v, i) => `<div class="btn pink" data-v="${v}" style="left:${(260 + i * 240) / 100}rem">${v}</div>`).join('');
 };
 // G.n：こたえ、G.ns：★・★★は [ひだり, みぎ]、★★★は [はじめの 数, たべた 数]
 async function awaseRound(t) {
@@ -744,14 +768,14 @@ async function awasePick(b) {
   if (G.busy || b.classList.contains('ng')) return; const t = G.tok; G.busy = true; SFX.tap();
   if (+b.dataset.v !== G.n) {
     G.miss++; SFX.no(); kick(b, 'no'); b.classList.add('ng'); await sleep(500); if (!alive(t)) return;
-    q('<div class="big" style="line-height:140px">かぞえて みよう</div>'); await koe('kazoete'); if (!alive(t) || !await reveal(t, 560)) return;
+    q('<div class="big" style="line-height:1.4rem">かぞえて みよう</div>'); await koe('kazoete'); if (!alive(t) || !await reveal(t, 560)) return;
     askAwase(); G.busy = false; G.touched = Date.now(); return;
   }
-  SFX.bell(); q('<div class="big" style="line-height:140px">せいかい！</div>'); await Promise.all([sleep(600), koe('seikai')]); if (!alive(t)) return;
+  SFX.bell(); q('<div class="big" style="line-height:1.4rem">せいかい！</div>'); await Promise.all([sleep(600), koe('seikai')]); if (!alive(t)) return;
   if (!await reveal(t, 400)) return;
   $('#to').textContent = '＋'; $('#ans').innerHTML = '';
-  q(`<div style="font-size:74px;line-height:86px">${G.ns[0]} ${G.lv === 3 ? '−' : '＋'} ${G.ns[1]} ＝ <b style="font-size:1em">${G.n}</b></div><div style="font-size:36px;line-height:52px">${G.lv === 3 ? 'のこりは' : 'あわせて'} ${G.n}こ！</div>`);
-  pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#cust'), 'hop'); SFX.win(); rain(); V.ask = []; koe(...cat((G.lv === 3 ? 'noko_' : 'awa_') + G.n)); clear(t);
+  q(`<div style="font-size:0.74rem;line-height:0.86rem">${G.ns[0]} ${G.lv === 3 ? '−' : '＋'} ${G.ns[1]} ＝ <b style="font-size:1em">${G.n}</b></div><div style="font-size:0.36rem;line-height:0.52rem">${G.lv === 3 ? 'のこりは' : 'あわせて'} ${G.n}こ！</div>`);
+  pose('l_jump'); kick($('#lulu'), 'hop'); cust('jump'); kick($('#cust'), 'hop'); SFX.win(); rain(); V.ask = []; koe(...cat((G.lv === 3 ? 'noko_' : 'awa_') + G.n)); clear(t);
 }
 
 // ─────────────── くく（九九） ───────────────
@@ -770,9 +794,9 @@ const DAN = {
 };
 const KY = (d, n) => DAN[d].k.split(' ')[n - 1].split(':'), dname = d => d + 'のだん';
 const kimg = d => 'k_' + DAN[d].im[0];
-const kplate = d => `<img src="e/k_sara.webp" alt="" style="left:0;top:22px;width:200px;height:104px">` + DAN[d].sp.map(([x, y], i) => `<img src="e/k_${DAN[d].im[i % DAN[d].im.length]}.webp" alt="" style="left:${x}px;top:${y}px;width:${DAN[d].w}px${d === 5 ? ';clip-path:inset(0 0 0 6%);transform:rotate(-6deg)' : ''}">`).join('');
-const kbox = `<img src="e/hako_ribbon.webp" alt="" style="left:14px;top:0;width:172px">`;
-const kpos = (i, n) => `left:${50 + (n < 5 ? (5 - n) * 111 : 0) + i % 5 * 222}px;top:${452 + (i / 5 | 0) * 158}px`;
+const kplate = d => `<img src="e/k_sara.webp" alt="" style="left:0;top:0.22rem;width:2rem;height:1.04rem">` + DAN[d].sp.map(([x, y], i) => `<img src="e/k_${DAN[d].im[i % DAN[d].im.length]}.webp" alt="" style="left:${(x) / 100}rem;top:${(y) / 100}rem;width:${(DAN[d].w) / 100}rem${d === 5 ? ';clip-path:inset(0 0 0 6%);transform:rotate(-6deg)' : ''}">`).join('');
+const kbox = `<img src="e/hako_ribbon.webp" alt="" style="left:0.14rem;top:0;width:1.72rem">`;
+const kpos = (i, n) => `left:${(50 + (n < 5 ? (5 - n) * 111 : 0) + i % 5 * 222) / 100}rem;top:${(452 + (i / 5 | 0) * 158) / 100}rem`;
 const kput = (i, n, h, c) => $('#kpl').insertAdjacentHTML('beforeend', `<div class="kp ${c || ''}" style="${kpos(i, n)}">${h}</div>`);
 const kps = () => $$('#kpl .kp'), kq = h => { $('#kq').innerHTML = h; };
 const ksum = (e, v) => { e.querySelector('b')?.remove(); e.insertAdjacentHTML('beforeend', `<b>${v}</b>`); };
@@ -797,7 +821,7 @@ function kask() { if (G.lv === 1) { V.ask = cat(`k${G.dan}_${G.n}`); korder(); }
 function kchoices() { // ★★は となりの こたえ、★★★は ちかい 数も まぜる
   const d = G.dan, n = G.n, a = d * n, c = new Set([a]); if (G.lv === 3) c.add(a + pick([-2, -1, 1, 2].filter(v => a + v > 0)));
   while (c.size < 3) { const v = d * (n + pick([-2, -1, 1, 2])); if (v > 0) c.add(v); }
-  $('#ans').innerHTML = [...c].sort((x, y) => x - y).map((v, i) => `<div class="btn pink" data-v="${v}" style="left:${260 + i * 240}px">${v}</div>`).join('');
+  $('#ans').innerHTML = [...c].sort((x, y) => x - y).map((v, i) => `<div class="btn pink" data-v="${v}" style="left:${(260 + i * 240) / 100}rem">${v}</div>`).join('');
 }
 function kadd() {
   if (G.busy) return; G.touched = Date.now(); const i = kps().length; if (i >= 10) { SFX.no(); return; }
@@ -836,11 +860,11 @@ async function kwin(t) { // しきと よみを 出して、歌の 声で よむ
   V.ask = [`kk.f${G.dan}_${G.n}`]; kick($('#cust'), 'hop'); SFX.win(); rain(); koe(...th); clear(t);
 }
 function drawDan() {
-  $('#dns').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d, i) => `<div class="dn${DAN[d].ok ? '' : ' no'}" data-d="${d}" style="left:${70 + i % 3 * 362}px;top:${138 + (i / 3 | 0) * 214}px;--c:${['#ff8fb1', '#ffc53d', '#74c0fc'][i % 3]}"><div>${dname(d)}</div><span class="ss">${DAN[d].ok ? [1, 2, 3].map(l => star(SV.done[`kuku${d}_${l}`])).join('') : 'もうすぐ'}</span><img src="e/${kimg(d)}.webp" alt=""></div>`).join('');
+  $('#dns').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d, i) => `<div class="dn${DAN[d].ok ? '' : ' no'}" data-d="${d}" style="left:${(70 + i % 3 * 362) / 100}rem;top:${(138 + (i / 3 | 0) * 214) / 100}rem;--c:${['#ff8fb1', '#ffc53d', '#74c0fc'][i % 3]}"><div>${dname(d)}</div><span class="ss">${DAN[d].ok ? [1, 2, 3].map(l => star(SV.done[`kuku${d}_${l}`])).join('') : 'もうすぐ'}</span><img src="e/${kimg(d)}.webp" alt=""></div>`).join('');
 }
 async function playUta() { // 歌に あわせて、しきと こたえが ひかる
   const d = G.dan, t = ++G.tok; hush(); $('#utat').textContent = dname(d) + 'の うた'; $('#ucat').className = 'a';
-  $('#utal').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, i) => { const [q, a] = KY(d, n); return `<div class="ur" style="left:${i < 5 ? 50 : 620}px;top:${120 + i % 5 * 128}px">${d} × ${n} ＝ <i>${d * n}</i><div>${q} <i>${a}</i></div></div>`; }).join('');
+  $('#utal').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, i) => { const [q, a] = KY(d, n); return `<div class="ur" style="left:${(i < 5 ? 50 : 620) / 100}rem;top:${(120 + i % 5 * 128) / 100}rem">${d} × ${n} ＝ <i>${d * n}</i><div>${q} <i>${a}</i></div></div>`; }).join('');
   await kload(d); const b = await vload('kk.s' + d), T = window.KUT?.[d]; if (!alive(t)) return;
   const R = $$('.ur'); if (!b || !T || !AC || AC.state !== 'running') { R.forEach(e => e.classList.add('a2')); return; }
   koe('kk.s' + d); const t0 = AC.currentTime + .01; $('#ucat').classList.add('hop');
@@ -860,28 +884,28 @@ const MODE = {
 const dkey = (m, l) => m === 'kuku' ? `kuku${G.dan}_${l}` : m + l; // きろくの 名前（くくは だんごと）
 function rain() {
   const c = ['#ff5c93', '#ffd43b', '#74c0fc', '#8ce99a', '#b197fc'];
-  for (let i = 0; i < 36; i++) { const e = document.createElement('i'); e.className = 'cf'; e.style.cssText = `left:${rnd(1180)}px;background:${c[i % 5]};animation-delay:${Math.random() * .7}s;--x:${rnd(160) - 80}px`; $('#stage').appendChild(e); setTimeout(() => e.remove(), 3300); }
+  for (let i = 0; i < 36; i++) { const e = document.createElement('i'); e.className = 'cf'; e.style.cssText = `left:${(rnd(1180)) / 100}rem;background:${c[i % 5]};animation-delay:${Math.random() * .7}s;--x:${(rnd(160) - 80) / 100}rem`; $('#stage').appendChild(e); setTimeout(() => e.remove(), 3300); }
 }
 // しばらく さわらないときは、ほしい ケーキを ゆらす
 setInterval(() => { if (!G.busy && $('#next').classList.contains('hide') && Date.now() - G.touched > 12000) { G.touched = Date.now(); MODE[G.mode].idle(); } }, 1000);
 
 // ─────────────── ★を えらぶ 画面 ───────────────
 const star = on => `<svg viewBox="0 0 40 40"><path d="M20 4l4.9 10.4 11.4 1.5-8.4 7.8 2.2 11.3L20 29.4 9.9 35l2.2-11.3-8.4-7.8 11.4-1.5z" fill="${on ? '#ffd43b' : '#fff'}" stroke="${on ? '#f08c00' : '#e3c7cf'}" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
-const im = (n, l, t, w) => `<img src="e/${n}.webp" alt="" style="left:${l}px;top:${t}px;width:${w}px">`, tx = (s, l, t, z) => `<span style="left:${l}px;top:${t}px;font-size:${z}px;line-height:1.2;color:#ff3d7f;white-space:nowrap">${s}</span>`;
+const im = (n, l, t, w) => `<img src="e/${n}.webp" alt="" style="left:${(l) / 100}rem;top:${(t) / 100}rem;width:${(w) / 100}rem">`, tx = (s, l, t, z) => `<span style="left:${(l) / 100}rem;top:${(t) / 100}rem;font-size:${(z) / 100}rem;line-height:1.2;color:#ff3d7f;white-space:nowrap">${s}</span>`;
 const LV = { // ことばと 小さな 絵
   kuda: [['1しゅるい', im('short', 40, 60, 100) + tx('3こ', 160, 60, 80)], ['2しゅるい', im('short', 50, 4, 84) + tx('2こ', 160, 8, 62) + im('mont', 50, 104, 84) + tx('3こ', 160, 108, 62)], ['あと なんこ？', im('hako', 24, 30, 180) + tx('？', 220, 50, 90)]],
   ichigo: [['●を みて', im('ichigo', 46, 50, 100) + tx('●●●', 160, 70, 46)], ['すうじだけ', im('ichigo', 46, 50, 100) + tx('8こ', 160, 50, 86)], ['ふやす・へらす', im('whole', 60, 0, 200) + tx('＋ −', 98, 120, 70)]],
   ookii: [['ならべて', im('osara', 6, 50, 152) + im('osara', 162, 50, 152) + im('tart', 30, 76, 50) + im('tart', 84, 76, 50) + im('tart', 212, 76, 50)], ['ばらばら', im('osara', 6, 50, 152) + im('osara', 162, 50, 152) + im('short', 28, 62, 54) + im('short', 84, 88, 54) + im('mont', 190, 66, 34) + im('mont', 238, 70, 34) + im('mont', 212, 102, 34) + im('mont', 258, 104, 34)], ['なんこ おおい？', im('short', 60, 24, 64) + im('short', 130, 24, 64) + im('short', 200, 24, 64) + im('mont', 60, 108, 64) + tx('？', 160, 94, 72)]],
   awase: [['みて かぞえる', im('mont', 20, 60, 84) + tx('と', 116, 66, 52) + im('short', 180, 60, 84)], ['はこの なか', im('mont', 20, 60, 84) + tx('と', 108, 66, 52) + im('hako_ribbon', 160, 40, 140)], ['のこりは？', im('mont2', 60, 40, 120) + tx('−', 190, 50, 84)]]
 };
-LV.kuku = [['おさらを ならべる', '<div style="position:absolute;left:60px;top:36px">@</div>'], ['みて こたえる', '<div style="position:absolute;left:24px;top:30px">@</div>' + tx('？', 232, 50, 90)], ['はこの なか', im('hako_ribbon', 34, 30, 180) + tx('？', 226, 50, 90)]];
+LV.kuku = [['おさらを ならべる', '<div style="position:absolute;left:0.6rem;top:0.36rem">@</div>'], ['みて こたえる', '<div style="position:absolute;left:0.24rem;top:0.3rem">@</div>' + tx('？', 232, 50, 90)], ['はこの なか', im('hako_ribbon', 34, 30, 180) + tx('？', 226, 50, 90)]];
 function drawLevel(m) {
-  const K = m === 'kuku'; $('#lvt').textContent = K ? dname(G.dan) : MODE[m].name; $('#lvuta').classList.toggle('hide', !K); $('#lvback').style.left = K ? '220px' : '450px';
-  $('#lvs').innerHTML = LV[m].map(([n, p], i) => `<div class="lv" data-g="${m}" data-lv="${i + 1}" style="left:${64 + i * 368}px;--c:${['#8ce99a', '#ffc53d', '#ff8787'][i]}"><div class="st">${star(1).repeat(i + 1)}</div><div class="pc">${K ? p.replace("@", `<div class="kp">${kplate(G.dan)}</div>`) : p}</div><div class="nm"${n.length > 8 ? ' style="font-size:34px"' : ''}>${n}</div><div class="ok">${SV.done[dkey(m, i + 1)] ? 'できたよ！' : ''}</div></div>`).join('');
+  const K = m === 'kuku'; $('#lvt').textContent = K ? dname(G.dan) : MODE[m].name; $('#lvuta').classList.toggle('hide', !K); $('#lvback').style.left = K ? '2.2rem' : '4.5rem';
+  $('#lvs').innerHTML = LV[m].map(([n, p], i) => `<div class="lv" data-g="${m}" data-lv="${i + 1}" style="left:${(64 + i * 368) / 100}rem;--c:${['#8ce99a', '#ffc53d', '#ff8787'][i]}"><div class="st">${star(1).repeat(i + 1)}</div><div class="pc">${K ? p.replace("@", `<div class="kp">${kplate(G.dan)}</div>`) : p}</div><div class="nm"${n.length > 8 ? ' style="font-size:0.34rem"' : ''}>${n}</div><div class="ok">${SV.done[dkey(m, i + 1)] ? 'できたよ！' : ''}</div></div>`).join('');
 }
 function drawMenu() {
   $$('#menu .sts').forEach(e => e.remove());
-  $$('#menu .card').forEach(c => c.insertAdjacentHTML('beforeend', `<span class="sts"${'kukumake'.includes(c.dataset.g) ? ' style="font-size:32px;line-height:38px"' : ''}>${c.dataset.g === 'make' ? `パーツ&nbsp;${SV.parts.length}こ` : c.dataset.g === 'kuku' ? star(1) + '&nbsp;' + Object.keys(SV.done).filter(k => /^kuku\d_/.test(k)).length + 'こ' : [1, 2, 3].map(l => star(SV.done[c.dataset.g + l])).join('')}</span>`));
+  $$('#menu .card').forEach(c => c.insertAdjacentHTML('beforeend', `<span class="sts"${'kukumake'.includes(c.dataset.g) ? ' style="font-size:0.32rem;line-height:0.38rem"' : ''}>${c.dataset.g === 'make' ? `パーツ&nbsp;${SV.parts.length}こ` : c.dataset.g === 'kuku' ? star(1) + '&nbsp;' + Object.keys(SV.done).filter(k => /^kuku\d_/.test(k)).length + 'こ' : [1, 2, 3].map(l => star(SV.done[c.dataset.g + l])).join('')}</span>`));
   $('#tofig').innerHTML = `<img src="e/hako_ribbon.webp" alt="">ショーケース<br><b>${SV.got.filter(k => k[0] !== 's').length}</b>こ`;
 }
 
@@ -951,28 +975,28 @@ function award() { // まだ いっぱいに なっていない だんから 1�
 }
 function finish() { // 5かい できた：さきに きろくしてから、箱を 出す
   SV.done[dkey(G.mode, G.lv)] = 1; const g = award(); save();
-  $('#endt').style.fontSize = '80px'; $('#endt').textContent = MODE[G.mode].end; $('#end').classList.remove('hide'); SFX.win(); rain(); setTimeout(() => !$('#end').classList.contains('hide') && !G.opened && koe({ kuda: 'todoketa', ichigo: 'dekita' }[G.mode] || 'dekitayo'), 500);
+  $('#endt').style.fontSize = '0.8rem'; $('#endt').textContent = MODE[G.mode].end; $('#end').classList.remove('hide'); SFX.win(); rain(); setTimeout(() => !$('#end').classList.contains('hide') && !G.opened && koe({ kuda: 'todoketa', ichigo: 'dekita' }[G.mode] || 'dekitayo'), 500);
   $('#endl').classList.toggle('hide', !!g.length); $('#gift').classList.toggle('hide', !g.length); $('#endb').classList.toggle('hide', !!g.length);
   G.mk = g.some(k => k[0] === 'P'); $('#tofig2').textContent = G.mk ? 'ケーキづくり' : 'ショーケース'; G.gift = g; G.opened = false; if (g.length) gift(); else $('#endm').textContent = left('k').length ? 'また あそぼうね！' : 'フィギュア ぜんぶ あつめたね！';
 }
 function gift() { // リボンの 箱。さわると あく
   const k = G.gift[0], sp = 'sk'.includes(k[0]); G.opened = false; $('#gift').className = 'a' + (sp ? ' sp' : ''); $('#gift').innerHTML = '<img class="bx" src="e/hako_ribbon.webp" alt="">'; new Image().src = fsrc(k);
-  if (k[0] === 'P') { $('#endt').style.fontSize = '72px'; $('#endt').textContent = 'ケーキの パーツも あるよ！'; }
-  if (sp) { $('#endt').style.fontSize = '80px'; $('#endt').textContent = 'とくべつな はこ！'; } $('#endm').textContent = 'はこを さわってね！';
+  if (k[0] === 'P') { $('#endt').style.fontSize = '0.72rem'; $('#endt').textContent = 'ケーキの パーツも あるよ！'; }
+  if (sp) { $('#endt').style.fontSize = '0.8rem'; $('#endt').textContent = 'とくべつな はこ！'; } $('#endm').textContent = 'はこを さわってね！';
 }
 async function openGift() {
   if (G.opened || !G.gift?.length) return; G.opened = true; const t = G.tok, k = G.gift.shift(), r = k[0], n = 'skP'.includes(r) ? 0 : left(r).length;
   $('#gift').className = 'a open'; $('#gift').innerHTML = `<img class="fg" src="${fsrc(k)}" alt="">`; SFX.win(); rain(); koe('sugoi');
-  $('#endt').textContent = fname(k) + '！'; $('#endt').style.fontSize = '72px';
+  $('#endt').textContent = fname(k) + '！'; $('#endt').style.fontSize = '0.72rem';
   $('#endm').innerHTML = r === 'P' ? 'ケーキづくりで つかえるよ！' : r === 's' ? 'とくべつな フィギュアだよ！' : r === 'k' ? '★が 3つ そろったよ！' : n ? `あと <b>${n}</b>こで いっぱい！` : `${FIG[r][0]}が いっぱいに なったよ！`;
   if (r !== 'P') G.tab = r; await sleep(G.gift.length ? 2600 : 900); if (!alive(t)) return;
   if (G.gift.length) { gift(); SFX.bell(); } else $('#endb').classList.remove('hide');
 }
 function drawFig(r) { // ショーケース。5こ × 2れつ ＝ 10こ
   G.tab = r; const n = FIG[r][1].length, h = n - left(r).length, sp = r === 's';
-  $('#tabs').innerHTML = Object.keys(FIG).map((k, i) => `<div class="tab${k === r ? ' now' : ''}" data-r="${k}" style="left:${54 + i * 220}px">${FIG[k][0]}</div>`).join('');
-  $('#fcase').innerHTML = FIG[r][1].map((m, i) => { const k = r + (i + 1), on = SV.got.includes(k); return `<div class="cell${on ? '' : ' no'}${sp ? ' big' : ''}" data-k="${k}" style="left:${sp ? 24 + i * 211 : 36 + i % 5 * 208}px;top:${sp ? 62 : 14 + (i > 4) * 236}px"><img src="${fsrc(k)}" alt=""><div${m.length > 8 ? '' : ' style="font-size:25px"'}>${on ? m : '？'}</div></div>`; }).join('');
-  $('#fmsg').innerHTML = sp ? (h === n ? 'ぜんぶ あつめたね！' : '<span style="font-size:34px">10こ いっぱいに なると もらえるよ。ルルちゃんは ★を ぜんぶ できたら！</span>') : h === n ? 'いっぱいに なったよ！' : r === 'k' ? '<span style="font-size:34px">1つの だんの ★が 3つ そろうと もらえるよ！</span>' : h ? `<b>${h}</b>こ あつまったよ。あと <b>${n - h}</b>こで いっぱい！` : 'あそぶと 1こ もらえるよ！';
+  $('#tabs').innerHTML = Object.keys(FIG).map((k, i) => `<div class="tab${k === r ? ' now' : ''}" data-r="${k}" style="left:${(54 + i * 220) / 100}rem">${FIG[k][0]}</div>`).join('');
+  $('#fcase').innerHTML = FIG[r][1].map((m, i) => { const k = r + (i + 1), on = SV.got.includes(k); return `<div class="cell${on ? '' : ' no'}${sp ? ' big' : ''}" data-k="${k}" style="left:${(sp ? 24 + i * 211 : 36 + i % 5 * 208) / 100}rem;top:${(sp ? 62 : 14 + (i > 4) * 236) / 100}rem"><img src="${fsrc(k)}" alt=""><div${m.length > 8 ? '' : ' style="font-size:0.25rem"'}>${on ? m : '？'}</div></div>`; }).join('');
+  $('#fmsg').innerHTML = sp ? (h === n ? 'ぜんぶ あつめたね！' : '<span style="font-size:0.34rem">10こ いっぱいに なると もらえるよ。ルルちゃんは ★を ぜんぶ できたら！</span>') : h === n ? 'いっぱいに なったよ！' : r === 'k' ? '<span style="font-size:0.34rem">1つの だんの ★が 3つ そろうと もらえるよ！</span>' : h ? `<b>${h}</b>こ あつまったよ。あと <b>${n - h}</b>こで いっぱい！` : 'あそぶと 1こ もらえるよ！';
 }
 
 // ─────────────── ケーキづくり ───────────────
@@ -982,16 +1006,16 @@ const own = k => SV.parts.includes(/^nu/.test(k) ? 'nu' : k), fresh = () => ({ n
 function letters(k, t) { // チョコの 字：プレートは 1れつ、ほかは 6文字から 2れつ
   const s = decodeURIComponent(t), two = k !== 'ch1' && s.length > 5, h = Math.ceil(s.length / 2), L = two ? [s.slice(0, h), s.slice(h)] : [s], m = Math.max(...L.map(x => x.length));
   const z = Math.min(k === 'ch1' ? 46 : 38, (k === 'ch1' ? 186 : k === 'ch3' ? 108 : 114) / m);
-  return `<b style="font-size:${z.toFixed(1)}px;${k === 'ch4' ? 'color:#8a4223;' : ''}${k === 'ch2' ? 'bottom:12%;' : k === 'ch3' ? 'top:12%;' : ''}">${L.map(x => `<span>${x}</span>`).join('')}</b>`;
+  return `<b style="font-size:${(z.toFixed(1)) / 100}rem;${k === 'ch4' ? 'color:#8a4223;' : ''}${k === 'ch2' ? 'bottom:12%;' : k === 'ch3' ? 'top:12%;' : ''}">${L.map(x => `<span>${x}</span>`).join('')}</b>`;
 }
-const itemHTML = (a, i, off) => `<div class="di ${a[0].slice(0, 2)}" data-i="${i}" style="left:${a[1]}px;top:${a[2]}px;width:${PT[a[0]][2]}px"><img src="e/${PT[a[0]][0]}${off && fire(a[0]) ? '_off' : ''}.webp" alt="">${a[3] ? letters(a[0], a[3]) : ''}</div>`;
-const PLATE = { pl1: 'left:290px;top:312px;width:620px;height:280px', pl5: 'left:275px;top:304px;width:650px;height:292px', pl7: 'left:285px;top:330px;width:630px;height:336px' }; // おさらの 場所（ケーキと 向きが 合うように 平たくする）
+const itemHTML = (a, i, off) => `<div class="di ${a[0].slice(0, 2)}" data-i="${i}" style="left:${(a[1]) / 100}rem;top:${(a[2]) / 100}rem;width:${(PT[a[0]][2]) / 100}rem"><img src="e/${PT[a[0]][0]}${off && fire(a[0]) ? '_off' : ''}.webp" alt="">${a[3] ? letters(a[0], a[3]) : ''}</div>`;
+const PLATE = { pl1: 'left:2.9rem;top:3.12rem;width:6.2rem;height:2.8rem', pl5: 'left:2.75rem;top:3.04rem;width:6.5rem;height:2.92rem', pl7: 'left:2.85rem;top:3.3rem;width:6.3rem;height:3.36rem' }; // おさらの 場所（ケーキと 向きが 合うように 平たくする）
 const shape = o => o.c > 'cr4' ? 'mont' : o.s > 'sp2' ? 'tart' : 'whole'; // ケーキの かたち：モンブラン、平らな タルト、ホールケーキ
-const BODY = { whole: 'left:385px;top:133px;width:430px;height:387px', tart: 'left:361px;top:164px;width:478px;height:360px', mont: 'left:360px;top:84px;width:480px;height:440px' };
+const BODY = { whole: 'left:3.85rem;top:1.33rem;width:4.3rem;height:3.87rem', tart: 'left:3.61rem;top:1.64rem;width:4.78rem;height:3.6rem', mont: 'left:3.6rem;top:0.84rem;width:4.8rem;height:4.4rem' };
 function cakeHTML(o, off) {
   let h = `<img src="e/${PT[o.p][0]}.webp" alt="" style="${PLATE[o.p] || PLATE.pl1}">`;
   if (o.c) h += `<img src="e/d_ck${o.c.slice(2)}${(o.s || 'sp1').slice(2)}.webp" alt="" style="${BODY[shape(o)]}">`;
-  else if (o.s) h += `<img src="e/${PT[o.s][0]}.webp" alt="" style="${o.s > 'sp2' ? BODY.tart : 'left:392px;top:213px;width:416px;height:308px'}">`;
+  else if (o.s) h += `<img src="e/${PT[o.s][0]}.webp" alt="" style="${o.s > 'sp2' ? BODY.tart : 'left:3.92rem;top:2.13rem;width:4.16rem;height:3.08rem'}">`;
   return h + o.i.map((a, i) => [a, i]).sort((a, b) => a[0][2] - b[0][2] || a[1] - b[1]).map(([a, i]) => itemHTML(a, i, off)).join('');
 }
 const mkDraw = () => { $('#mkw').innerHTML = cakeHTML(MK.o, MK.off); };
@@ -1001,8 +1025,8 @@ const ASK = { pl: 'おさらを えらんでね', sp: 'ケーキの だいを �
 const mkOpen = g => g === 'pl' || g === 'sp' || (g === 'cr' ? !!MK.o.s : !!MK.o.c); // じゅんばん：だい → クリーム → かざり
 function mkTray(g) {
   if (g) MK.t = g; g = MK.t; const ks = pgrp(g), W = 1176 / PG.length, two = ks.length > 9, N = two ? 8 : ks.length, w = Math.min(150, 1170 / N), x0 = 600 - w * N / 2;
-  $('#mktabs').innerHTML = PG.map(([k, n], i) => `<div class="${k === g ? 'now' : mkOpen(k) ? '' : 'off'}" data-t="${k}" style="left:${12 + i * W + 4}px;width:${W - 8}px">${n}</div>`).join('');
-  $('#mkp').innerHTML = ks.map((k, i) => `<div class="pc2${two ? ' s' : ''}${own(k) ? '' : ' no'}${[MK.o.p, MK.o.s, MK.o.c].includes(k) ? ' sel' : ''}" data-k="${k}" style="left:${x0 + i % N * w + (w - 142) / 2}px${two && i >= N ? ';top:182px' : ''}"><img src="e/${g === 'cr' ? `d_ck${k.slice(2)}${(MK.o.s || 'sp1').slice(2)}` : PT[k][0]}.webp" alt=""><div>${two && own(k) ? '' : own(k) ? PT[k][1].replace(' ', '<br>') : '？'}</div></div>`).join('');
+  $('#mktabs').innerHTML = PG.map(([k, n], i) => `<div class="${k === g ? 'now' : mkOpen(k) ? '' : 'off'}" data-t="${k}" style="left:${(12 + i * W + 4) / 100}rem;width:${(W - 8) / 100}rem">${n}</div>`).join('');
+  $('#mkp').innerHTML = ks.map((k, i) => `<div class="pc2${two ? ' s' : ''}${own(k) ? '' : ' no'}${[MK.o.p, MK.o.s, MK.o.c].includes(k) ? ' sel' : ''}" data-k="${k}" style="left:${(x0 + i % N * w + (w - 142) / 2) / 100}rem${two && i >= N ? ';top:1.82rem' : ''}"><img src="e/${g === 'cr' ? `d_ck${k.slice(2)}${(MK.o.s || 'sp1').slice(2)}` : PT[k][0]}.webp" alt=""><div>${two && own(k) ? '' : own(k) ? PT[k][1].replace(' ', '<br>') : '？'}</div></div>`).join('');
 }
 function openMk(o) { // o：アルバムから なおすとき
   home('mk'); G.mode = $('#stage').dataset.m = 'make'; pose('l_wave'); $('#mk').className = 'scr'; MK.off = false; MK.d = null; MK.un = []; MK.o = o || SV.now || fresh(); mkSave(); mkDraw();
@@ -1031,7 +1055,7 @@ function mkLand(x, y, g) { // 空中で はなしたら、ケーキか おさら
   const top = sh === 'mont' ? Math.max({ fr: 176, tp: 236, nu: 236 }[g] || 206, 176 + 150 * (Math.max(0, dx - 40) / 150) ** 1.5) : sh === 'tart' ? 240 : 205;
   return [Math.round(x), Math.round(Math.max(side ? 446 : top, Math.min(MK.o.p === 'pl7' ? (side ? 500 : 528) : side ? (MK.o.p === 'pl5' ? 485 : 540) : 570, y)))];
 }
-const mkPt = e => { const r = $('#stage').getBoundingClientRect(), s = r.width / 1200; return [(e.clientX - r.left) / s, (e.clientY - r.top) / s]; };
+const mkPt = e => [(e.clientX - ZS.x) / ZS.s, (e.clientY - ZS.y) / ZS.s];
 function mkGrab(e) {
   if (MK.d || $('#mk').classList.contains('fin')) return; const [x, y] = mkPt(e), c = e.target.closest('.pc2'), d = e.target.closest('.di'); unlock();
   if (c) {
@@ -1040,13 +1064,13 @@ function mkGrab(e) {
     if (!PT[k][2]) return mkBase(k);
     if (MK.o.i.length >= PMAX) { SFX.no(); mkHint('かざりが いっぱいだよ！', 1); return; }
     $('#mkw').insertAdjacentHTML('beforeend', itemHTML([k, x, y], -1)); const el = $('#mkw').lastChild; el.style.visibility = 'hidden';
-    MK.d = { id: e.pointerId, el, k, i: -1, x, y, ox: 0, oy: Math.min(70, el.offsetHeight / 2 || 40), mv: false };
+    MK.d = { id: e.pointerId, el, k, i: -1, x, y, ox: 0, oy: Math.min(70, oH(el) / 2 || 40), mv: false };
   } else if (d) { const i = +d.dataset.i, a = MK.o.i[i]; MK.d = { id: e.pointerId, el: d, k: a[0], i, x, y, ox: a[1] - x, oy: a[2] - y, mv: false }; d.classList.add('held'); }
 }
 function mkMove(e) {
   const d = MK.d; if (!d || e.pointerId !== d.id) return; const [x, y] = mkPt(e);
   if (!d.mv && Math.hypot(x - d.x, y - d.y) < 14) return;
-  d.mv = true; d.el.style.visibility = ''; d.el.classList.add('held'); d.el.style.left = x + d.ox + 'px'; d.el.style.top = y + d.oy + 'px'; $('#mkt').classList.toggle('del', d.i >= 0 && y > 606); d.el.classList.toggle('del', y > 606);
+  d.mv = true; d.el.style.visibility = ''; d.el.classList.add('held'); d.el.style.left = px(x + d.ox); d.el.style.top = px(y + d.oy); $('#mkt').classList.toggle('del', d.i >= 0 && y > 606); d.el.classList.toggle('del', y > 606);
 }
 function mkDrop(e) {
   const d = MK.d; if (!d || e.pointerId !== d.id) return; MK.d = null; $('#mkt').classList.remove('del'); const [x, y] = mkPt(e), out = y > 606; let ni = -1;
@@ -1063,9 +1087,9 @@ const TX = ['おめでとう', 'ありがとう', 'だいすき', 'おたんじ�
 function txOpen(i) { MK.ti = i; MK.tx = MK.o.i[i][3] ? decodeURIComponent(MK.o.i[i][3]) : ''; txDraw(false); $('#mktx').classList.remove('hide'); }
 function txDraw(kb) {
   MK.kb = kb; $('#mktv').textContent = MK.tx || '　';
-  const B = (t, x, y, w, c, v = t) => `<div class="btn ${c}" data-x="${v}" style="left:${x}px;top:${y}px;width:${w}px;font-size:44px${c ? '' : ';background:#4dabf7;box-shadow:0 8px 0 #2b7fc4'}">${t}</div>`;
-  $('#mktk').innerHTML = kb ? KEYS.map((r, c) => [...r].map((ch, j) => ch === '　' ? '' : `<div class="tk" data-c="${ch}" style="left:${1072 - c * 112}px;top:${246 + j * 88}px;width:104px">${ch}</div>`).join('')).join('')
-    + [['てんてん', 'dk'], ['まる', 'hd'], ['ちいさく', 'sm'], ['ー', 'ー'], ['1つ けす', 'bs']].map(([t, v], i) => `<div class="tk" data-c="${v}" style="left:${64 + i * 190}px;top:694px;width:182px;font-size:36px;background:#e7f5ff;border-color:#74c0fc">${t}</div>`).join('') + B('もどる', 250, 786, 300, 'gray', '@back') + B('できた！', 650, 786, 300, 'pink', '@ok')
+  const B = (t, x, y, w, c, v = t) => `<div class="btn ${c}" data-x="${v}" style="left:${(x) / 100}rem;top:${(y) / 100}rem;width:${(w) / 100}rem;font-size:0.44rem${c ? '' : ';background:#4dabf7;box-shadow:0 0.08rem 0 #2b7fc4'}">${t}</div>`;
+  $('#mktk').innerHTML = kb ? KEYS.map((r, c) => [...r].map((ch, j) => ch === '　' ? '' : `<div class="tk" data-c="${ch}" style="left:${(1072 - c * 112) / 100}rem;top:${(246 + j * 88) / 100}rem;width:1.04rem">${ch}</div>`).join('')).join('')
+    + [['てんてん', 'dk'], ['まる', 'hd'], ['ちいさく', 'sm'], ['ー', 'ー'], ['1つ けす', 'bs']].map(([t, v], i) => `<div class="tk" data-c="${v}" style="left:${(64 + i * 190) / 100}rem;top:6.94rem;width:1.82rem;font-size:0.36rem;background:#e7f5ff;border-color:#74c0fc">${t}</div>`).join('') + B('もどる', 250, 786, 300, 'gray', '@back') + B('できた！', 650, 786, 300, 'pink', '@ok')
     : TX.map((t, i) => B(t, 60 + i % 3 * 370, 270 + (i > 2) * 130, 340, '')).join('') + B('じぶんで かく', 800, 400, 340, '', '@kb').replace('#4dabf7', '#845ef7').replace('#2b7fc4', '#5f3dc4') + B('じを けす', 250, 640, 300, 'gray', '@no') + B('できた！', 650, 640, 300, 'pink', '@ok');
 }
 function txKey(e) {
@@ -1088,17 +1112,17 @@ function mkDone() {
   if (!MK.o.c) { SFX.no(); mkHint(ASK[MK.o.s ? 'cr' : 'sp'], 1); mkTray(MK.o.s ? 'cr' : 'sp'); return; }
   G.tok++; const o = MK.o, at = SV.cakes.findIndex(c => c.n && c.n === o.n); MK.full = false;
   if (at >= 0) SV.cakes[at] = JSON.parse(JSON.stringify(o)); else if (SV.cakes.length < CMAX) { o.n = Date.now(); SV.cakes.push(JSON.parse(JSON.stringify(o))); } else MK.full = true;
-  mkSave(); $('#mk').classList.add('fin');
+  mkSave(); $('#mk').classList.add('fin'); $('#mk').classList.toggle('wide', shape(MK.o) !== 'whole');
   if (o.i.some(a => fire(a[0]))) { SFX.bell(); pose('l_stand'); mkHint('ろうそくを さわって ふーっ！', 1); MK.blow = true; } else mkParty();
 }
-const PUFF = '<svg viewBox="0 0 100 70" width="100"><path d="M4 30Q30 34 50 24Q52 6 68 10Q82 0 88 18Q102 26 92 40Q92 58 74 54Q60 66 52 48Q30 50 10 44M14 37Q32 40 46 36" fill="#fff" stroke="#8a4a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', SMOKE = '<svg viewBox="0 0 40 80" width="34"><path d="M20 76Q6 60 20 46T20 16Q24 8 18 4" fill="none" stroke="#8f8696" stroke-width="8" stroke-linecap="round"/></svg>';
+const PUFF = '<svg viewBox="0 0 100 70" style="width:1rem"><path d="M4 30Q30 34 50 24Q52 6 68 10Q82 0 88 18Q102 26 92 40Q92 58 74 54Q60 66 52 48Q30 50 10 44M14 37Q32 40 46 36" fill="#fff" stroke="#8a4a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', SMOKE = '<svg viewBox="0 0 40 80" style="width:0.34rem"><path d="M20 76Q6 60 20 46T20 16Q24 8 18 4" fill="none" stroke="#8f8696" stroke-width="8" stroke-linecap="round"/></svg>';
 function breath(d) { // ふーっ（息の 音）
   if (!AC) return; const n = AC.currentTime, B = AC.createBuffer(1, AC.sampleRate * d, AC.sampleRate), D = B.getChannelData(0); for (let i = 0; i < D.length; i++) D[i] = Math.random() * 2 - 1;
   const s = AC.createBufferSource(), F = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = B; F.type = 'bandpass'; F.Q.value = .7; F.frequency.setValueAtTime(700, n); F.frequency.linearRampToValueAtTime(1500, n + d * .3); F.frequency.linearRampToValueAtTime(600, n + d);
   g.gain.setValueAtTime(.0001, n); g.gain.linearRampToValueAtTime(.16, n + d * .25); g.gain.linearRampToValueAtTime(.0001, n + d); s.connect(F).connect(g).connect(AC.destination); s.start(n);
 }
 function fly(html, cls, x, y, fr, ms, delay = 0) { // 息・けむりを とばして、おわったら けす
-  const e = document.createElement('div'); e.className = 'pf ' + cls; e.innerHTML = html; e.style.left = x + 'px'; e.style.top = y + 'px'; $('#mk').append(e);
+  const e = document.createElement('div'); e.className = 'pf ' + cls; e.innerHTML = html; e.style.left = px(x); e.style.top = px(y); $('#mk').append(e);
   e.animate(fr, { duration: ms, delay, fill: 'both', easing: 'ease-out' }).onfinish = () => e.remove();
 }
 async function mkBlow() { // ルルちゃんの 口から 息が とんで、火が ゆれて、ひだりから 1本ずつ きえる
@@ -1108,11 +1132,11 @@ async function mkBlow() { // ルルちゃんの 口から 息が とんで、火
     const m = e.firstChild, r = m.getBoundingClientRect(), h = e.classList.contains('nu') ? .285 : .36, f = m.cloneNode(); m.src = m.src.replace('.webp', '_off.webp'); f.className = 'lit'; f.style.clipPath = `inset(0 0 ${100 - h * 100}% 0)`; f.style.transformOrigin = `50% ${h * 100}%`; e.append(f);
     return { f, x: (r.left + r.width / 2 - R.left) / s, y: (r.top + r.height * h * .5 - R.top) / s };
   }).sort((a, b) => a.x - b.x), step = Math.min(260, 1500 / F.length), mx = 236, my = 306;
-  pose('l_fuu2'); mkHint('ふーっ！', 1); const u = $('#lulu'); u.style.transformOrigin = '50% 100%'; u.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '60px 0', rotate: '6deg' }], { duration: 250, fill: 'forwards', id: 'fuu' });
+  pose('l_fuu2'); mkHint('ふーっ！', 1); const u = $('#lulu'); u.style.transformOrigin = '50% 100%'; u.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '0.6rem 0', rotate: '6deg' }], { duration: 250, fill: 'forwards', id: 'fuu' });
   await sleep(250); if (!alive(t)) return; const T = 620 + step * (F.length - 1); breath((T + 300) / 1000);
   F.forEach(({ f }) => f.animate([{ transform: 'skewX(0)' }, { transform: 'skewX(-26deg) scaleY(.82)' }, { transform: 'skewX(-10deg)' }, { transform: 'skewX(-30deg) scaleY(.78)' }, { transform: 'skewX(-14deg)' }], { duration: 420, delay: 250, iterations: Infinity }));
   const N = Math.max(3, Math.min(F.length, 10)); // 息の 数
-  for (let i = 0; i < N; i++) { const q = F[Math.floor(i * F.length / N)], A = Math.atan2(q.y - my, q.x - mx), a = A * 180 / Math.PI, X = q.x - mx - 105 * Math.cos(A), Y = q.y - my - 105 * Math.sin(A); fly(PUFF, 'pu', mx, my, [{ transform: `translate(0,-50%) rotate(${a}deg) scale(.4)`, opacity: 1 }, { opacity: 1, offset: .82 }, { transform: `translate(${X}px,calc(${Y}px - 50%)) rotate(${a}deg) scale(1.45)`, opacity: 0 }], 700, i * T / N); }
+  for (let i = 0; i < N; i++) { const q = F[Math.floor(i * F.length / N)], A = Math.atan2(q.y - my, q.x - mx), a = A * 180 / Math.PI, X = q.x - mx - 105 * Math.cos(A), Y = q.y - my - 105 * Math.sin(A); fly(PUFF, 'pu', mx, my, [{ transform: `translate(0,-50%) rotate(${a}deg) scale(.4)`, opacity: 1 }, { opacity: 1, offset: .82 }, { transform: `translate(${(X) / 100}rem,calc(${(Y) / 100}rem - 50%)) rotate(${a}deg) scale(1.45)`, opacity: 0 }], 700, i * T / N); }
   for (const [i, q] of F.entries()) {
     await sleep(i ? step : 620); if (!alive(t)) return;
     q.f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }); fly(SMOKE, 'sm', q.x, q.y + 20, [{ transform: 'translate(-50%,-60%) scale(.5)', opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: .8, offset: .6 }, { transform: 'translate(-40%,-150%) scale(1.3)', opacity: 0 }], 1200, 100);
@@ -1120,19 +1144,19 @@ async function mkBlow() { // ルルちゃんの 口から 息が とんで、火
   await sleep(1000); if (!alive(t)) return; MK.off = true; mkDraw(); mkParty();
 }
 const mkUp = () => { $('#lulu').getAnimations().forEach(a => a.id === 'fuu' && a.cancel()); $('#lulu').style.transformOrigin = ''; $$('.pf').forEach(e => e.remove()); }; // ふーっの かたづけ
-function mkParty() { mkUp(); pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#mkcat'), 'hop'); $('#mk').classList.add('done'); SFX.win(); rain(); mkHint(MK.full ? 'アルバムが いっぱいで しまえないよ' : 'すてきな ケーキが できたね！', 1); setTimeout(() => $('#mk').matches('.done:not(.hide)') && koe('dekitayo', 'sugoi'), 500); }
+function mkParty() { mkUp(); pose('l_jump'); kick($('#lulu'), 'hop'); kick($('#mkcat'), 'hop'); kick($('#mkkids'), 'hop'); $('#mk').classList.add('done'); SFX.win(); rain(); mkHint(MK.full ? 'アルバムが いっぱいで しまえないよ' : 'すてきな ケーキが できたね！', 1); setTimeout(() => $('#mk').matches('.done:not(.hide)') && koe('dekitayo', 'sugoi'), 500); }
 function mkBack() { G.tok++; mkUp(); MK.blow = false; hush(); MK.off = false; $('#mk').className = 'scr'; pose('l_wave'); $('#lulu').classList.remove('hop'); $$('.cf').forEach(e => e.remove()); mkDraw(); mkTray('fr'); mkHint(ASK.fr); }
 // わたしの ケーキ（アルバム）：あたらしい じゅん、1まいに 8こ
 function drawAlb() {
   const L = SV.cakes.slice().reverse(), N = Math.max(1, Math.ceil(L.length / 8)); MK.pg = Math.max(0, Math.min(MK.pg, N - 1));
-  $('#albl').innerHTML = L.length ? L.slice(MK.pg * 8, MK.pg * 8 + 8).map((o, i) => `<div class="mc" data-n="${o.n}" style="left:${42 + i % 4 * 284}px;top:${142 + (i > 3) * 314}px"><div class="cz">${cakeHTML(o)}</div></div>`).join('') : '<div class="a" style="left:0;width:1200px;top:380px;text-align:center;font-size:46px;line-height:70px">まだ ないよ。<br>ケーキを つくって みよう！</div>';
+  $('#albl').innerHTML = L.length ? L.slice(MK.pg * 8, MK.pg * 8 + 8).map((o, i) => `<div class="mc" data-n="${o.n}" style="left:${(42 + i % 4 * 284) / 100}rem;top:${(142 + (i > 3) * 314) / 100}rem"><div class="cz">${cakeHTML(o)}</div></div>`).join('') : '<div class="a" style="left:0;width:12rem;top:3.8rem;text-align:center;font-size:0.46rem;line-height:0.7rem">まだ ないよ。<br>ケーキを つくって みよう！</div>';
   $('#albp').classList.toggle('hide', MK.pg < 1); $('#albn').classList.toggle('hide', MK.pg >= N - 1);
 }
 function openAlb() { SFX.tap(); G.tok++; mkUp(); hush(); $$('.cf').forEach(e => e.remove()); MK.pg = 0; drawAlb(); show('alb'); }
 function albZoom(n, ask) {
   const o = SV.cakes.find(c => c.n === n); if (!o) return; MK.z = n; $('#albz .cz').innerHTML = cakeHTML(o); $('#albz').classList.remove('hide');
-  $('#albb').innerHTML = ask ? '<div class="ttl" style="top:690px;font-size:50px;line-height:76px">この ケーキを けしても いい？</div><div class="btn gray" data-z="keep" style="left:230px;top:782px;width:340px">やめる</div><div class="btn pink" data-z="kill" style="left:630px;top:782px;width:340px">けす</div>'
-    : '<div class="btn gray" data-z="back" style="left:50px;top:782px;width:350px">もどる</div><div class="btn pink" data-z="edit" style="left:425px;top:782px;width:350px;font-size:42px">もっと かざる</div><div class="btn gray" data-z="ask" style="left:800px;top:782px;width:350px">けす</div>';
+  $('#albb').innerHTML = ask ? '<div class="ttl" style="top:6.9rem;font-size:0.5rem;line-height:0.76rem">この ケーキを けしても いい？</div><div class="btn gray" data-z="keep" style="left:2.3rem;top:7.82rem;width:3.4rem">やめる</div><div class="btn pink" data-z="kill" style="left:6.3rem;top:7.82rem;width:3.4rem">けす</div>'
+    : '<div class="btn gray" data-z="back" style="left:0.5rem;top:7.82rem;width:3.5rem">もどる</div><div class="btn pink" data-z="edit" style="left:4.25rem;top:7.82rem;width:3.5rem;font-size:0.42rem">もっと かざる</div><div class="btn gray" data-z="ask" style="left:8rem;top:7.82rem;width:3.5rem">けす</div>';
 }
 
 const tap = (s, f, ev = 'click') => $(s).addEventListener(ev, f);
@@ -1140,9 +1164,9 @@ const show = id => ['start', 'menu', 'dan', 'uta', 'level', 'fig', 'end', 'play'
 function home(id) { // はじめの 画面・あそびを えらぶ 画面
   mkUp();
   G.tok++; hush(); V.ask = []; G.busy = true; G.mode = $('#stage').dataset.m = 'kuda'; G.lv = 1; $('#stage').classList.remove('one'); buildShelf(); show(id); if (id === 'menu') drawMenu();
-  $('#cust').className = 'a'; $('#cust').firstChild.src = 'e/nya_wave.webp'; pose('l_wave'); $$('.cf,.fly').forEach(e => e.remove());
+  $('#cust').className = 'a'; G.w = pick(WHO); cust('wave'); pose('l_wave'); $$('.cf,.fly').forEach(e => e.remove());
 }
-function begin(m, lv) { unlock(); SFX.tap(); $('#stage').classList.remove('one'); G.lv = lv; G.mode = $('#stage').dataset.m = m; G.round = 0; G.last = 0; $$('.fly').forEach(e => e.remove()); show('play'); newRound(); }
+function begin(m, lv) { unlock(); SFX.tap(); $('#stage').classList.remove('one'); G.lv = lv; G.mode = $('#stage').dataset.m = m; G.round = 0; G.who = WHO.slice().sort(() => Math.random() - .5); G.last = 0; $$('.fly').forEach(e => e.remove()); show('play'); newRound(); }
 tap('#go', async () => { unlock(); SFX.tap(); home('menu'); try { if (AC.state !== 'running') await AC.resume(); } catch (e) { } if (!$('#menu').classList.contains('hide')) koe('nanishite'); Object.keys(window.KOE || {}).filter(k => !k.includes('.')).forEach(vload); });
 ['#bub', '#q', '#kq'].forEach(s => tap(s, () => { if (!G.busy) { unlock(); tell(); G.touched = Date.now(); } })); // ふきだし・もんだいを さわると もういちど 言う
 tap('#menu', e => { const c = e.target.closest('.card'); if (!c) return; SFX.tap(); if (c.dataset.g === 'make') openMk(); else if (c.dataset.g === 'kuku') { hush(); kload(0); drawDan(); show('dan'); } else { drawLevel(c.dataset.g); show('level'); } });
@@ -1196,7 +1220,8 @@ tap('#next', () => { if (G.busy) return; SFX.tap(); if (G.round >= ROUNDS) { G.t
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (!document.hidden && AC) unlock(); });
 // さきに 絵を 読んでおく
-[...Object.keys(CAKE), ...Object.keys(CAKE).map(k => k + '2'), ...Object.keys(POSE).filter(k => k !== 'l_point'), ...CATS, 'hako', 'hako_ribbon', 'nya_sit', 'cha_sit', 'whole', 'ichigo', 'ichigo_up', 'osara', 'd_sp1', 'd_ck11'].forEach(n => { new Image().src = `e/${n}.webp`; });
+new Image().src = 'e/table.webp';
+[...Object.keys(CAKE), ...Object.keys(CAKE).map(k => k + '2'), ...Object.keys(POSE).filter(k => k !== 'l_point'), 'nya_wave', 'cha_wave', ...Object.keys(FR), 'leo_clap', 'lili_clap', 'lolo_clap', 'hako', 'hako_ribbon', 'nya_sit', 'cha_sit', 'whole', 'ichigo', 'ichigo_up', 'osara', 'd_sp1', 'd_ck11'].forEach(n => { new Image().src = `e/${n}.webp`; });
 home('start');
 })();
 </script>
