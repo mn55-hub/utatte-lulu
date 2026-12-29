@@ -174,14 +174,15 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 #kcap small{display:block;font-size:24px;line-height:28px;color:#9b7b6e}
 #kcnt{right:20px;top:30px;font-size:30px;color:#9b7b6e;white-space:nowrap}
 #ktab{left:14px;top:102px}
-.kt{position:absolute;top:0;width:88px;height:88px;border-radius:26px;background:#ffeaf2;border:5px solid #ffc2d8;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kt{position:absolute;width:76px;height:78px;border-radius:22px;background:#ffeaf2;border:5px solid #ffc2d8;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .kt.on{background:#ff8fb8;border-color:#ff5c93}
-.kt img{max-width:66px;max-height:66px}
-#ktl{left:14px;top:204px}
-.kk{position:absolute;width:132px;height:172px;border-radius:28px;background:#fff;border:6px solid #ffd3e2;box-shadow:0 5px 0 #ffd3e2;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.kt img{max-width:58px;max-height:58px}
+.kt.nw::after{content:'';position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;background:#ff3d5e;border:3px solid #fff}
+#ktl{left:14px;top:276px}
+.kk{position:absolute;width:132px;height:146px;border-radius:28px;background:#fff;border:6px solid #ffd3e2;box-shadow:0 5px 0 #ffd3e2;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s}
 .kk:active{transform:translateY(4px) scale(.97)}
-.kk img{max-width:104px;max-height:140px;object-fit:contain}
-.kk.hd .hdp{position:absolute;left:-7px;top:8px;width:820px;height:900px;transform:scale(.164);transform-origin:0 0}.kk.hd img,#git .hdp img{max-width:none!important;max-height:none!important}
+.kk img{max-width:108px;max-height:118px;object-fit:contain}
+.kk.hd .hdp{position:absolute;left:4px;top:9px;width:820px;height:900px;transform:scale(.138);transform-origin:0 0}.kk.hd img,#git .hdp img{max-width:none!important;max-height:none!important}
 #git .hdp img{filter:none}#git .hdp{filter:drop-shadow(0 0 34px #fff) drop-shadow(0 0 34px #ffe066);position:absolute;left:69px;top:8px;width:820px;height:900px;transform:scale(.44);transform-origin:0 0}
 .kk.on{border-color:#ffc61a;box-shadow:0 5px 0 #f0a800;background:#fff9df}
 .kk.no{background:#f3eef0;border-color:#e4dade;box-shadow:0 5px 0 #e4dade}
@@ -364,8 +365,8 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
   </div>
 </div>
 <script src="e/lulu.js"></script>
-<script src="e/k/pos.js"></script>
-<script src="e/kise.js"></script>
+<script src="e/k/pos.js?v=1229"></script>
+<script src="e/kise.js?v=1229"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -415,7 +416,7 @@ const KOE = new Set('hello apple banana cat dog egg fish grapes hat icecream jui
 // ルルちゃんの 本物の 声（2026-12-23。もとは もとの声/ゲームのえいご_声だけ.mp3）：a_あいさつ c_いろ n_かず b_ふくと こもの h_かみがた o_ほめことば
 'a_morning a_hello a_bye a_night a_please a_here a_thanks a_welcome a_sorry greatjob c_red c_blue c_yellow c_pink c_purple c_brown n_1 n_2 n_3 n_4 n_5 g_red_blue g_red_yellow g_red_pink g_blue_yellow g_blue_pink g_yellow_pink surprise k_dressup b_princess b_party b_dress b_shoes b_boots b_tiara b_ribbon b_hat b_bag b_wand b_necklace b_wings h_pigtails h_braids h_curly h_short h_new o_socute o_beautiful o_ilikeit o_wow k_tada'.split(' ').forEach(k => KOE.add(k));
 const TX = { 'So cute!': 'o_socute', 'Beautiful!': 'o_beautiful', 'I like it!': 'o_ilikeit', 'Wow!': 'o_wow' };
-const BB = { dress1: 'princess', dress2: 'dress', dress3: 'party' }, HB = ['', 'pigtails', 'braids', 'curly', 'short'];
+const BB = { dress1: 'princess', dress2: 'dress', dress3: 'party', dress4: 'skirt', dress5: 'overalls', dress6: 'apron', dress7: 'tutu', dress8: 'raincoat', dress9: 'star' }, HB = ['', 'pigtails', 'braids', 'curly', 'short', 'buns', 'ponytail', 'long'];
 // key から ならす 声を きめる（つづけて 2つ ならす ことも ある：Red! → A princess dress!）。声が なければ null（読み上げ）
 function koeOf(text, key) {
   if (!key) return null; let k = null; const [a, b, c] = String(key).split('_');
@@ -722,13 +723,21 @@ async function visit() {
 // ─────────────── きせかえ ───────────────
 // 名前：[英語, にほんご, つける ところ, a を つけない]
 const KI = { dress1: ['princess dress', 'おひめさまドレス', 'dress'], dress2: ['dress', 'ワンピース', 'dress'], dress3: ['party dress', 'パーティードレス', 'dress'],
+  dress4: ['skirt', 'スカート', 'dress'], dress5: ['overalls', 'オーバーオール', 'dress', 1], dress6: ['apron', 'エプロン', 'dress'],          // お洋服②（2026-12-29）
+  dress7: ['tutu', 'バレエの チュチュ', 'dress'], dress8: ['raincoat', 'レインコート', 'dress'], dress9: ['star dress', 'ほしの ワンピース', 'dress'],
+  sneakers: ['sneakers', 'スニーカー', 'shoes', 1], ballet: ['ballet shoes', 'バレエシューズ', 'shoes', 1], bunny: ['bunny slippers', 'うさぎの スリッパ', 'shoes', 1],   // 小物②（2026-12-29）
+  heartbag: ['heart bag', 'ハートの バッグ', 'bag'], basket: ['basket', 'かご', 'bag'], tote: ['tote bag', 'トートバッグ', 'bag'], watch: ['watch', 'うでどけい', 'wrist'], scrunchie: ['scrunchie', 'シュシュ', 'ribbon'],
+  heartneck: ['heart necklace', 'ハートの ネックレス', 'neck'], flowerneck: ['flower necklace', 'おはなの ネックレス', 'neck'], glasses: ['heart glasses', 'ハートの めがね', 'face', 1], crown: ['flower crown', 'おはなの かんむり', 'head'],
   shoes: ['shoes', 'くつ', 'shoes', 1], boots: ['boots', 'ながぐつ', 'shoes', 1], tiara: ['tiara', 'ティアラ', 'head'], ribbon: ['ribbon', 'リボン', 'ribbon'], hat: ['hat', 'ぼうし', 'head'],
   bag: ['bag', 'バッグ', 'bag'], wand: ['magic wand', 'まほうの ステッキ', 'wand'], necklace: ['necklace', 'ネックレス', 'neck'], wings: ['wings', 'はね', 'wings', 1] };
 const KC = { red: ['あか', '#ff4d55'], blue: ['あお', '#4a96fa'], yellow: ['きいろ', '#f5b800'], pink: ['ピンク', '#ff86b8'], brown: ['ちゃいろ', '#b5622c'], purple: ['むらさき', '#a578e0'] };
 const FRESH = ['dress2_pink', 'shoes_yellow', 'ribbon_red'];       // さいしょから もって いる もの
-const CLO = Object.keys(KI).flatMap(t => ['red', 'blue', 'yellow', 'pink'].map(c => `${t}_${c}`)), HAIRS = ['hs_2', 'hc_pink', 'hair_2', 'hs_3', 'hc_yellow', 'hair_3', 'hs_4', 'hc_purple', 'hair_4'], ALLK = [...CLO, ...HAIRS];
-const TABS = [['dress1', 'dress2', 'dress3'], ['shoes', 'boots'], ['tiara', 'ribbon', 'hat'], ['bag', 'wand'], ['necklace', 'wings'], ['hs', 'hair', 'hc']];
-const HS = { 1: ['Pigtails!', 'ツインテール'], 2: ['Braids!', 'みつあみ'], 3: ['Curly hair!', 'くるくる'], 4: ['Short hair!', 'みじかい かみ'] };
+const CLO = Object.keys(KI).flatMap(t => ['red', 'blue', 'yellow', 'pink'].map(c => `${t}_${c}`)), HAIRS = ['hs_2', 'hc_pink', 'hair_2', 'hs_3', 'hc_yellow', 'hair_3', 'hs_4', 'hc_purple', 'hair_4', 'hs_5', 'hs_6', 'hs_7'], ALLK = [...CLO, ...HAIRS];
+const TABS = [['dress1', 'dress2', 'dress3'], ['dress4', 'dress5', 'dress6'], ['dress7', 'dress8', 'dress9'], ['shoes', 'boots'], ['sneakers', 'ballet', 'bunny'], ['bag', 'heartbag', 'basket'], ['tote', 'wand'],
+  ['tiara', 'crown', 'hat'], ['ribbon', 'scrunchie', 'glasses'], ['necklace', 'heartneck', 'flowerneck'], ['watch', 'wings'], ['hs'], ['hair'], ['hc']];
+const TPIC = ['dress1_pink', 'dress5_blue', 'dress7_pink', 'shoes_red', 'sneakers_blue', 'bag_blue', 'wand_yellow', 'tiara_red', 'ribbon_pink', 'heartneck_red', 'watch_blue', 'style5_brown', 'head2_brown', 'head1_pink'];   // タブの 絵（TABS と おなじ じゅんばん。7こずつ 2だん）
+const HSN = ['1', '2', '3', '4', '5', '6', '7'];
+const HS = { 1: ['Pigtails!', 'ツインテール'], 2: ['Braids!', 'みつあみ'], 3: ['Curly hair!', 'くるくる'], 4: ['Short hair!', 'みじかい かみ'], 5: ['Buns!', 'おだんご'], 6: ['A ponytail!', 'ポニーテール'], 7: ['Long hair!', 'ながい かみ'] };
 const has = id => SV.own.includes(id) || id === 'hair_1' || id === 'hs_1' || id === 'hc_brown';
 function fixWear() {  // きろくを たしかめる（もって いない ものは 着せない）
   if (!Array.isArray(SV.own)) SV.own = [...FRESH]; SV.own = [...new Set(SV.own.filter(x => ALLK.includes(x)))]; if (!Array.isArray(SV.nw)) SV.nw = [];
@@ -740,7 +749,7 @@ function kEn(id) { const [t, c] = id.split('_'); if (t === 'hs') return HS[c][0]
 function kJa(id) { const [t, c] = id.split('_'); if (t === 'hs') return HS[c][1]; if (t === 'hair') return c === '1' ? 'いつもの まえがみ' : 'あたらしい まえがみ'; if (t === 'hc') return KC[c][0] + 'の かみ'; return `${KC[c][0]}の ${KI[t][1]}`; }
 const setHair = (w, t, c) => { w[t] = t === 'hc' ? c : +c; return w; };
 const isHead = id => /^(hs|hair|hc)_/.test(id);
-function kPic(id) { const [t, c] = id.split('_'); return isHead(id) ? `<div class="hdp">${headHTML(setHair({ ...SV.wear }, t, c))}</div>` : `<img src="e/k/${id}.webp" alt="">`; }
+function kPic(id) { const [t, c] = id.split('_'); return isHead(id) ? `<div class="hdp">${headHTML(setHair({ ...SV.wear }, t, c))}</div>` : t === 'scrunchie' ? `<img src="data:image/svg+xml,${encodeURIComponent(scrPic(c))}" alt="">` : `<img src="e/k/${id}.webp" alt="">`; }
 let KT = 0;
 function drawDoll(hop) { const e = $('#kd'); e.innerHTML = dollHTML(SV.wear); if (hop) { e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); } }
 function caption(en, ja) { $('#kcap').innerHTML = `<div class="en" style="font-size:44px">${en}</div><small>${ja}</small>`; shrink($('#kcap .en'), 420); }
@@ -748,10 +757,10 @@ const worn = id => { const [t, c] = id.split('_'); return t === 'hair' || t === 
 function kise() { fixWear(); drawDoll(); show('kise'); caption('Dress up!', 'きせかえ'); drawTab(); speak('Dress up!', 'k_dressup'); return true; }
 function drawTab() {
   $('#kcnt').textContent = `${SV.own.length} / ${ALLK.length}`;
-  $('#ktab').innerHTML = ['dress1_pink', 'shoes_red', 'tiara_red', 'bag_blue', 'necklace_red', 'head2_brown'].map((x, i) => `<div class="kt${i === KT ? ' on' : ''}" style="left:${i * 94}px"><img src="e/k/${x}.webp" alt=""></div>`).join('');
+  $('#ktab').innerHTML = TPIC.map((x, i) => `<div class="kt${i === KT ? ' on' : ''}${SV.nw.some(id => TABS[i].includes(id.split('_')[0])) ? ' nw' : ''}" style="left:${i % 7 * 81}px;top:${i > 6 ? 84 : 0}px"><img src="e/k/${x}.webp" alt=""></div>`).join('');
   $$('.kt').forEach((e, i) => e.onclick = () => { SFX.tap(); KT = i; drawTab(); });
-  const ids = TABS[KT].flatMap(t => (t === 'hair' || t === 'hs' ? ['1', '2', '3', '4'] : t === 'hc' ? ['brown', 'pink', 'yellow', 'purple'] : ['red', 'blue', 'yellow', 'pink']).map(c => `${t}_${c}`));
-  $('#ktl').innerHTML = ids.map((id, i) => `<div class="kk${isHead(id) ? ' hd' : ''}${!has(id) ? ' no' : worn(id) ? ' on' : ''}${SV.nw.includes(id) ? ' nw' : ''}" data-id="${id}" style="left:${i % 4 * 142}px;top:${Math.floor(i / 4) * 184}px">${kPic(id)}</div>`).join('');
+  const ids = TABS[KT].flatMap(t => (t === 'hs' ? HSN : t === 'hair' ? ['1', '2', '3', '4'] : t === 'hc' ? ['brown', 'pink', 'yellow', 'purple'] : ['red', 'blue', 'yellow', 'pink']).map(c => `${t}_${c}`));
+  $('#ktl').innerHTML = ids.map((id, i) => `<div class="kk${isHead(id) ? ' hd' : ''}${!has(id) ? ' no' : worn(id) ? ' on' : ''}${SV.nw.includes(id) ? ' nw' : ''}" data-id="${id}" style="left:${i % 4 * 142}px;top:${Math.floor(i / 4) * 158}px">${kPic(id)}</div>`).join('');
   $$('.kk').forEach(e => e.onclick = () => {
     unlock(); const id = e.dataset.id, [t, c] = id.split('_');
     if (!has(id)) { e.classList.remove('sh'); void e.offsetWidth; e.classList.add('sh'); SFX.tap(); caption('？', 'あそぶと もらえるよ'); return; }
@@ -765,7 +774,7 @@ $('#koff').onclick = () => { SFX.tap(); SV.wear = { hs: SV.wear.hs || 1, hair: S
 $('#krnd').onclick = () => {
   unlock(); SFX.win(); const W = {}, slot = {}; SV.own.filter(x => CLO.includes(x)).forEach(x => { const s = KI[x.split('_')[0]][2]; (slot[s] = slot[s] || []).push(x); });
   for (const s in slot) if (s === 'dress' || Math.random() < .75) W[s] = slot[s][rnd(slot[s].length)];
-  const f = ['1', '2', '3', '4'].filter(x => has('hair_' + x)), hs = ['1', '2', '3', '4'].filter(x => has('hs_' + x)), h = ['brown', 'pink', 'yellow', 'purple'].filter(x => has('hc_' + x)); W.hs = +hs[rnd(hs.length)]; W.hair = +f[rnd(f.length)]; W.hc = h[rnd(h.length)];
+  const f = ['1', '2', '3', '4'].filter(x => has('hair_' + x)), hs = HSN.filter(x => has('hs_' + x)), h = ['brown', 'pink', 'yellow', 'purple'].filter(x => has('hc_' + x)); W.hs = +hs[rnd(hs.length)]; W.hair = +f[rnd(f.length)]; W.hc = h[rnd(h.length)];
   SV.wear = W; save(); drawDoll(true); drawTab(); caption('Ta-da!', 'じゃーん！'); speak('Ta-da!', 'k_tada');
 };
 
