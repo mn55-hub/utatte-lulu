@@ -253,7 +253,7 @@ function redraw() { room('#room', '#tbl', 1); $$('.rm2').forEach(e => { e.innerH
 function pose(p) { const [, cx, ft] = POSE[p], s = LS, e = $('#lu'); dress('#lu', p, s); e.style.left = px(918 - cx * s); e.style.top = px(790 - ft * s); }
 function thumb(id, z) { // 小さい 絵（z は 1辺）
   const s = id[0], g = (w, x, y) => `<div class="th" style="width:${z}rem;height:${z}rem"><img class="a" src="m/${s === 'e' ? id + '_stand' : id}.webp" alt="" style="width:${w * z}rem;left:${x * z}rem;top:${y * z}rem"></div>`;
-  if (s === 'k') return g(1.98, -.9, 0); if (s === 'y') return g(3.98, -1.4, 0); if (s === 'c') return g(1.9, -.45, .08); if (s === 'e') return g(1.64, -.34, -1.28); if (s === 'b' && id !== 'b1') return id === 'b8' ? g(1.42, -.21, -.08) : g(1.72, -.36, -.17);
+  if (s === 'k') return g(1.98, -.9, 0); if (s === 'y') return g(3.98, -1.4, 0); if (s === 'c') return g(1.9, -.45, .08); if (s === 'e') return g(1.64, -.34, -1.28); if (s === 'b' && id !== 'b1') return id === 'b8' ? g(1.04, -.02, .09) : 'b2b3b7'.includes(id) ? g(1.46, -.23, -.1) : g(1.72, -.36, -.17);
   return `<div class="th" style="width:${z}rem;height:${z}rem"><img src="m/${id}.webp" alt="" style="max-width:100%;max-height:100%"></div>`;
 }
 function gpose(i, p) { const g = G.gs[i], e = $('#g' + i), k = `${g.w}_${p}`, f = FR[k], one = G.m === 1, s = SIZE[g.w], X = one ? 300 : i ? 395 : 155; e.firstChild.src = `e/${k}.webp`; e.firstChild.style.width = px(f[0] * s); e.style.left = px(X - f[1] * s); e.style.top = px((p === 'jump' ? 628 : 612) - f[2] * s); }
