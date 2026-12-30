@@ -238,12 +238,14 @@ async function koe(k) { // ルルちゃんの 声（koe.js）
 const yomu = s => sleep(620 + s.length * 75);
 // ─── えいごで あそぶ（2026-12-30）：料理の 名前と お客さんの ことばは 機械の 読み上げ（えいごの ゲームと 同じ 声）、ルルちゃんは 本物の 声 ───
 const KEN = { irasshai: 'en_hello', douzo: 'en_here', seikai: 'en_great', sugoi: 'en_wow' }, cap = s => s[0].toUpperCase() + s.slice(1), nmF = k => SV.en ? EN[k] : FOOD[k];
-function pickVoice() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], en = vs.filter(v => /^en[-_]US/i.test(v.lang)); VOICE = ['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Google US English', 'Jenny', 'Aria', 'Zira'].map(n => en.find(v => v.name.includes(n))).find(Boolean) || en[0] || vs.find(v => /^en/i.test(v.lang)) || null; }
+// お客さんごとの えいごの 声：[この 名前の 声が あれば つかう, その ときの 高さ, はやさ, 声が 1つしか ない ときの 高さ]
+const WHO = { leo: [['Aaron', 'Guy', 'Mark'], 1.3, .84, .95], lili: [['Nicky', 'Ana', 'Jenny'], 1.4, .88, 1.45], lolo: [['Samantha', 'Ava', 'Aria'], 1.65, .76, 1.75] }, WV = {};
+function pickVoice() { const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [], en = vs.filter(v => /^en[-_]US/i.test(v.lang)); VOICE = ['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Google US English', 'Jenny', 'Aria', 'Zira'].map(n => en.find(v => v.name.includes(n))).find(Boolean) || en[0] || vs.find(v => /^en/i.test(v.lang)) || null; for (const w in WHO) WV[w] = WHO[w][0].map(n => en.find(v => v.name.includes(n))).find(Boolean) || null; }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text) { // えいごを 読む。読みおわるまで（みじかくても 字を 見る 時間は）まつ
+function say(text, w) { // えいごを 読む。読みおわるまで（みじかくても 字を 見る 時間は）まつ
   const read = new Promise(res => {
     hush(); if (!window.speechSynthesis) return res();
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; if (VOICE) u.voice = VOICE; u.rate = .8; u.pitch = 1.15;
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; const c = WHO[w], v = c && WV[w] || VOICE; if (v) u.voice = v; u.rate = c ? c[2] : .8; u.pitch = c ? (WV[w] ? c[1] : c[3]) : 1.15;
     let done = false; const fin = () => { if (!done) { done = true; res(); } }; u.onend = u.onerror = fin; setTimeout(fin, 1200 + text.length * 170); try { speechSynthesis.speak(u); } catch (e) { fin(); }
   });
   return Promise.all([read, sleep(560 + text.length * 48)]);
@@ -297,7 +299,7 @@ async function order(t, again) {
   for (const [i, g] of G.gs.entries()) for (const [j, k] of g.want.entries()) {
     const e = els[q++]; if (again && g.got.includes(k)) { e.classList.add('ok'); e.insertAdjacentHTML('beforeend', CK); continue; }
     e.classList.remove('wait'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); SFX.pop(j); const n = g.want.length, s = FOOD[k] + (j < n - 1 ? 'と' : 'を ください'), en = (j ? j === n - 1 ? 'and ' + EN[k] : EN[k] : cap(EN[k])) + (j < n - 1 ? ',' : ', please.'); $('#bubt').textContent = SV.en ? en : s.replace('と', ' と').replace('を ', ' を '); fitT($('#bubt'));
-    await (SV.en ? say(en.replace(/,$/, '')) : yomu(s, g.w)); if (!alive(t)) return; await sleep(120); if (!alive(t)) return;
+    await (SV.en ? say(en.replace(/,$/, ''), g.w) : yomu(s, g.w)); if (!alive(t)) return; await sleep(120); if (!alive(t)) return;
   }
   $('#bubt').style.fontSize = ''; $('#bubt').innerHTML = '<span style="color:#ff5a4a">おぼえてね</span>'; vis('#memo', true); $('#memo').classList.add('go'); G.busy = false;
 }
@@ -363,7 +365,7 @@ async function right(t) {
   const n = G.gs.flatMap(g => g.want).length, clean = !G.miss && !G.peeked; pose('l_jump'); G.gs.forEach((g, i) => { gpose(i, 'jump'); $('#g' + i).classList.remove('hop'); void $('#g' + i).offsetWidth; $('#g' + i).classList.add('hop'); });
   SFX.win(); confetti(); if (clean) { G.top = Math.max(G.top, n); if (n > SV.best[G.m]) { SV.best[G.m] = n; save(); } }
   const up = clean && G.n < MAX, last = G.round >= ROUNDS; $('#banner').innerHTML = clean ? `<b>${n}こ</b><br>おぼえられたね！` : '<b>せいかい！</b><br>ぜんぶ とどいたよ'; vis('#banner', true); if (up) G.n++;
-  await koe('seikai'); if (!alive(t)) return; await sleep(250); if (!alive(t)) return; if (SV.en) { await say('Thank you!'); if (!alive(t)) return; await koe('en_welcome'); } else await yomu('ありがとう', G.gs[0].w); if (!alive(t)) return;
+  await koe('seikai'); if (!alive(t)) return; await sleep(250); if (!alive(t)) return; if (SV.en) { await say('Thank you!', G.gs[0].w); if (!alive(t)) return; await koe('en_welcome'); } else await yomu('ありがとう', G.gs[0].w); if (!alive(t)) return;
   if (!last) $('#banner').innerHTML = up ? `つぎは<br><b>${G.n}こ</b><br>おぼえてみよう` : `つぎも<br><b>${G.n}こ</b><br>やってみよう`;
   ['#g0', '#g1'].forEach(s => $(s).classList.remove('hop')); $('#next').textContent = last ? 'できた！' : 'つぎへ'; vis('#next', true); G.busy = false;
 }
@@ -433,7 +435,7 @@ tap('#gift', () => { $('#lid') && G.gift ? openLid() : openBox(); }); tap('#agai
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (!document.hidden && AC) unlock(); });
 redraw(); ['e/kitchen', ...Object.keys(FR).map(n => 'e/' + n), 'e/nya_sit', 'e/cha_sit', ...SV.menu.map(n => 'e/' + n), ...Object.keys(HP).map(p => `m/${SV.use.e}_${p.slice(2)}`)].forEach(n => { new Image().src = n + '.webp'; });
-window.TEST = G; window.TSV = SV; window.TEN = EN; window.TFOOD = FOOD; window.show0 = show; window.fitT0 = fitT;
+window.TEST = G; window.TSV = SV; window.TEN = EN; window.TFOOD = FOOD; window.show0 = show; window.fitT0 = fitT; window.pickVoice0 = pickVoice; window.say0 = say;
 // 公開ページの 案内（ルルちゃんゲーム/公開用/oki.js）が つかう。入れるときは 今の きろくに 合わせる（消さない）
 window.KIROKU = {
   thing: 'メニュー', button: true, has: () => SV.plays > 0 || SV.have.length > 0 || SV.menu.length > FIRST.length || SV.best[1] > 0 || SV.best[2] > 0, out: () => 'RESTO1.' + btoa(JSON.stringify(SV)),
