@@ -8,6 +8,8 @@
 
 えいご（はじめての えいごの ゲーム）：https://lulu.utatte-lab.com/abc/
 
+レストラン（おぼえる ゲーム）：https://lulu.utatte-lab.com/restaurant/
+
 - 名前やメールアドレスの登録はありません。
 - あそんだ記録は、あそんだ機械の中にだけ残ります。
 - なぞりがきの書き順データ：[KanjiVG](https://kanjivg.tagaini.net)（[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)）

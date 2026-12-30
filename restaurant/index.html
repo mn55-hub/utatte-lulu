@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffd9a6">
+<title>ルルちゃんの レストラン</title>
+<meta name="description" content="5さいくらいの子むけの、ちゅうもんを おぼえて はこぶ レストランの ゲーム">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { navigator.storage?.persist?.()?.catch?.(() => {}); } catch {}</script>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
+<style>
+/* 大きさは px で 書かない（rem。1200×900 の 絵の 1ドット＝.01rem）。iPadで 画面が ずれたり 字だけ 大きく なったり したため */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffd9a6;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;left:0;top:0;right:0;bottom:0;width:100%}
+#stage{position:absolute;left:0;top:0;width:12rem;height:9rem;font-size:.4rem;overflow:hidden;border-radius:.24rem;background:#fff6e2;font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic UI',sans-serif;font-weight:900;color:#5d3a2e}
+#stage *{box-sizing:border-box}
+.a{position:absolute}
+img{display:block;-webkit-user-drag:none;pointer-events:none}
+.hide{display:none!important}
+.bg{position:absolute;left:0;top:0;width:12rem;height:9rem}
+.scr{position:absolute;inset:0}
+.btn{position:absolute;height:.96rem;border-radius:.48rem;color:#fff;font-size:.48rem;line-height:.92rem;text-align:center;cursor:pointer;transition:transform .1s;white-space:nowrap;background:#ff6f61;box-shadow:0 .08rem 0 #d9483b;z-index:30}
+.btn:active{transform:translateY(.05rem) scale(.98)}
+.btn.sub{background:#3fb58a;box-shadow:0 .08rem 0 #2a8b68}
+.btn.off{background:#c9c0b6;box-shadow:0 .08rem 0 #a89e93}
+.btn.go{animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.05)}}
+.ttl{position:absolute;left:0;width:12rem;text-align:center;color:#ff5a4a;-webkit-text-stroke:.16rem #fff;paint-order:stroke fill;white-space:nowrap}
+#home{left:.22rem;top:.2rem;width:.78rem;height:.78rem;border-radius:50%;background:#fff;border:.05rem solid #ffb39c;cursor:pointer;z-index:60}
+#home svg{width:.68rem;height:.68rem}
+/* お店 */
+.gst{position:absolute;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.gst.away{transform:translateY(5.2rem)}
+.hop{animation:hop .5s 3}
+@keyframes hop{50%{transform:translateY(-.28rem)}}
+.no{animation:no .4s}
+@keyframes no{25%{transform:translateX(-.1rem)}75%{transform:translateX(.1rem)}}
+.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}}
+#lu{z-index:21;transition:transform .8s ease-in-out}
+#lu.out{transform:translateX(5rem)}
+.fd{position:absolute;display:flex;align-items:center;justify-content:center}
+.fd img{max-width:100%;max-height:100%}
+#prog{left:1.2rem;top:.3rem;display:flex;gap:.1rem;padding:.1rem .16rem;border-radius:.4rem;background:#fff}
+#prog i{width:.38rem;height:.38rem;border-radius:50%;background:#f0e2d0}
+#prog i.on{background:#ffb84d}
+#prog i.now{box-shadow:0 0 0 .05rem #ff6f61}
+#bub{left:5.3rem;top:.2rem;width:6.6rem;height:3.72rem;z-index:20}
+#bub>svg{position:absolute;left:-.5rem;top:0;width:7.1rem;height:3.72rem}
+#bub .fd.wait{visibility:hidden}
+#bub .fd.ok{opacity:.35}
+#bub .fc{position:absolute;width:.98rem;height:.98rem;border-radius:50%;background:#fff3d6;border:.05rem solid #ffb84d;overflow:hidden}
+.fc img{position:absolute}
+#bubt{left:.1rem;right:.1rem;bottom:.18rem;height:.66rem;line-height:.66rem;font-size:.5rem;text-align:center;white-space:nowrap}
+#banner{left:5rem;top:.6rem;width:7rem;text-align:center;z-index:25;line-height:.92rem;font-size:.62rem;color:#ff5a4a;-webkit-text-stroke:.14rem #fff;paint-order:stroke fill;white-space:nowrap}
+#banner b{font-size:1.1rem;line-height:1.3rem}
+.ck{position:absolute;right:-.02rem;bottom:-.02rem;width:.46rem;height:.46rem}
+/* キッチン */
+#kq{left:1.2rem;top:.18rem;width:6.9rem;height:.84rem;line-height:.84rem;font-size:.44rem;text-align:center;border-radius:.42rem;background:#fff;white-space:nowrap}
+.it{position:absolute;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;transition:opacity .15s}
+.it img{max-width:100%;max-height:100%}
+.it.used{opacity:0}
+.it:active img{transform:scale(.94)}
+.tray{position:absolute;cursor:pointer}
+.tray svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.tray .sl{position:absolute;border-radius:50%;border:.04rem dashed #c9a27a;background:rgba(255,255,255,.55)}
+.tray .fd{cursor:pointer}
+.tray .fc{position:absolute;left:50%;margin-left:-.44rem;top:-.72rem;width:.88rem;height:.88rem;border-radius:50%;background:#fff3d6;border:.06rem solid #d8c7b0;overflow:hidden}
+.tray.act .fc{border-color:#ff6f61;box-shadow:0 0 0 .06rem #ffd0c8}
+.fly{position:absolute;z-index:50;transition:all .32s ease-in;pointer-events:none}
+/* えらぶ・メニュー・ごほうび */
+.card{position:absolute;width:5rem;height:4.5rem;border-radius:.5rem;background:#fff;border:.08rem solid var(--c);box-shadow:0 .1rem 0 var(--c);cursor:pointer;overflow:hidden}
+.card:active{transform:translateY(.05rem)}
+.card>div{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+#book{background:#ffe9c9}
+#grid .c{position:absolute;width:1.54rem;height:1.54rem;border-radius:.26rem;background:#fff;border:.05rem solid #f3c58d;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#grid .c img{max-width:1.28rem;max-height:1.28rem}
+#grid .c.x{background:#efe4d3;border-color:#ddcdb6;color:#c4b199;font-size:.8rem;cursor:default}
+.cf{position:absolute;width:.18rem;height:.18rem;top:-.3rem;border-radius:.03rem;animation:cf 2.6s ease-in forwards;z-index:90;pointer-events:none}
+@keyframes cf{to{transform:translate(var(--x),9.8rem) rotate(720deg)}}
+/* もようがえ */
+.rm{position:absolute;left:0;top:0;width:12rem;height:9rem;overflow:hidden}
+.rm img,.lb img{position:absolute}
+.lb{position:relative}
+#pv{left:.4rem;top:1.14rem;width:7.44rem;height:5.58rem;border-radius:.3rem;overflow:hidden;box-shadow:0 0 0 .07rem #ffb39c}
+#tabs>div{position:absolute;width:1.86rem;height:1.2rem;border-radius:.3rem;background:#fff;border:.06rem solid #f3c58d;font-size:.38rem;line-height:1.06rem;text-align:center;cursor:pointer;white-space:nowrap}
+#tabs>div.on{background:#ff6f61;border-color:#ff6f61;color:#fff}
+#goods>div{position:absolute;top:7.06rem;width:1.24rem;height:1.5rem;border-radius:.26rem;background:#fff;border:.06rem solid #f3c58d;cursor:pointer;overflow:hidden}
+#goods>div.on{border-color:#ff6f61;box-shadow:0 0 0 .06rem #ff6f61}
+#goods>div.x{background:#efe4d3;border-color:#ddcdb6;color:#c4b199;font-size:.6rem;line-height:1.38rem;text-align:center}
+#goods .th{margin:.13rem auto 0}
+.th{position:relative;overflow:hidden;border-radius:.16rem;display:flex;align-items:center;justify-content:center}
+.th img{max-width:none}
+#bx{cursor:pointer}
+#grid .c.sp{border-color:#ffc02e;background:#fff8df}
+#lid{transition:transform .7s cubic-bezier(.4,-.3,.6,1);cursor:pointer}
+#lid.up{transform:translate(2.6rem,-6rem) rotate(40deg)}
+#lid.sh{animation:beat 1s infinite}
+#start #okib{right:.26rem;top:.24rem;height:.66rem;border-radius:.33rem;box-shadow:0 .05rem 0 #ffb3cc;font-size:.3rem;line-height:.64rem;padding:0 .28rem}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="hall" class="scr hide">
+    <div id="room" class="rm"></div>
+    <div id="g0" class="gst away"><img alt=""></div><div id="g1" class="gst away"><img alt=""></div>
+    <div id="tbl" class="rm"></div>
+    <div id="onT"></div>
+    <div id="lu" class="a"><div class="lb"></div><div id="hold"></div></div>
+    <div id="prog" class="a"></div>
+    <div id="bub" class="a hide"><svg viewBox="0 0 710 372"><path d="M96 5H662Q705 5 705 48V322Q705 366 662 366H96Q53 366 53 322V318L4 330L53 262V48Q53 5 96 5Z" fill="#fff" stroke="#5d3a2e" stroke-width="6" stroke-linejoin="round"/></svg><div id="bubi"></div><div id="bubt" class="a"></div></div>
+    <div id="banner" class="a hide"></div>
+    <div id="memo" class="btn hide" style="left:7.35rem;top:7.86rem;width:3.7rem">おぼえた！</div>
+    <div id="next" class="btn hide" style="left:7.55rem;top:7.86rem;width:3.3rem">つぎへ</div>
+  </div>
+  <div id="kit" class="scr hide">
+    <img class="bg" src="e/kitchen.webp" alt="">
+    <div id="kq" class="a"></div>
+    <div id="peek" class="btn sub" style="left:8.3rem;top:.16rem;width:3.5rem;height:.84rem;font-size:.38rem;line-height:.8rem">もういちど きく</div>
+    <div id="shelf"></div>
+    <div id="chef" class="a" style="left:.55rem;top:6.5rem;width:1.65rem"></div>
+    <div id="trays"></div>
+    <div id="lk" class="a" style="left:9.62rem;top:5.36rem"><div class="lb"></div></div>
+    <div id="carry" class="btn off" style="left:4.1rem;top:7.92rem;width:3.8rem">はこぶ</div>
+  </div>
+  <div id="start" class="scr">
+    <div class="rm rm2"></div>
+    <div class="ttl" style="top:.86rem;font-size:.6rem;line-height:.9rem">ルルちゃんの</div>
+    <div class="ttl" style="top:1.62rem;font-size:1.24rem;line-height:1.5rem">レストラン</div>
+    <div id="ls" class="a" style="left:4.35rem;top:3.42rem"><div class="lb"></div></div>
+    <img class="a" src="e/omurice.webp" alt="" style="left:.5rem;top:4.9rem;width:2.1rem"><img class="a" src="e/burger.webp" alt="" style="left:2.3rem;top:6rem;width:1.7rem"><img class="a" src="e/parfait.webp" alt="" style="left:8.3rem;top:4.7rem;width:1.6rem"><img class="a" src="e/okosama.webp" alt="" style="left:9.2rem;top:6.2rem;width:2.4rem">
+    <div id="go" class="btn" style="left:4rem;top:7.76rem;width:4rem;height:1.06rem;border-radius:.53rem;font-size:.58rem;line-height:1.02rem">はじめる</div>
+  </div>
+  <div id="menu" class="scr hide">
+    <div class="rm rm2"></div>
+    <div class="ttl" style="top:.86rem;font-size:.7rem;line-height:1rem">なんにんの ちゅうもん？</div>
+    <div class="card" data-m="1" style="left:.8rem;top:2.1rem;--c:#ffb84d"><img class="a" src="e/leo_wave.webp" alt="" style="left:1.62rem;top:.26rem;width:1.62rem"><div style="top:3.02rem;font-size:.5rem;line-height:.7rem">ひとり</div><div class="bs" style="top:3.68rem;font-size:.32rem;line-height:.5rem;color:#b0702a"></div></div>
+    <div class="card" data-m="2" style="left:6.2rem;top:2.1rem;--c:#b79cf0"><img class="a" src="e/lili_wave.webp" alt="" style="left:.86rem;top:.62rem;width:1.6rem"><img class="a" src="e/lolo_wave.webp" alt="" style="left:2.42rem;top:.62rem;width:1.6rem"><div style="top:3.02rem;font-size:.5rem;line-height:.7rem">ふたり</div><div class="bs" style="top:3.68rem;font-size:.32rem;line-height:.5rem;color:#7a5cc0"></div></div>
+    <div id="tobook" class="btn sub" style="left:.8rem;top:7.1rem;width:5rem;height:1.1rem;border-radius:.55rem;line-height:1.06rem;font-size:.44rem"></div>
+    <div id="todeco" class="btn" style="left:6.2rem;top:7.1rem;width:5rem;height:1.1rem;border-radius:.55rem;line-height:1.06rem;font-size:.44rem;background:#ff9a3d;box-shadow:0 .08rem 0 #d9771f">もようがえ</div>
+  </div>
+  <div id="book" class="scr hide">
+    <div class="ttl" id="bkt" style="top:.12rem;font-size:.62rem;line-height:.9rem"></div>
+    <div id="grid"></div>
+    <div id="bk0" class="btn" style="left:.5rem;top:7.86rem;width:3.4rem;font-size:.42rem">ごはん</div><div id="bk1" class="btn" style="left:4.1rem;top:7.86rem;width:3.8rem;font-size:.36rem">デザート・のみもの</div><div id="bk2" class="btn" style="left:8.1rem;top:7.86rem;width:3.4rem;font-size:.42rem">とくべつ</div>
+  </div>
+  <div id="deco" class="scr hide" style="background:#ffe9c9">
+    <div class="ttl" id="dct" style="top:.12rem;font-size:.56rem;line-height:.9rem"></div>
+    <div id="pv" class="a"><div class="rm" id="pvr"></div><div class="rm" id="pvt"></div><div id="pvl" class="a"><div class="lb"></div></div></div>
+    <div id="tabs"></div><div id="goods"></div>
+  </div>
+  <div id="fin" class="scr hide">
+    <div class="rm rm2"></div>
+    <div class="ttl" id="fint" style="top:.8rem;font-size:.66rem;line-height:1.02rem"></div>
+    <div id="gift" class="a" style="left:3.6rem;top:3rem;width:4.8rem;height:4rem"></div>
+    <div id="lf" class="a" style="left:.2rem;top:3.7rem"><div class="lb"></div></div><div id="fing" class="a" style="left:9.1rem;bottom:1.6rem"></div>
+    <div id="nx" class="btn hide" style="left:4.2rem;top:7.76rem;width:3.6rem">つぎへ</div><div id="deko" class="btn hide" style="left:.4rem;top:7.76rem;width:3.7rem;font-size:.42rem;background:#ff9a3d;box-shadow:0 .08rem 0 #d9771f">かざってみる</div><div id="again" class="btn hide" style="left:4.3rem;top:7.76rem;width:3.4rem">もういちど</div><div id="tomenu" class="btn sub hide" style="left:7.9rem;top:7.76rem;width:3.4rem">おわる</div>
+  </div>
+  <div id="home" class="a hide"><svg viewBox="0 0 64 64"><path d="M38 14L20 32L38 50" fill="none" stroke="#ff6f61" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+<script src="koe.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms)), rnd = n => Math.floor(Math.random() * n), px = v => v / 100 + 'rem';
+const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ZS = { s: 1 };
+const fit = () => { const r = document.body.getBoundingClientRect(), s = Math.min(r.width / 1200, r.height / 900), e = $('#stage').style; if (!(s > 0)) return; ZS.s = s; document.documentElement.style.fontSize = s * 100 + 'px'; e.left = (r.width - 1200 * s) / 2 + 'px'; e.top = (r.height - 900 * s) / 2 + 'px'; };
+const top0 = () => { const e = document.scrollingElement; if (e.scrollLeft || e.scrollTop) e.scrollLeft = e.scrollTop = 0; const g = $('#stage'); if (g.scrollLeft || g.scrollTop) g.scrollLeft = g.scrollTop = 0; };
+['resize', 'orientationchange', 'pageshow'].forEach(k => addEventListener(k, () => { fit(); top0(); })); addEventListener('scroll', top0, true); document.addEventListener('gesturestart', e => e.preventDefault());
+if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body); fit();
+
+// ─────────────── メニュー（番号の かわりの 名前は かえない。ふやすときは うしろに 足す） ───────────────
+const FOOD = {
+  omurice: 'オムライス', hamburg: 'ハンバーグ', curry: 'カレーライス', spaghetti: 'スパゲッティ', potato: 'ポテト', burger: 'ハンバーガー', soup: 'コーンスープ', salad: 'サラダ', ebifry: 'エビフライ', pizza: 'ピザ', gratin: 'グラタン', okosama: 'おこさまランチ', sushi: 'おすし', udon: 'うどん', takoyaki: 'たこやき', yakizakana: 'やきざかな', karaage: 'からあげ', hotdog: 'ホットドッグ', steak: 'ステーキ', misoshiru: 'おみそしる', sandwich: 'サンドイッチ', croquette: 'コロッケ', nugget: 'ナゲット', onigiri: 'おにぎり', gyouza: 'ぎょうざ', ramen: 'ラーメン', gohan: 'ごはん',
+  donut: 'ドーナツ', ichigomilk: 'いちごミルク', parfait: 'いちごパフェ', kakigori: 'かきごおり', crepe: 'クレープ', jelly: 'フルーツゼリー', creamsoda: 'クリームソーダ', budoujuice: 'ぶどうジュース', cocoa: 'ココア', lemonade: 'レモネード', pancake: 'パンケーキ', dango: 'おだんご', purin: 'プリン', orange: 'オレンジジュース', milk: 'ぎゅうにゅう', softcream: 'ソフトクリーム', ice: 'アイスクリーム', cake: 'ショートケーキ', rollcake: 'ロールケーキ', montblanc: 'モンブラン', yogurt: 'ヨーグルト', macaron: 'マカロン', suika: 'すいか'
+}, ALL = Object.keys(FOOD), NG = 27; // はじめの 27こが ごはん、のこりが デザートと のみもの
+const FIRST = ['omurice', 'hamburg', 'curry', 'spaghetti', 'potato', 'burger', 'soup', 'salad', 'ebifry', 'donut', 'ichigomilk', 'purin']; // はじめから ある 12こ
+const SP = ['okosama', 'parfait', 'creamsoda']; // とくべつメニュー（金の ふた）。新しい 絵が できたら FOOD の うしろと ここに 足す
+const ROUNDS = 5, MAX = 8;
+
+// ─────────────── もようがえ・ふく（絵は m/。番号は かえない。ふやすときは うしろに 足す。1ばんは はじめから ある） ───────────────
+const GOODS = {
+  k: ['かべ', 'しましまの かべ', 'ハートの かべ', 'おそらの かべ', 'よぞらの かべ', 'もりの かべ', 'いちごの かべ', 'にじの かべ'],
+  y: ['ゆか', 'きの ゆか', 'あかい チェックの ゆか', 'みずいろの ゆか', 'おはなばたけの ゆか', 'みずたまの ゆか', 'くもの ゆか'],
+  c: ['クロス', 'チェックの クロス', 'みずたまの クロス', 'いちごの クロス', 'おはなの クロス', 'おほしさまの クロス', 'ハートの クロス', 'にじの クロス'],
+  m: ['まど', 'のはらの まど', 'うみの まど', 'ゆきの まど', 'さくらの まど', 'はなびの まど', 'おしろの まど', 'うちゅうの まど', 'にじの まど'],
+  a: ['あかり', 'あかい ランプ', 'おほしさまの ランプ', 'おはなの ランプ', 'おしろの ランプ', 'ちょうちん'],
+  p: ['かざり', 'みどりの はっぱ', 'ひまわり', 'くまの ぬいぐるみ', 'ふうせん', 'クリスマスツリー', 'ゆきだるま', 'おさかなの すいそう', 'ぎんの トロフィー', 'きんの トロフィー'],
+  e: ['エプロン', 'しろい エプロン', 'いちごの エプロン', 'みずたまの エプロン', 'レモンの エプロン', 'ハートの エプロン', 'おほしさまの エプロン', 'おはなの エプロン', 'にくきゅうの エプロン', 'にじの エプロン'],
+  b: ['ぼうし', 'コックさんの ぼうし', 'ベレーぼう', 'いちごの ぼうし', 'ねこの みみ', 'おはなの かんむり', 'おうさまの かんむり', 'みずたまの ずきん', 'むぎわらぼうし', 'プリンの ぼうし']
+}, SL = Object.keys(GOODS), nm = id => GOODS[id[0]][+id.slice(1)], GID = SL.flatMap(s => GOODS[s].slice(1).map((_, i) => s + (i + 1))), TR = { p8: 5, p9: 8 }; // トロフィーは「さいこう」が 5こ・8こに なったら
+
+// ─────────────── きろく（この 名前は かえない） ───────────────
+const KEY = 'lulu_resto_v1', SV = { menu: FIRST.slice(), best: { 1: 0, 2: 0 }, have: [], use: Object.fromEntries(SL.map(s => [s, s + 1])), plays: 0, last: '' };
+const own = id => id.slice(1) === '1' || SV.have.includes(id);
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) { if (Array.isArray(o.menu)) SV.menu = [...new Set([...FIRST, ...o.menu])].filter(k => FOOD[k]); for (const m of [1, 2]) SV.best[m] = Math.max(0, Math.min(MAX, +o.best?.[m] || 0)); if (Array.isArray(o.have)) SV.have = [...new Set(o.have)].filter(k => GID.includes(k)); for (const s of SL) { const u = o.use?.[s]; if (GID.includes(u) && u[0] === s && own(u)) SV.use[s] = u; } SV.plays = +o.plays || 0; SV.last = o.last === 'f' ? 'f' : o.last === 'h' ? 'h' : ''; } } catch (e) { }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(SV)); } catch (e) { } };
+
+// ─────────────── 音と 声 ───────────────
+let AC; const VB = {};
+function unlock() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { } }
+function tone(f, t = 0, d = .18, type = 'sine', v = .22, to) {
+  if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), n = AC.currentTime + t;
+  o.type = type; o.frequency.setValueAtTime(f, n); if (to) o.frequency.exponentialRampToValueAtTime(to, n + d);
+  g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(v, n + .012); g.gain.exponentialRampToValueAtTime(.0001, n + d);
+  o.connect(g).connect(AC.destination); o.start(n); o.stop(n + d + .02);
+}
+const SC = [523, 587, 659, 698, 784, 880, 988, 1047], SFX = {
+  pop: n => tone(SC[n % 8], 0, .24, 'triangle', .3), tap: () => tone(700, 0, .08, 'sine', .15), back: () => tone(420, 0, .18, 'sine', .2, 240),
+  no: () => { tone(260, 0, .12, 'triangle', .18); tone(220, .13, .16, 'triangle', .18); }, bell: () => { tone(1319, 0, .5, 'sine', .16); tone(1047, .16, .6, 'sine', .16); },
+  win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .1, .35, 'triangle', .22))
+};
+let now = null; // いま なっている 声
+function hush() { if (now) { try { now.stop(); } catch (e) { } now = null; } }
+async function koe(k) { // ルルちゃんの 声（koe.js）
+  hush(); if (!AC || AC.state !== 'running' || !window.KOE?.[k]) return;
+  const b = await (VB[k] = VB[k] || new Promise(r => { try { AC.decodeAudioData(Uint8Array.from(atob(KOE[k]), c => c.charCodeAt(0)).buffer, r, () => r(null)); } catch (e) { r(null); } })); if (!b) return;
+  hush(); const n = now = AC.createBufferSource(); n.buffer = b; n.connect(AC.destination); n.start(); await sleep(b.duration * 1000);
+}
+// お客さんの 声と 料理の 名前の 声は まだ ない（機械の 読み上げは「気持ち悪い」と 言われて やめた。2026-12-30）。字を 読む 時間だけ まつ
+const yomu = s => sleep(620 + s.length * 75);
+
+// ─────────────── 絵 ───────────────
+const FR = { leo_wave: [275, 155, 469], leo_think: [254, 148, 479], leo_jump: [305, 156, 415], lili_wave: [314, 178, 459], lili_think: [320, 182, 459], lili_jump: [316, 164, 420], lolo_wave: [314, 135, 459], lolo_think: [320, 138, 459], lolo_jump: [316, 150, 420] };
+const POSE = { l_stand: [286, 143, 472], l_wave: [323, 180, 471], l_douzo: [287, 143, 473], l_point: [302, 159, 473], l_jump: [395, 202, 455] };
+const fd = (k, x, y, w, h, c = '', more = '') => `<div class="fd ${c}" data-k="${k}" style="left:${px(x)};top:${px(y)};width:${px(w)};height:${px(h)}"><img src="e/${k}.webp" alt="">${more}</div>`;
+const CK = '<svg class="ck" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#3fb58a" stroke="#fff" stroke-width="4"/><path d="M13 24L21 32L34 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FCE = { leo: [138, -34, -14], lili: [132, -31, -6], lolo: [132, -13, -6] };
+const face = (w, st, z = 1) => `<div class="fc" style="${st}"><img src="e/${w}_wave.webp" alt="" style="width:${px(FCE[w][0] * z)};left:${px(FCE[w][1] * z)};top:${px(FCE[w][2] * z)}"></div>`;
+const TRAY = (w, h) => `<svg viewBox="0 0 ${w} ${h}"><rect x="4" y="10" width="${w - 8}" height="${h - 14}" rx="${h * .3}" fill="#c98549" stroke="#5d3a2e" stroke-width="6"/><rect x="18" y="18" width="${w - 36}" height="${h - 38}" rx="${h * .25}" fill="#f0b571" stroke="#a9683a" stroke-width="4"/></svg>`;
+const HAT = '<svg viewBox="0 0 160 110" style="position:absolute;left:.3rem;top:-.35rem;width:1.02rem;height:.71rem"><path d="M40 100V66Q8 62 12 38Q18 14 46 22Q56 2 82 6Q108 2 116 22Q144 16 149 40Q150 62 120 66V100Q80 108 40 100Z" fill="#fff" stroke="#5d3a2e" stroke-width="7" stroke-linejoin="round"/><path d="M42 82Q80 90 118 82" fill="none" stroke="#d9cfc6" stroke-width="6"/></svg>';
+const SIZE = { leo: .76, lili: .6, lolo: .6 }, LS = .84; // せの 高さ：ルルちゃん > レオくん（5歳）> ふたご（3歳）
+const G = { m: 1, n: 1, round: 0, tok: 0, gs: [], miss: 0, peeked: false, busy: true, top: 0, act: 0 };
+const alive = t => t === G.tok;
+const HP = { l_stand: [286, 149.8, 61, 1.6], l_wave: [323, 190.8, 60, 1.6], l_douzo: [287, 151.8, 60, 1.6], l_point: [302, 167.8, 60, 1.6], l_jump: [395, 199, 61.8, -4.5] }; // 絵の はば、ぼうしを のせる ところ x,y、かたむき
+function dress(box, p, s) { // ルルちゃんを かく（エプロンの 絵の 上に ぼうしの 絵）
+  const e = $(box + ' .lb'), [w, x, y, r] = HP[p], id = SV.use.b, [hw, ox, oy] = id === 'b1' ? [120, 59.8, 61] : [240, 120, 130]; if (!e.firstChild) e.innerHTML = '<img alt=""><img alt="">'; const [a, b] = e.children;
+  e.style.width = px(w * s); e.style.height = px(475 * s); a.src = `m/${SV.use.e}_${p.slice(2)}.webp`; a.style.cssText = `left:0;top:0;width:${px(w * s)}`; b.src = `m/${id}.webp`;
+  b.style.cssText = `width:${px(hw * s)};left:${px((x - ox) * s)};top:${px((y - oy) * s)};transform-origin:${px(ox * s)} ${px(oy * s)};transform:rotate(${id === 'b1' ? r - 1.6 : r}deg)`;
+}
+const part = (n, x, y, w, k) => `<img src="m/${n}.webp" alt="" style="left:${px(x * k)};top:${px(y * k)};width:${px(w * k)}">`;
+function room(a, b, k) { const u = SV.use; $(a).innerHTML = part(u.k, 0, 0, 1200, k) + part(u.y, 0, 598, 1200, k) + part(u.m, 56, 100, 312, k) + part(u.a, 370, 0, 140, k) + part(u.p, 1008, 366, 200, k); $(b).innerHTML = part(u.c, 0, 540, 800, k); }
+function redraw() { room('#room', '#tbl', 1); $$('.rm2').forEach(e => { e.innerHTML = part(SV.use.k, 0, 0, 1200, 1) + part(SV.use.y, 0, 598, 1200, 1) + part('hata', 0, 0, 1200, 1); }); dress('#lk', 'l_point', .742); dress('#ls', 'l_wave', .885); dress('#lf', 'l_jump', .835); }
+function pose(p) { const [, cx, ft] = POSE[p], s = LS, e = $('#lu'); dress('#lu', p, s); e.style.left = px(918 - cx * s); e.style.top = px(790 - ft * s); }
+function thumb(id, z) { // 小さい 絵（z は 1辺）
+  const s = id[0], g = (w, x, y) => `<div class="th" style="width:${z}rem;height:${z}rem"><img class="a" src="m/${s === 'e' ? id + '_stand' : id}.webp" alt="" style="width:${w * z}rem;left:${x * z}rem;top:${y * z}rem"></div>`;
+  if (s === 'k') return g(1.98, -.9, 0); if (s === 'y') return g(3.98, -1.4, 0); if (s === 'c') return g(1.9, -.45, .08); if (s === 'e') return g(1.64, -.34, -1.28); if (s === 'b' && id !== 'b1') return id === 'b8' ? g(1.42, -.21, -.08) : g(1.72, -.36, -.17);
+  return `<div class="th" style="width:${z}rem;height:${z}rem"><img src="m/${id}.webp" alt="" style="max-width:100%;max-height:100%"></div>`;
+}
+function gpose(i, p) { const g = G.gs[i], e = $('#g' + i), k = `${g.w}_${p}`, f = FR[k], one = G.m === 1, s = SIZE[g.w], X = one ? 300 : i ? 395 : 155; e.firstChild.src = `e/${k}.webp`; e.firstChild.style.width = px(f[0] * s); e.style.left = px(X - f[1] * s); e.style.top = px((p === 'jump' ? 628 : 612) - f[2] * s); }
+function show(id) { $$('#stage>.scr').forEach(e => e.classList.toggle('hide', e.id !== id)); $('#home').classList.toggle('hide', id === 'start'); $$('.cf').forEach(e => e.remove()); }
+const vis = (s, v) => $(s).classList.toggle('hide', !v);
+function confetti(n = 40) { const C = ['#ff6f61', '#ffb84d', '#3fb58a', '#4dabf7', '#b79cf0', '#ff8fb1']; for (let i = 0; i < n; i++) { const d = document.createElement('i'); d.className = 'cf'; d.style.cssText = `left:${px(rnd(1200))};background:${C[rnd(6)]};animation-delay:${rnd(700)}ms;--x:${px(rnd(240) - 120)}`; $('#stage').appendChild(d); setTimeout(() => d.remove(), 3600); } }
+
+// ─────────────── 注文 ───────────────
+function bubble() { // ふきだしの 中：ひとり＝4こずつ、ふたり＝1れつに ひとり
+  const L = []; G.gs.forEach((g, i) => {
+    if (G.m === 2) { const n = g.want.length, w = Math.min(130, 500 / n); L.push(face(g.w, `left:.24rem;top:${px(30 + i * 134)}`)); g.want.forEach((k, j) => L.push(fd(k, 138 + j * w, 22 + i * 134, w - 8, 118, 'wait', ''))); }
+    else { const n = g.want.length, r = n > 4 ? 2 : 1, c = r === 1 ? n : Math.ceil(n / 2), w = r === 1 ? Math.min(190, 620 / n) : 620 / c, h = r === 1 ? 210 : 126; g.want.forEach((k, j) => { const row = Math.floor(j / c), q = row === r - 1 ? n - c * (r - 1) : c; L.push(fd(k, 336 - q * w / 2 + (j % c) * w, (r === 1 ? 44 : 20) + row * 134, w - 12, h, 'wait')); }); }
+  });
+  $('#bubi').innerHTML = L.join('');
+}
+async function order(t, again) {
+  vis('#banner', false); bubble(); $('#bubt').textContent = ''; vis('#bub', true); vis('#memo', false);
+  const els = $$('#bubi .fd'); let q = 0;
+  if (again) els.forEach(e => e.classList.remove('wait'));
+  for (const [i, g] of G.gs.entries()) for (const [j, k] of g.want.entries()) {
+    const e = els[q++]; if (again && g.got.includes(k)) { e.classList.add('ok'); e.insertAdjacentHTML('beforeend', CK); continue; }
+    e.classList.remove('wait'); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); SFX.pop(j); const s = FOOD[k] + (j < g.want.length - 1 ? 'と' : 'を ください'); $('#bubt').textContent = s.replace('と', ' と').replace('を ', ' を ');
+    await yomu(s, g.w); if (!alive(t)) return; await sleep(120); if (!alive(t)) return;
+  }
+  $('#bubt').innerHTML = '<span style="color:#ff5a4a">おぼえてね</span>'; vis('#memo', true); $('#memo').classList.add('go'); G.busy = false;
+}
+function drawProg() { $('#prog').innerHTML = Array.from({ length: ROUNDS }, (_, i) => `<i class="${i < G.round - 1 ? 'on' : i === G.round - 1 ? 'now' : ''}"></i>`).join(''); }
+async function newRound() {
+  const t = ++G.tok; G.busy = true; G.round++; G.miss = 0; G.peeked = false; G.opts = null; show('hall'); drawProg(); vis('#bub', false); vis('#banner', false); vis('#next', false); vis('#memo', false); $('#onT').innerHTML = ''; $('#hold').innerHTML = '';
+  $('#lu').classList.remove('out', 'hop'); pose('l_wave');
+  const pool = mix(SV.menu), ws = mix(['leo', 'lili', 'lolo'].filter(w => G.m === 2 || w !== G.last)); G.last = ws[0];
+  const a = G.m === 2 ? Math.ceil(G.n / 2) : G.n; G.gs = [{ w: ws[0], want: pool.splice(0, a), got: [] }]; if (G.m === 2) G.gs.push({ w: ws[1], want: pool.splice(0, G.n - a), got: [] });
+  ['#g0', '#g1'].forEach(s => $(s).classList.add('away')); vis('#g1', G.m === 2); G.gs.forEach((g, i) => gpose(i, 'wave'));
+  await sleep(350); if (!alive(t)) return; SFX.bell(); ['#g0', '#g1'].forEach(s => $(s).classList.remove('away')); await sleep(450); if (!alive(t)) return;
+  await koe('irasshai'); if (!alive(t)) return; await sleep(200); if (!alive(t)) return; pose('l_stand'); order(t);
+}
+
+// ─────────────── キッチン ───────────────
+function openKit() {
+  G.busy = false; G.act = 0; vis('#bub', false); show('kit');
+  const wants = G.gs.flatMap(g => g.want), n = wants.length;
+  if (!G.opts) { const N = Math.min(SV.menu.length, n < 2 ? 4 : n < 3 ? 6 : n < 5 ? 8 : n < 7 ? 10 : 12); G.opts = mix([...wants, ...mix(SV.menu.filter(k => !wants.includes(k))).slice(0, N - n)]); }
+  G.tr = G.gs.map(g => g.want.map(k => g.got.includes(k) ? { k, fix: 1 } : null));
+  $('#chef').innerHTML = `<img src="e/${rnd(2) ? 'nya' : 'cha'}_sit.webp" alt="" style="width:1.65rem">${HAT}`;
+  ask();
+  const c = Math.ceil(G.opts.length / 2), w = Math.min(230, 1090 / c);
+  $('#shelf').innerHTML = G.opts.map((k, i) => { const r = i < c ? 0 : 1, m = r ? G.opts.length - c : c; return `<div class="it" data-k="${k}" style="left:${px(600 - m * w / 2 + (r ? i - c : i) * w + 6)};top:${px(r ? 364 : 122)};width:${px(w - 12)};height:${px(r ? 178 : 198)}"><img src="e/${k}.webp" alt="" style="max-height:${px(Math.min(178, w))}"></div>`; }).join('');
+  drawTr();
+}
+let AT; function ask(s) { clearTimeout(AT); $('#kq').textContent = s || (G.m === 2 ? 'だれが なにを たのんだかな？' : 'なにを たのまれたかな？'); if (s) AT = setTimeout(ask, 1500); } // のせた 料理の 名前を すこし 出す
+function drawTr() {
+  const two = G.m === 2; $('#trays').innerHTML = G.tr.map((t, i) => {
+    const n = t.length, W = two ? 330 : 660, X = two ? 258 + i * 352 : 270, r = two ? (n > 3 ? 2 : 1) : n > 4 ? 2 : 1, c = Math.ceil(n / r), w = Math.min(r === 1 ? 140 : two ? 120 : 132, (W - 60) / c), h = r === 1 ? 132 : 76;
+    return `<div class="tray${i === G.act ? ' act' : ''}" data-i="${i}" style="left:${px(X)};top:5.96rem;width:${px(W)};height:1.84rem">${TRAY(W, 184)}${two ? face(G.gs[i].w, '', .88) : ''}` + t.map((p, j) => {
+      const x = W / 2 - c * w / 2 + (j % c) * w + 5, y = (r === 1 ? 24 : 16) + Math.floor(j / c) * 80 + (two && r === 1 ? 6 : 0);
+      return p ? fd(p.k, x, y, w - 10, h, '', p.fix ? CK : '').replace('data-k', `data-j="${j}" data-k`) : `<div class="sl" data-j="${j}" style="left:${px(x + (w - 10 - Math.min(w - 10, h)) / 2)};top:${px(y)};width:${px(Math.min(w - 10, h))};height:${px(Math.min(w - 10, h))}"></div>`; }).join('') + '</div>'; }).join('');
+  const on = G.tr.flat().filter(Boolean).map(p => p.k); $$('#shelf .it').forEach(e => e.classList.toggle('used', on.includes(e.dataset.k)));
+  const full = G.tr.flat().every(Boolean); $('#carry').classList.toggle('off', !full); $('#carry').classList.toggle('go', full);
+}
+function put(k, el) {
+  if (G.busy || el.classList.contains('used')) return; let i = G.act; if (!G.tr[i].includes(null)) { i = G.tr.findIndex(t => t.includes(null)); if (i < 0) { SFX.no(); $('#trays').classList.remove('no'); void $('#trays').offsetWidth; $('#trays').classList.add('no'); return; } G.act = i; }
+  const j = G.tr[i].indexOf(null), S = $('#stage').getBoundingClientRect(), a = el.firstChild.getBoundingClientRect(), b = $(`#trays .tray[data-i="${i}"] .sl[data-j="${j}"]`).getBoundingClientRect(), f = document.createElement('img');
+  f.src = `e/${k}.webp`; f.className = 'fly'; const at = r => { f.style.left = r.left - S.left + 'px'; f.style.top = r.top - S.top + 'px'; f.style.width = r.width + 'px'; }; at(a); $('#stage').appendChild(f); void f.offsetWidth; at(b);
+  SFX.pop(G.tr.flat().filter(Boolean).length); G.tr[i][j] = { k }; ask(FOOD[k]); el.classList.add('used');
+  if (!G.tr[i].includes(null)) { const q = G.tr.findIndex(t => t.includes(null)); if (q >= 0) G.act = q; }
+  const t = G.tok; setTimeout(() => { f.remove(); if (alive(t) && !$('#kit').classList.contains('hide')) drawTr(); }, 330);
+}
+
+// ─────────────── はこぶ ───────────────
+function tableXY(i, j, n) { const two = G.m === 2, cx = two ? (i ? 580 : 220) : 400, c = two ? Math.min(2, n) : n > 4 ? Math.ceil(n / 2) : n, r = Math.ceil(n / c), w = two ? 160 : r > 1 ? 170 : Math.min(200, 690 / n), h = r > 1 ? 104 : 170, row = Math.floor(j / c), m = row === r - 1 ? n - c * (r - 1) : c; return [cx - m * w / 2 + (j % c) * w + 5, (r > 1 ? 548 : 562) + row * 98, w - 10, h]; }
+async function carry() {
+  if (G.busy || G.tr.flat().includes(null)) { SFX.no(); return; } const t = ++G.tok; G.busy = true; SFX.tap(); hush();
+  show('hall'); vis('#bub', false); vis('#memo', false); vis('#banner', false); pose('l_douzo'); G.gs.forEach((g, i) => gpose(i, 'wave'));
+  const ks = G.tr.flat().filter(p => !p.fix).map(p => p.k), w = Math.min(110, 300 / ks.length);
+  $('#hold').innerHTML = `<div class="a" style="left:-.45rem;top:2.72rem;width:3.3rem;height:.62rem">${TRAY(330, 62).replace('<svg', '<svg style="width:100%;height:100%"')}</div>` + ks.map((k, j) => fd(k, 120 - ks.length * w / 2 + j * w, 274 - 78 + (w < 60 ? 30 : 0), w, 88)).join('');
+  $('#onT').innerHTML = G.gs.map((g, i) => G.tr[i].map((p, j) => p.fix ? fd(p.k, ...tableXY(i, j, g.want.length), '', CK) : '').join('')).join('');
+  $('#lu').classList.add('out'); void $('#lu').offsetWidth; await sleep(60); $('#lu').classList.remove('out'); await sleep(850); if (!alive(t)) return;
+  koe('douzo'); await sleep(500); if (!alive(t)) return; $('#hold').innerHTML = '';
+  let bad = 0; const isOk = (g, k) => g.want.includes(k), res = [];
+  for (const [i, g] of G.gs.entries()) for (const [j, p] of G.tr[i].entries()) { if (p.fix) continue; $('#onT').insertAdjacentHTML('beforeend', fd(p.k, ...tableXY(i, j, g.want.length), 'pop')); res.push([g, p.k, $('#onT').lastChild]); SFX.pop(res.length); await sleep(260); if (!alive(t)) return; }
+  await sleep(350); if (!alive(t)) return;
+  for (const [g, k, e] of res) { if (isOk(g, k)) { g.got.push(k); e.insertAdjacentHTML('beforeend', CK); SFX.pop(4); } else { bad++; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('no'); SFX.no(); } await sleep(300); if (!alive(t)) return; }
+  bad ? wrong(t, res) : right(t);
+}
+async function right(t) {
+  const n = G.gs.flatMap(g => g.want).length, clean = !G.miss && !G.peeked; pose('l_jump'); G.gs.forEach((g, i) => { gpose(i, 'jump'); $('#g' + i).classList.remove('hop'); void $('#g' + i).offsetWidth; $('#g' + i).classList.add('hop'); });
+  SFX.win(); confetti(); if (clean) { G.top = Math.max(G.top, n); if (n > SV.best[G.m]) { SV.best[G.m] = n; save(); } }
+  const up = clean && G.n < MAX, last = G.round >= ROUNDS; $('#banner').innerHTML = clean ? `<b>${n}こ</b><br>おぼえられたね！` : '<b>せいかい！</b><br>ぜんぶ とどいたよ'; vis('#banner', true); if (up) G.n++;
+  await koe('seikai'); if (!alive(t)) return; await sleep(250); if (!alive(t)) return; await yomu('ありがとう', G.gs[0].w); if (!alive(t)) return;
+  if (!last) $('#banner').innerHTML = up ? `つぎは<br><b>${G.n}こ</b><br>おぼえてみよう` : `つぎも<br><b>${G.n}こ</b><br>やってみよう`;
+  ['#g0', '#g1'].forEach(s => $(s).classList.remove('hop')); $('#next').textContent = last ? 'できた！' : 'つぎへ'; vis('#next', true); G.busy = false;
+}
+async function wrong(t, res) { // まちがい：合っていた ものは テーブルに のこして、足りない ものだけ もう一度
+  G.miss++; pose('l_stand'); G.gs.forEach((g, i) => gpose(i, g.got.length < g.want.length ? 'think' : 'wave')); const g = G.gs.find(g => g.got.length < g.want.length);
+  $('#banner').innerHTML = 'あれ？<br>ちょっと ちがうみたい'; vis('#banner', true); await yomu('あれ？ ちょっと ちがうみたい', g.w); if (!alive(t)) return;
+  res.forEach(([q, k, e]) => { if (!q.got.includes(k)) e.remove(); }); await sleep(300); if (!alive(t)) return; await order(t, true);
+}
+const FB = ['#nx', '#deko', '#again', '#tomenu'];
+const LID = (c, d) => `<svg id="lid" class="a sh" viewBox="0 0 420 340" style="left:.3rem;top:.1rem;width:4.2rem;height:3.4rem"><circle cx="210" cy="32" r="24" fill="${d}" stroke="#5d3a2e" stroke-width="7"/><path d="M22 306Q22 58 210 58T398 306Z" fill="${c}" stroke="#5d3a2e" stroke-width="7" stroke-linejoin="round"/><path d="M70 262Q76 130 160 96" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><rect x="6" y="296" width="408" height="32" rx="16" fill="${d}" stroke="#5d3a2e" stroke-width="7"/></svg>`;
+const BOX = '<svg id="bx" class="a" viewBox="0 0 420 380" style="left:.5rem;top:.1rem;width:3.8rem;height:3.44rem;animation:beat 1s infinite"><g stroke="#5d3a2e" stroke-width="8" stroke-linejoin="round"><path d="M50 150H370V350Q370 366 354 366H66Q50 366 50 350Z" fill="#ff9dbd"/><path d="M180 150H240V366H180Z" fill="#fff3a6"/><rect x="28" y="104" width="364" height="66" rx="16" fill="#ff7fa8"/><path d="M178 104H242V170H178Z" fill="#fff3a6"/><path d="M210 102C160 10 70 20 92 70Q106 102 210 102ZM210 102C260 10 350 20 328 70Q314 102 210 102Z" fill="#fff3a6"/><circle cx="210" cy="98" r="22" fill="#ffd45e"/></g></svg>';
+function pickMenu() { const left = ALL.filter(k => !SV.menu.includes(k)), s = left.filter(k => SP.includes(k)), n = left.filter(k => !SP.includes(k)), a = (SV.plays % 3 === 1 || !n.length) && s.length ? s : n; return a.length ? a === s ? a[0] : a[rnd(a.length)] : null; } // 1・4・7かいめ…は とくべつメニュー
+function pickGood() { const b = Math.max(SV.best[1], SV.best[2]), t = Object.keys(TR).find(k => b >= TR[k] && !own(k)); if (t) return t; const L = GID.filter(k => !own(k) && !TR[k]), f = L.filter(k => 'eb'.includes(k[0])), h = L.filter(k => !'eb'.includes(k[0])), a = (SV.last === 'f' ? h : f).length ? SV.last === 'f' ? h : f : L; if (!a.length) return null; const k = a[rnd(a.length)]; SV.last = 'eb'.includes(k[0]) ? 'f' : 'h'; return k; } // ふくと もようがえを かわりばんこに
+function finBtn() { const two = !G.good0; vis('#deko', !two); $('#again').style.left = two ? '2.4rem' : '4.3rem'; $('#tomenu').style.left = two ? '6.2rem' : '7.9rem'; vis('#again', true); vis('#tomenu', true); if (G.good0) $('#deko').textContent = 'eb'.includes(G.good0[0]) ? 'きてみる' : 'かざってみる'; G.busy = false; }
+async function finish() {
+  G.tok++; G.busy = true; show('fin'); FB.forEach(b => vis(b, false)); SV.plays++;
+  const k = G.gift = pickMenu(), g = G.good = G.good0 = pickGood(), sp = SP.includes(k); if (k) SV.menu.push(k); if (g) SV.have.push(g); save(); // 絵を 見る まえに とじても、もらえた ことに する
+  $('#fint').innerHTML = (G.top ? `きょうは <span style="font-size:1rem">${G.top}こ</span> おぼえたよ！` : 'さいごまで がんばったね！') + (k ? `<br><span style="font-size:.46rem">${sp ? 'きんの ふただ！ ' : ''}ふたを さわってみてね</span>` : '');
+  $('#fing').innerHTML = `<img src="e/${G.gs[0].w}_clap.webp" alt="" style="width:1.9rem">`; confetti(50); SFX.win(); koe('sugoi');
+  if (k) { $('#gift').innerHTML = `<svg class="a" viewBox="0 0 480 90" style="left:0;top:3.1rem;width:4.8rem;height:.9rem"><ellipse cx="240" cy="46" rx="234" ry="38" fill="#fff" stroke="#5d3a2e" stroke-width="7"/><ellipse cx="240" cy="40" rx="188" ry="24" fill="${sp ? '#ffe9a3' : '#eef2f4'}"/></svg>${fd(k, 90, 70, 300, 280)}${sp ? LID('#ffd34d', '#f3ae2b') : LID('#dfe7ec', '#c6d2d9')}`; G.busy = false; }
+  else if (g) boxIn(true);
+  else { $('#gift').innerHTML = `<img src="e/okosama.webp" alt="" style="width:4.4rem;margin:.4rem auto 0">`; $('#fint').innerHTML += '<br><span style="font-size:.46rem">' + (Object.keys(TR).every(own) ? 'ごほうびは ぜんぶ そろっているよ' : `のこりは ${nm(Object.keys(TR).find(k => !own(k)))}！ ${TR[Object.keys(TR).find(k => !own(k))]}こ おぼえてみよう`) + '</span>'; finBtn(); }
+}
+async function openLid() {
+  if (G.busy || !G.gift) return; const t = G.tok, k = G.gift; G.gift = null; G.busy = true; $('#lid').classList.remove('sh'); void $('#lid').offsetWidth; $('#lid').classList.add('up'); SFX.win(); confetti(40);
+  $('#fint').innerHTML = `<span style="font-size:.5rem">${SP.includes(k) ? 'とくべつメニュー！' : 'あたらしい メニュー！'}</span><br><span style="font-size:.9rem;line-height:1.1rem">${FOOD[k]}</span>`; await sleep(500); if (!alive(t)) return; await yomu(FOOD[k]); if (!alive(t)) return; if (G.good) { vis('#nx', true); G.busy = false; } else finBtn();
+}
+function boxIn(first) { vis('#nx', false); $('#gift').innerHTML = BOX; $('#gift').classList.remove('pop'); void $('#gift').offsetWidth; $('#gift').classList.add('pop'); if (first) $('#fint').innerHTML += '<br><span style="font-size:.46rem">はこを さわってみてね</span>'; else $('#fint').innerHTML = '<span style="font-size:.6rem">もうひとつ ごほうび！</span><br><span style="font-size:.46rem">はこを さわってみてね</span>'; SFX.bell(); G.busy = false; }
+async function openBox() {
+  if (G.busy || !$('#bx') || !G.good) return; const t = G.tok, g = G.good; G.good = null; G.busy = true; SFX.win(); confetti(40);
+  $('#gift').innerHTML = `<div class="a pop" style="left:.7rem;top:.1rem;width:3.4rem;height:3.4rem;border-radius:.4rem;background:#fff;border:.08rem solid ${TR[g] ? '#ffc02e' : '#ff9dbd'};padding:.2rem">${thumb(g, 2.84)}</div>`;
+  $('#fint').innerHTML = `<span style="font-size:.5rem">${TR[g] ? TR[g] + 'こ おぼえた ごほうび！' : 'やったね！'}</span><br><span style="font-size:.72rem;line-height:1.1rem">${nm(g)}</span>`; await sleep(900); if (alive(t)) finBtn();
+}
+
+// ─────────────── もようがえ ───────────────
+let DT = 'k';
+function deco(s = DT) {
+  DT = s; const L = GOODS[s].slice(1).map((_, i) => s + (i + 1)), w = 130; $('#dct').textContent = nm(SV.use[s]); room('#pvr', '#pvt', .62); const [, cx, ft] = POSE.l_stand; big = 'eb'.includes(s), z = big ? 1.04 : LS * .62; dress('#pvl', 'l_stand', z); $('#pvl').style.left = px((big ? 430 : 918 * .62) - cx * z); $('#pvl').style.top = px((big ? 542 : 790 * .62) - ft * z); // ふくを えらぶ ときは 大きく
+  $('#tabs').innerHTML = SL.map((k, i) => `<div data-s="${k}" class="${k === s ? 'on' : ''}" style="left:${px(806 + (i % 2) * 196)};top:${px(114 + Math.floor(i / 2) * 146)}">${GOODS[k][0]}</div>`).join('');
+  $('#goods').innerHTML = L.map((id, i) => `<div data-id="${id}" class="${id === SV.use[s] ? 'on' : ''}${own(id) ? '' : ' x'}" style="left:${px(600 - L.length * w / 2 + i * w + 3)}">${own(id) ? thumb(id, 1.0) : TR[id] ? TR[id] + 'こ' : '？'}</div>`).join(''); show('deco');
+}
+function useIt(id) { SV.use[id[0]] = id; save(); redraw(); }
+
+// ─────────────── 画面の うごき ───────────────
+function begin(m) { G.m = m; G.round = 0; G.top = 0; G.last = null; G.n = Math.max(m, SV.best[m] - 2); newRound(); } // はじめは 1こ（ふたりは 2こ）。なれたら「さいこう」の 2つ まえから
+function openMenu() { G.tok++; G.busy = false; hush(); $$('#menu .card').forEach(c => { const b = SV.best[c.dataset.m]; c.querySelector('.bs').textContent = b ? `いままでの さいこう ${b}こ` : 'はじめてみよう'; }); $('#tobook').textContent = `メニュー ${SV.menu.length}/${ALL.length}`; $('#todeco').textContent = `もようがえ ${GID.filter(own).length}/${GID.length}`; show('menu'); }
+let BP = 0;
+function book(p = BP) { BP = p; const L = [ALL.slice(0, NG).filter(k => !SP.includes(k)), ALL.slice(NG).filter(k => !SP.includes(k)), SP][p]; $('#bkt').textContent = `メニュー ${SV.menu.length}/${ALL.length}`; $('#grid').innerHTML = L.map((k, i) => { const h = SV.menu.includes(k); return `<div class="c${h ? '' : ' x'}${p === 2 && h ? ' sp' : ''}" data-k="${h ? k : ''}" style="left:${px(36 + (i % 7) * 163)};top:${px(112 + Math.floor(i / 7) * 164)}">${h ? `<img src="e/${k}.webp" alt="">` : '？'}</div>`; }).join(''); [0, 1, 2].forEach(i => $('#bk' + i).classList.toggle('off', i !== p)); show('book'); }
+const tap = (s, f) => $(s).addEventListener('click', e => { unlock(); f(e); });
+tap('#go', () => { SFX.tap(); openMenu(); koe('irasshai'); });
+tap('#menu', e => { const c = e.target.closest('.card'); if (c) { SFX.tap(); begin(+c.dataset.m); } });
+tap('#tobook', () => { SFX.tap(); book(0); }); tap('#bk0', () => { SFX.tap(); book(0); }); tap('#bk1', () => { SFX.tap(); book(1); }); tap('#bk2', () => { SFX.tap(); book(2); });
+tap('#todeco', () => { SFX.tap(); deco(); }); tap('#tabs', e => { const s = e.target.closest('[data-s]')?.dataset.s; if (s) { SFX.tap(); deco(s); } });
+tap('#goods', e => { const id = e.target.closest('[data-id]')?.dataset.id; if (!id) return; if (!own(id)) { SFX.no(); $('#dct').textContent = TR[id] ? `${TR[id]}こ おぼえると もらえるよ` : 'まだ もっていないよ'; return; } SFX.pop(4); useIt(id); deco(); });
+tap('#nx', () => { if (!G.busy) boxIn(); }); tap('#deko', () => { if (G.busy || !G.good0) return; SFX.pop(4); G.tok++; useIt(G.good0); deco(G.good0[0]); });
+tap('#grid', e => { const k = e.target.closest('.c')?.dataset.k; if (!k) return; $('#bkt').textContent = FOOD[k]; const c = e.target.closest('.c'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); SFX.tap(); yomu(FOOD[k], 'lulu'); });
+tap('#home', () => { SFX.tap(); openMenu(); });
+tap('#memo', async () => { if (G.busy) return; const t = ++G.tok; G.busy = true; SFX.tap(); hush(); vis('#memo', false); vis('#bub', false); $('#lu').classList.add('out'); await sleep(850); if (alive(t)) openKit(); });
+tap('#shelf', e => { const c = e.target.closest('.it'); if (c) put(c.dataset.k, c); });
+tap('#trays', e => { if (G.busy) return; const tr = e.target.closest('.tray'); if (!tr) return; const i = +tr.dataset.i, f = e.target.closest('.fd'); if (f) { const p = G.tr[i][+f.dataset.j]; if (p?.fix) return; G.tr[i][+f.dataset.j] = null; SFX.back(); } else SFX.tap(); G.act = i; drawTr(); });
+tap('#peek', () => { if (G.busy) return; const t = ++G.tok; G.busy = true; G.peeked = true; SFX.tap(); show('hall'); vis('#next', false); vis('#banner', false); $('#onT').innerHTML = G.gs.map((g, i) => g.want.map((k, j) => g.got.includes(k) ? fd(k, ...tableXY(i, j, g.want.length), '', CK) : '').join('')).join(''); $('#lu').classList.remove('out'); $('#hold').innerHTML = ''; pose('l_stand'); G.gs.forEach((g, i) => gpose(i, 'wave')); order(t, true); });
+tap('#carry', carry);
+tap('#next', () => { if (G.busy) return; SFX.tap(); G.round >= ROUNDS ? finish() : newRound(); });
+tap('#gift', () => { $('#lid') && G.gift ? openLid() : openBox(); }); tap('#again', () => { if (!G.busy) { SFX.tap(); begin(G.m); } }); tap('#tomenu', () => { SFX.tap(); openMenu(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AC) unlock(); });
+redraw(); ['e/kitchen', ...Object.keys(FR).map(n => 'e/' + n), 'e/nya_sit', 'e/cha_sit', ...SV.menu.map(n => 'e/' + n), ...Object.keys(HP).map(p => `m/${SV.use.e}_${p.slice(2)}`)].forEach(n => { new Image().src = n + '.webp'; });
+window.TEST = G; window.TSV = SV;
+// 公開ページの 案内（ルルちゃんゲーム/公開用/oki.js）が つかう。入れるときは 今の きろくに 合わせる（消さない）
+window.KIROKU = {
+  thing: 'メニュー', button: true, has: () => SV.plays > 0 || SV.have.length > 0 || SV.menu.length > FIRST.length || SV.best[1] > 0 || SV.best[2] > 0, out: () => 'RESTO1.' + btoa(JSON.stringify(SV)),
+  in: t => {
+    let o; try { o = JSON.parse(atob(/RESTO1\.([A-Za-z0-9+/=]+)/.exec(t.replace(/\s/g, ''))[1])); } catch (e) { return false; }
+    if (!o || !Array.isArray(o.menu)) return false;
+    const fresh = !window.KIROKU.has(), add = (a, b, ok) => [...new Set([...a, ...(Array.isArray(b) ? b : []).filter(ok)])];
+    SV.menu = add(SV.menu, o.menu, k => FOOD[k]); SV.have = add(SV.have, o.have, k => GID.includes(k)); SV.plays = Math.max(SV.plays, Math.floor(+o.plays) || 0);
+    for (const m of [1, 2]) SV.best[m] = Math.max(SV.best[m], Math.min(MAX, Math.floor(+o.best?.[m]) || 0));
+    if (fresh) for (const s of SL) { const u = o.use?.[s]; if (GID.includes(u) && u[0] === s && own(u)) SV.use[s] = u; }
+    save(); redraw(); return true;
+  }
+};
+})();
+</script>
+<script src="../oki.js"></script>
+</body>
+</html>
