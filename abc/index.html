@@ -156,6 +156,8 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 #tray{position:absolute;left:0;top:14px;width:500px;height:146px;border-radius:36px;background:#fff6e0;border:7px dashed #e8a860;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}
 #tray img{width:88px;height:104px;object-fit:contain;animation:pop .3s}
 #tray span{font-size:30px;color:#c39a6b}
+#tray.big{flex-wrap:wrap;align-content:center;gap:0 6px;padding:0 20px}#tray.big img{width:82px;height:64px}
+#hold.big{flex-direction:column;align-items:center;justify-content:flex-end}#hold .hr{display:flex;justify-content:center}#hold .hr img{max-width:none;max-height:none;margin-left:-26px}#hold .hr img:first-child{margin-left:0}
 #give{left:530px;width:350px;background:#ff5c93;border-color:#ff5c93;box-shadow:0 9px 0 #d6336c;color:#fff;text-align:center}
 #give .en{left:0;right:0;font-size:42px}#give small{left:0;right:0;color:#fff}
 .hrt{position:absolute;z-index:21;width:54px;pointer-events:none;animation:hrt 1.3s ease-out forwards}
@@ -178,7 +180,12 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 .kt.on{background:#ff8fb8;border-color:#ff5c93}
 .kt img{max-width:58px;max-height:58px}
 .kt.nw::after{content:'';position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;background:#ff3d5e;border:3px solid #fff}
-#ktl{left:14px;top:276px}
+#ktl{left:14px;top:276px}#ktl.pg{top:342px}#ktl.pg .kk{height:126px}#ktl.pg .kk img{max-height:102px}
+#kpg{left:14px;top:274px}
+.kp{position:absolute;top:0;width:273px;height:54px;border-radius:27px;background:#fff;border:5px solid #ffd3e2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;box-sizing:border-box}
+.kp i{width:30px;height:30px;border-radius:50%;border:3px solid #5d3a2e;box-sizing:border-box}
+.kp.on{background:#fff0c9;border-color:#ffc61a}
+.kp.nw::after{content:'';position:absolute;right:-5px;top:-7px;width:20px;height:20px;border-radius:50%;background:#ff3d5e;border:3px solid #fff}
 .kk{position:absolute;width:132px;height:146px;border-radius:28px;background:#fff;border:6px solid #ffd3e2;box-shadow:0 5px 0 #ffd3e2;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s}
 .kk:active{transform:translateY(4px) scale(.97)}
 .kk img{max-width:108px;max-height:118px;object-fit:contain}
@@ -340,10 +347,11 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
   <!-- おみせやさん -->
   <div id="slevel" class="scr hide">
     <div class="home" data-back>__HOME__</div>
-    <div class="ttl" style="top:50px;font-size:80px;line-height:110px">おみせやさん</div>
-    <div class="lv" data-sl="1" style="top:220px;--c:#ff8fb1"><span class="s">★</span>2つから えらぶ<span class="c"></span></div>
-    <div class="lv" data-sl="2" style="top:420px;--c:#74c0fc"><span class="s">★★</span>4つから えらぶ<span class="c"></span></div>
-    <div class="lv" data-sl="3" style="top:620px;--c:#ffc53d"><span class="s">★★★</span>かずも きいてね<span class="c"></span></div>
+    <div class="ttl" style="top:36px;font-size:80px;line-height:110px">おみせやさん</div>
+    <div class="lv" data-sl="1" style="top:182px;--c:#ff8fb1"><span class="s">★</span>2つから えらぶ<span class="c"></span></div>
+    <div class="lv" data-sl="2" style="top:358px;--c:#74c0fc"><span class="s">★★</span>4つから えらぶ<span class="c"></span></div>
+    <div class="lv" data-sl="3" style="top:534px;--c:#ffc53d"><span class="s">★★★</span>かずも きいてね<span class="c"></span></div>
+    <div class="lv" data-sl="4" style="top:710px;--c:#63c76a"><span class="s" style="font-size:44px">★★★★</span>10まで かぞえよう<span class="c"></span></div>
   </div>
   <div id="shop" class="scr hide am">
     <div id="sky" class="a"></div>
@@ -374,7 +382,7 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
     <div class="home" data-back>__HOME__</div>
     <div id="kpan" class="a">
       <div id="kcap" class="a"></div><div id="kcnt" class="a"></div>
-      <div id="ktab" class="a"></div><div id="ktl" class="a"></div>
+      <div id="ktab" class="a"></div><div id="kpg" class="a"></div><div id="ktl" class="a"></div>
       <div id="krnd" class="kb pink" style="left:30px;width:290px">おまかせ</div>
       <div id="koff" class="kb gray" style="left:344px;width:210px">ぜんぶ ぬぐ</div>
     </div>
@@ -418,8 +426,8 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
   </div>
 </div>
 <script src="e/lulu.js"></script>
-<script src="e/k/pos.js?v=1229"></script>
-<script src="e/kise.js?v=1229"></script>
+<script src="e/k/pos.js?v=1231"></script>
+<script src="e/kise.js?v=1231"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -468,8 +476,10 @@ const see = L => { if (!SV.seen.includes(L)) { SV.seen.push(L); save(); } };
 const KOE = new Set('hello apple banana cat dog egg fish grapes hat icecream juice key lemon milk nest orange pig queen rabbit sun tomato umbrella violin watch xylophone yoyo zebra'.split(' '));
 // ABC の 声（2026-12-26）：apple＝「A! A! Apple!」、l_A＝字だけ、w_apple＝ことばだけ
 [...KOE].forEach(k => { if (k !== 'hello') { KOE.add('w_' + k); KOE.add('l_' + k[0].toUpperCase()); } });
-// からだ タッチの 声（Suno「Touch and Say!」2026-12-30 から 切り出した。声の道具/からだの声を切り出す.py）：bw_〇〇＝ことば、bt_〇〇＝Touch your 〇〇!
+// からだ タッチの 声（Suno「Touch and Say!」の 声だけの 音から 切り出した、2026-12-31。声の道具/からだの声を切り出す.py）：bw_〇〇＝ことば、bt_〇〇＝Touch your 〇〇!
 'head shoulders knees toes eyes ears mouth nose hands feet hair face'.split(' ').forEach(k => { KOE.add('bw_' + k); KOE.add('bt_' + k); });
+// かずと いろの 声（Suno「Listen and Say!」の 声だけの 音から 切り出した、2026-12-31。声の道具/かずといろの声を切り出す.py）：n_1〜n_10、c_色（10こ）、g_green_black など、q_howmany・q_whatcolor（まだ 使う ところが ない）
+'n_6 n_7 n_8 n_9 n_10 c_green c_orange c_black c_white g_green_black g_green_white g_black_white q_howmany q_whatcolor'.split(' ').forEach(k => KOE.add(k));
 // ルルちゃんの 本物の 声（2026-12-23。もとは もとの声/ゲームのえいご_声だけ.mp3）：a_あいさつ c_いろ n_かず b_ふくと こもの h_かみがた o_ほめことば
 'a_morning a_hello a_bye a_night a_please a_here a_thanks a_welcome a_sorry greatjob c_red c_blue c_yellow c_pink c_purple c_brown n_1 n_2 n_3 n_4 n_5 g_red_blue g_red_yellow g_red_pink g_blue_yellow g_blue_pink g_yellow_pink surprise k_dressup b_princess b_party b_dress b_shoes b_boots b_tiara b_ribbon b_hat b_bag b_wand b_necklace b_wings h_pigtails h_braids h_curly h_short h_new o_socute o_beautiful o_ilikeit o_wow k_tada'.split(' ').forEach(k => KOE.add(k));
 const TX = { 'So cute!': 'o_socute', 'Beautiful!': 'o_beautiful', 'I like it!': 'o_ilikeit', 'Wow!': 'o_wow' };
@@ -736,7 +746,7 @@ function aisatsu() {
 const IT = { apple: ['An apple', 'apples'], banana: ['A banana', 'bananas'], egg: ['An egg', 'eggs'], fish: ['A fish'], grapes: ['Grapes'], hat: ['A hat', 'hats'],
   icecream: ['Ice cream'], juice: ['Juice'], key: ['A key', 'keys'], lemon: ['A lemon', 'lemons'], milk: ['Milk'], orange: ['An orange', 'oranges'], tomato: ['A tomato', 'tomatoes'],
   umbrella: ['An umbrella', 'umbrellas'], violin: ['A violin'], watch: ['A watch', 'watches'], xylophone: ['A xylophone'], yoyo: ['A yo-yo', 'yo-yos'] };
-const NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
+const NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 // お客さん。ねこ・いぬには、ほんものの ねこ・いぬに あぶない たべものは たのませない
 const TOY = ['fish', 'egg', 'hat', 'key', 'umbrella', 'violin', 'watch', 'xylophone', 'yoyo'];
 const CUS = [
@@ -786,7 +796,8 @@ const at = (e) => { let x = 0, y = 0, n = e; while (n && n.id !== 'stage') { x +
 async function flyTo(els, img, n) {
   const T = [150, 736, 110, 110];
   els.forEach((e, i) => { const [x, y, w, h] = at(e), f = new Image(); f.src = img; f.className = 'fly'; f.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`; $('#shop').appendChild(f); setTimeout(() => { f.style.left = T[0] + 'px'; f.style.top = T[1] + 'px'; f.style.width = T[2] + 'px'; f.style.height = T[3] + 'px'; }, 40 + i * 110); setTimeout(() => f.remove(), 640 + i * 110); });
-  await sleep(620 + (n - 1) * 110); $('#hold').innerHTML = `<img src="${img}" alt="" style="height:${n > 1 ? 86 : 120}px">`.repeat(n);
+  await sleep(620 + (n - 1) * 110); const I = h => `<img src="${img}" alt="" style="height:${h}px">`; $('#hold').classList.toggle('big', n > 5);
+  $('#hold').innerHTML = n > 5 ? `<div class="hr">${I(58).repeat(n - 5)}</div><div class="hr">${I(58).repeat(5)}</div>` : I(n > 1 ? 86 : 120).repeat(n);
 }
 function hearts() { for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.className = 'hrt'; d.innerHTML = HEART; d.style.left = 40 + i * 50 + 'px'; d.style.top = 560 + (i % 2) * 40 + 'px'; d.style.animationDelay = i * .12 + 's'; $('#shop').appendChild(d); setTimeout(() => d.remove(), 1900); } }
 // 1まいずつの しなもの。えらべたら その カードを かえす
@@ -798,14 +809,14 @@ function pickOne(o) {
 }
 // かずの もんだい：さわると 1こずつ かごに 入る。かごを さわると 1こ もどる
 function pickMany(o, n) {
-  let c = 0, miss = 0;
-  $('#act').innerHTML = `<div id="tray"></div><div class="rp" id="give"><div class="en">Here you are!</div><small>はい、どうぞ</small></div>`;
+  let c = 0, miss = 0; const mx = n > 5 ? 10 : 5;
+  $('#act').innerHTML = `<div id="tray"${n > 5 ? ' class="big"' : ''}></div><div class="rp" id="give"><div class="en">Here you are!</div><small>はい、どうぞ</small></div>`;
   const draw = () => { $('#tray').innerHTML = c ? `<img src="${o.img}" alt="">`.repeat(c) : '<span>ここに いれるよ</span>'; $('#give').style.opacity = c ? 1 : .4; }; draw();
   return new Promise(res => {
     $$('.gd').forEach(g => g.onclick = async () => {
       unlock(); const x = byKey(g.dataset.k);
       if (x !== o) { g.classList.add('ng'); SFX.tap(); await speak(x.w + '.', 'w_' + g.dataset.k); if (g.isConnected) S.last(); return; }
-      if (c >= 5) return; c++; draw(); SFX.tap(); speak(NUM[c] + '!', 'n_' + c);
+      if (c >= mx) return; c++; draw(); SFX.tap(); speak(NUM[c] + '!', 'n_' + c);
     });
     $('#tray').onclick = () => { if (!c) return; c--; draw(); SFX.tap(); if (c) speak(NUM[c] + '!', 'n_' + c); };
     $('#give').onclick = async () => {
@@ -816,9 +827,9 @@ function pickMany(o, n) {
   });
 }
 function openShop(lv) {
-  S.lv = lv; S.i = 0; S.got = []; S.tok++; const used = new Set(), ns = shuffle([2, 2, 3, 3, 4]);
+  S.lv = lv; S.i = 0; S.got = []; S.tok++; const used = new Set(), ns = shuffle(lv === 4 ? [6, 7, 8, 9, 10] : [2, 2, 3, 3, 4]);
   S.q = shuffle(CUS).slice(0, 5).map((c, i) => {
-    const ks = (c.ok || Object.keys(IT)).filter(k => !used.has(k) && (lv < 3 || IT[k][1])), k = ks[rnd(ks.length)]; used.add(k); return { c, k, n: lv === 3 ? ns[i] : 1 };
+    const ks = (c.ok || Object.keys(IT)).filter(k => !used.has(k) && (lv < 3 || IT[k][1])), k = ks[rnd(ks.length)]; used.add(k); return { c, k, n: lv >= 3 ? ns[i] : 1 };
   });
   $('#act').innerHTML = $('#goods').innerHTML = $('#hold').innerHTML = ''; $('#cus').classList.remove('in'); hush(); lu('stand'); show('shop'); visit(); (async () => { for (const q of S.q.slice()) { ['wave', 'sit', 'back'].forEach(p => { new Image().src = `e/${q.c[p]}.webp`; }); await pack(q.c.n); } })();
 }
@@ -867,9 +878,11 @@ const KI = { dress1: ['princess dress', 'おひめさまドレス', 'dress'], dr
   heartneck: ['heart necklace', 'ハートの ネックレス', 'neck'], flowerneck: ['flower necklace', 'おはなの ネックレス', 'neck'], glasses: ['heart glasses', 'ハートの めがね', 'face', 1], crown: ['flower crown', 'おはなの かんむり', 'head'],
   shoes: ['shoes', 'くつ', 'shoes', 1], boots: ['boots', 'ながぐつ', 'shoes', 1], tiara: ['tiara', 'ティアラ', 'head'], ribbon: ['ribbon', 'リボン', 'ribbon'], hat: ['hat', 'ぼうし', 'head'],
   bag: ['bag', 'バッグ', 'bag'], wand: ['magic wand', 'まほうの ステッキ', 'wand'], necklace: ['necklace', 'ネックレス', 'neck'], wings: ['wings', 'はね', 'wings', 1] };
-const KC = { red: ['あか', '#ff4d55'], blue: ['あお', '#4a96fa'], yellow: ['きいろ', '#f5b800'], pink: ['ピンク', '#ff86b8'], brown: ['ちゃいろ', '#b5622c'], purple: ['むらさき', '#a578e0'] };
+const KC = { red: ['あか', '#ff4d55'], blue: ['あお', '#4a96fa'], yellow: ['きいろ', '#f5b800'], pink: ['ピンク', '#ff86b8'], brown: ['ちゃいろ', '#b5622c'], purple: ['むらさき', '#a578e0'],
+  green: ['みどり', '#3fb65a'], black: ['くろ', '#4a4a55'], white: ['しろ', '#ffffff', '#9d8c93'] };   // みどり・くろ・しろ は 2026-12-31 に 足した。3つめは 白い 字の かわりの 色
+const KCOL = ['red', 'blue', 'yellow', 'pink', 'green', 'black', 'white'], KPG = [KCOL.slice(0, 4), KCOL.slice(4)];   // 色の じゅんばんと、きせかえの 色の ページ
 const FRESH = ['dress2_pink', 'shoes_yellow', 'ribbon_red'];       // さいしょから もって いる もの
-const CLO = Object.keys(KI).flatMap(t => ['red', 'blue', 'yellow', 'pink'].map(c => `${t}_${c}`)), HAIRS = ['hs_2', 'hc_pink', 'hair_2', 'hs_3', 'hc_yellow', 'hair_3', 'hs_4', 'hc_purple', 'hair_4', 'hs_5', 'hs_6', 'hs_7'], ALLK = [...CLO, ...HAIRS];
+const CLO = Object.keys(KI).flatMap(t => KCOL.map(c => `${t}_${c}`)), HAIRS = ['hs_2', 'hc_pink', 'hair_2', 'hs_3', 'hc_yellow', 'hair_3', 'hs_4', 'hc_purple', 'hair_4', 'hs_5', 'hs_6', 'hs_7'], ALLK = [...CLO, ...HAIRS];
 const TABS = [['dress1', 'dress2', 'dress3'], ['dress4', 'dress5', 'dress6'], ['dress7', 'dress8', 'dress9'], ['shoes', 'boots'], ['sneakers', 'ballet', 'bunny'], ['bag', 'heartbag', 'basket'], ['tote', 'wand'],
   ['tiara', 'crown', 'hat'], ['ribbon', 'scrunchie', 'glasses'], ['necklace', 'heartneck', 'flowerneck'], ['watch', 'wings'], ['hs'], ['hair'], ['hc']];
 const TPIC = ['dress1_pink', 'dress5_blue', 'dress7_pink', 'shoes_red', 'sneakers_blue', 'bag_blue', 'wand_yellow', 'tiara_red', 'ribbon_pink', 'heartneck_red', 'watch_blue', 'style5_brown', 'head2_brown', 'head1_pink'];   // タブの 絵（TABS と おなじ じゅんばん。7こずつ 2だん）
@@ -886,18 +899,21 @@ function kEn(id) { const [t, c] = id.split('_'); if (t === 'hs') return HS[c][0]
 function kJa(id) { const [t, c] = id.split('_'); if (t === 'hs') return HS[c][1]; if (t === 'hair') return c === '1' ? 'いつもの まえがみ' : 'あたらしい まえがみ'; if (t === 'hc') return KC[c][0] + 'の かみ'; return `${KC[c][0]}の ${KI[t][1]}`; }
 const setHair = (w, t, c) => { w[t] = t === 'hc' ? c : +c; return w; };
 const isHead = id => /^(hs|hair|hc)_/.test(id);
-function kPic(id) { const [t, c] = id.split('_'); return isHead(id) ? `<div class="hdp">${headHTML(setHair({ ...SV.wear }, t, c))}</div>` : t === 'scrunchie' ? `<img src="data:image/svg+xml,${encodeURIComponent(scrPic(c))}" alt="">` : `<img src="e/k/${id}.webp" alt="">`; }
-let KT = 0;
+function kPic(id) { const [t, c] = id.split('_'); return isHead(id) ? `<div class="hdp">${headHTML(setHair({ ...SV.wear }, t, c))}</div>` : t === 'scrunchie' ? `<img src="data:image/svg+xml,${encodeURIComponent(scrPic(c))}" alt="">` : `<img src="${kimg('e/k/', id)}" alt="">`; }
+let KT = 0, KP = 0;   // KT：タブ、KP：色の ページ（0＝あか・あお・きいろ・ピンク、1＝みどり・くろ・しろ）
 function drawDoll(hop) { const e = $('#kd'); e.innerHTML = dollHTML(SV.wear); if (hop) { e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); } }
 function caption(en, ja) { $('#kcap').innerHTML = `<div class="en" style="font-size:44px">${en}</div><small>${ja}</small>`; shrink($('#kcap .en'), 420); }
 const worn = id => { const [t, c] = id.split('_'); return t === 'hair' || t === 'hs' ? String(SV.wear[t] || 1) === c : t === 'hc' ? (SV.wear.hc || 'brown') === c : SV.wear[KI[t][2]] === id; };
 function kise() { fixWear(); drawDoll(); show('kise'); caption('Dress up!', 'きせかえ'); drawTab(); speak('Dress up!', 'k_dressup'); return true; }
 function drawTab() {
   $('#kcnt').textContent = `${SV.own.length} / ${ALLK.length}`;
-  $('#ktab').innerHTML = TPIC.map((x, i) => `<div class="kt${i === KT ? ' on' : ''}${SV.nw.some(id => TABS[i].includes(id.split('_')[0])) ? ' nw' : ''}" style="left:${i % 7 * 81}px;top:${i > 6 ? 84 : 0}px"><img src="e/k/${x}.webp" alt=""></div>`).join('');
+  $('#ktab').innerHTML = TPIC.map((x, i) => `<div class="kt${i === KT ? ' on' : ''}${SV.nw.some(id => TABS[i].includes(id.split('_')[0])) ? ' nw' : ''}" style="left:${i % 7 * 81}px;top:${i > 6 ? 84 : 0}px"><img src="${kimg('e/k/', x)}" alt=""></div>`).join('');
   $$('.kt').forEach((e, i) => e.onclick = () => { SFX.tap(); KT = i; drawTab(); });
-  const ids = TABS[KT].flatMap(t => (t === 'hs' ? HSN : t === 'hair' ? ['1', '2', '3', '4'] : t === 'hc' ? ['brown', 'pink', 'yellow', 'purple'] : ['red', 'blue', 'yellow', 'pink']).map(c => `${t}_${c}`));
-  $('#ktl').innerHTML = ids.map((id, i) => `<div class="kk${isHead(id) ? ' hd' : ''}${!has(id) ? ' no' : worn(id) ? ' on' : ''}${SV.nw.includes(id) ? ' nw' : ''}" data-id="${id}" style="left:${i % 4 * 142}px;top:${Math.floor(i / 4) * 158}px">${kPic(id)}</div>`).join('');
+  const pg = !isHead(TABS[KT][0] + '_'), nwp = i => SV.nw.some(id => TABS[KT].includes(id.split('_')[0]) && KPG[i].includes(id.split('_')[1]));   // 服と 小物は 色が 7つ あるので 2ページに 分ける
+  $('#kpg').classList.toggle('hide', !pg); $('#ktl').classList.toggle('pg', pg);
+  if (pg) { $('#kpg').innerHTML = KPG.map((cs, i) => `<div class="kp${i === KP ? ' on' : ''}${i !== KP && nwp(i) ? ' nw' : ''}" style="left:${i * 285}px">${cs.map(c => `<i style="background:${KC[c][1]}"></i>`).join('')}</div>`).join(''); $$('.kp').forEach((e, i) => e.onclick = () => { SFX.tap(); KP = i; drawTab(); }); }
+  const ids = TABS[KT].flatMap(t => (t === 'hs' ? HSN : t === 'hair' ? ['1', '2', '3', '4'] : t === 'hc' ? ['brown', 'pink', 'yellow', 'purple'] : KPG[KP]).map(c => `${t}_${c}`)), nc = pg ? KPG[KP].length : 4;
+  $('#ktl').innerHTML = ids.map((id, i) => `<div class="kk${isHead(id) ? ' hd' : ''}${!has(id) ? ' no' : worn(id) ? ' on' : ''}${SV.nw.includes(id) ? ' nw' : ''}" data-id="${id}" style="left:${i % nc * 142}px;top:${Math.floor(i / nc) * (pg ? 138 : 158)}px">${kPic(id)}</div>`).join('');
   $$('.kk').forEach(e => e.onclick = () => {
     unlock(); const id = e.dataset.id, [t, c] = id.split('_');
     if (!has(id)) { e.classList.remove('sh'); void e.offsetWidth; e.classList.add('sh'); SFX.tap(); caption('？', 'あそぶと もらえるよ'); return; }
@@ -923,17 +939,17 @@ function nextGift() {
   if (!rest.length) return null; if (rest.length === 1) return rest;
   const ts = {}; rest.forEach(x => { const t = x.split('_')[0]; (ts[t] = ts[t] || []).push(x); });
   const two = Object.values(ts).filter(a => a.length > 1);
-  if (two.length) { const m = Math.max(...two.map(a => a.length)), a = shuffle(two.filter(x => x.length === m))[0]; const pr = shuffle([['red', 'blue'], ['yellow', 'pink']]).map(p => p.map(c => a.find(x => x.endsWith('_' + c)))).find(p => p[0] && p[1]); return pr || shuffle(a).slice(0, 2); }  // まだ 少ない しゅるいから
+  if (two.length) { const m = Math.max(...two.map(a => a.length)), a = shuffle(two.filter(x => x.length === m))[0]; const pr = shuffle([['red', 'blue'], ['yellow', 'pink'], ['green', 'white'], ['green', 'black'], ['black', 'white']]).map(p => p.map(c => a.find(x => x.endsWith('_' + c)))).find(p => p[0] && p[1]); return pr || shuffle(a).slice(0, 2); }  // まだ 少ない しゅるいから
   const a = shuffle(rest), b = a.find(x => x.split('_')[1] !== a[0].split('_')[1]); return b ? [a[0], b] : [a[0]];
 }
 const BOX = c => `<svg viewBox="0 0 320 320"><g stroke="#5b1a00" stroke-width="9" stroke-linejoin="round"><rect x="34" y="136" width="252" height="164" rx="14" fill="${c}"/><rect x="16" y="88" width="288" height="66" rx="14" fill="${c}"/><rect x="136" y="88" width="48" height="212" fill="#fff6d6"/><path d="M160 88C120 20 44 16 52 58c6 30 66 34 108 30Zm0 0c40-68 116-72 108-30-6 30-66 34-108 30Z" fill="#fff6d6"/><circle cx="160" cy="84" r="20" fill="#fff6d6"/></g><path d="M34 108h70" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/></svg>`;
 function gift() {
   fixWear(); const g = nextGift(); if (!g) { SV.pend = 0; save(); return false; }
-  if (g.length === 2) { const o = ['red', 'blue', 'yellow', 'pink'], n = x => o.indexOf(x.split('_')[1]); g.sort((a, b) => n(a) - n(b)); }  // 声（Red or blue?）と 字の じゅんばんを そろえる
+  if (g.length === 2) { const o = KCOL, n = x => o.indexOf(x.split('_')[1]); g.sort((a, b) => n(a) - n(b)); }  // 声（Red or blue?）と 字の じゅんばんを そろえる
   const t = ++G.tok, cs = g.map(x => x.split('_')[1]), hair = isHead(g[0]), one = g.length === 1;
   const q = one ? 'Surprise!' : `${cap(cs[0])} or ${cs[1]}?`;
   ['#gwear', '#gagain', '#gmenu'].forEach(x => $(x).classList.add('hide'));
-  $('#gbody').innerHTML = `<div id="gq" class="a"><div class="en">${q}</div><div class="spk">${ICON.SPK}</div></div>` + g.map((id, i) => { const c = hair ? 'purple' : cs[i]; return `<div class="gbx" data-id="${id}" style="left:${one ? 440 : 220 + i * 440}px;animation-delay:${i * .3}s">${BOX(KC[c][1])}<b style="color:${KC[c][1]}">${one ? '' : cap(c)}</b></div>`; }).join('');
+  $('#gbody').innerHTML = `<div id="gq" class="a"><div class="en">${q}</div><div class="spk">${ICON.SPK}</div></div>` + g.map((id, i) => { const c = hair ? 'purple' : cs[i]; return `<div class="gbx" data-id="${id}" style="left:${one ? 440 : 220 + i * 440}px;animation-delay:${i * .3}s">${BOX(KC[c][1])}<b style="color:${KC[c][2] || KC[c][1]}">${one ? '' : cap(c)}</b></div>`; }).join('');
   $('#gq .spk').onclick = () => { unlock(); speak(q, 'g_' + cs.join('_')); };
   show('gift'); SFX.fan(); setTimeout(() => t === G.tok && speak(q, 'g_' + cs.join('_')), 500);
   $$('.gbx').forEach(e => e.onclick = async () => {
@@ -941,16 +957,17 @@ function gift() {
     SV.own.push(id); SV.nw.push(id); SV.pend = 0; save();
     if (!one) speak(cap(id.split('_')[1]) + '!', 'c_' + id.split('_')[1]); await sleep(900); if (t !== G.tok) return;
     $('#gbody').innerHTML = `<div id="git" class="a">${kPic(id)}</div><div id="gnm" class="a en">${kEn(id)}<small>${kJa(id)}</small></div>`;
-    const ty0 = id.split('_')[0]; SFX.fan(); rain(); await speak(kEn(id), one || hair ? 'k_' + id : 'b_' + (BB[ty0] || ty0));  // 色は はこを あけた ときに 言ったので、2ど 言わない if (t !== G.tok) return;
+    const ty0 = id.split('_')[0]; SFX.fan(); rain(); await speak(kEn(id), one || hair ? 'k_' + id : 'b_' + (BB[ty0] || ty0)); if (t !== G.tok) return;  // 色は はこを あけた ときに 言ったので、2ど 言わない
     ['#gwear', '#gagain', '#gmenu'].forEach(x => $(x).classList.remove('hide')); $('#gagain').classList.toggle('hide', !AGAIN.ok);
     $('#gwear').onclick = () => {
       SFX.tap(); const [ty, c] = id.split('_'); if (isHead(id)) setHair(SV.wear, ty, c); else SV.wear[KI[ty][2]] = id;
-      SV.nw = SV.nw.filter(x => x !== id); KT = TABS.findIndex(a => a.includes(ty)); save(); kise(); drawDoll(true); caption(kEn(id), kJa(id));
+      SV.nw = SV.nw.filter(x => x !== id); KT = TABS.findIndex(a => a.includes(ty)); if (!isHead(id)) KP = KPG[1].includes(c) ? 1 : 0; save(); kise(); drawDoll(true); caption(kEn(id), kJa(id));
     };
   });
   return true;
 }
 $('#giftb').onclick = () => { unlock(); SFX.tap(); gift(); };
+window.TESTS = S; window.TESTK = { get SV() { return SV; }, get KP() { return KP; }, get KT() { return KT; }, ALLK, G, kise, gift, tab: i => { KT = i; drawTab(); } };   // ためし用
 $('#gagain').onclick = () => { SFX.tap(); AGAIN(); };
 $('#gmenu').onclick = () => { SFX.tap(); speak(''); menu(); };
 

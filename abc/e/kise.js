@@ -3,14 +3,17 @@
 const RIB = [[118, 292, -18], [702, 292, 18]];            // リボンの 場所（ツインテールの ねもと）
 const RIBS = { 5: [[128, 196, -48], [684, 196, 48]], 6: [[588, 66, 38]] };   // おだんご・ポニーテールの ねもと
 // あたまだけ（hs：1 ツインテール、2 三つ編み、3 くるくる、4 ボブ、5 おだんご、6 ポニーテール、7 ロング。2〜7 は 髪型の 上に 前髪を かさねる）
+// 絵の 場所。ためしページ（Claudeの ページ）は ファイルの 数に 上限が あるので、新しい色の 絵は KX（1つの ファイルに まとめた もの）から 出す。ふだんは ファイルの まま
+const kimg = (dir, n) => (window.KX && window.KX[n]) || dir + n + '.webp';
 function headHTML(w, dir = 'e/k/', back = true) {  // ロングの うしろ髪（back7）は、体が あるときは dollHTML が 体の うしろに 出す
-  const c = w.hc || 'brown', im = f => `<img src="${dir}${f}_${c}.webp" alt="" style="position:absolute;left:${KPOS[f][0]}px;top:${KPOS[f][1]}px;width:${KPOS[f][2]}px;height:${KPOS[f][3]}px">`;
+  const c = w.hc || 'brown', im = f => `<img src="${kimg(dir, f + '_' + c)}" alt="" style="position:absolute;left:${KPOS[f][0]}px;top:${KPOS[f][1]}px;width:${KPOS[f][2]}px;height:${KPOS[f][3]}px">`;
   return w.hs > 1 ? (back && w.hs === 7 ? backOnly(im('back7')) : '') + im('style' + w.hs) + (w.hair > 1 ? im('front' + w.hair) : '') : im('head' + (w.hair || 1));
 }
 // あたまだけの とき：うしろ髪の、かたの ところを くりぬいて、内がわに ふちの 線を つける
 const backOnly = img => `<div style="position:absolute;left:0;top:0;width:820px;height:900px;clip-path:path('M-40 0H860V880H612C606 740 572 600 476 545H340C246 600 212 740 206 880H-40Z')">${img}</div><svg style="position:absolute;left:0;top:0" width="820" height="900" viewBox="0 0 820 900"><path d="M206 776C212 700 246 600 340 545M476 545C572 600 606 700 612 776" fill="none" stroke="#5f2008" stroke-width="13" stroke-linecap="round"/></svg>`;
 // かぶっている ぼうし（あたまに すっぽり。たなや カードの 絵は hat_〇〇.webp の まま）
-const HATC = { yellow: ['#ffcf36', '#dcae28', '#ffe48a'], red: ['#ff4046', '#cf2a33', '#ff9a9c'], blue: ['#4593f7', '#2f6fd0', '#a5cdff'], pink: ['#ff92c9', '#dd6ba8', '#ffd0e8'] };
+const HATC = { yellow: ['#ffcf36', '#dcae28', '#ffe48a'], red: ['#ff4046', '#cf2a33', '#ff9a9c'], blue: ['#4593f7', '#2f6fd0', '#a5cdff'], pink: ['#ff92c9', '#dd6ba8', '#ffd0e8'],
+  green: ['#4fc66a', '#2f9e4c', '#aee8ba'], black: ['#4e4e5a', '#2f2f38', '#8d8d9a'], white: ['#ffffff', '#d5d5e0', '#ffffff'] };   // みどり・くろ・しろ（2026-12-31）
 function hatHTML(id, big) {
   const [a, b, c] = HATC[id.split('_')[1]] || HATC.yellow, L = 'stroke="#5f2008" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"';
   return `<svg style="position:absolute;left:0;top:0;overflow:visible${big ? ';transform:scale(1.055);transform-origin:410px 200px' : ''}" width="820" height="400" viewBox="0 0 820 400">
@@ -48,7 +51,7 @@ const FIST = `<svg style="position:absolute;left:0;top:0;overflow:visible" width
   <path d="M578 824 C568 846 572 876 590 890 C610 906 654 908 676 894 C698 880 702 846 690 826 C680 808 658 799 639 801" fill="#fee1cb"/>
   <path d="M662 846 Q676 842 690 848 M662 868 Q676 865 688 870 M596 852 Q612 836 634 842" fill="none" stroke="#c9875f" stroke-width="7"/></g></svg>`;
 function dollHTML(w, dir = 'e/k/') {
-  const im = (file, p, st = '') => `<img src="${dir}${file}.webp" alt="" style="position:absolute;left:${p[0]}px;top:${p[1]}px;width:${p[2]}px;height:${p[3]}px;${st}">`;
+  const im = (file, p, st = '') => `<img src="${kimg(dir, file)}" alt="" style="position:absolute;left:${p[0]}px;top:${p[1]}px;width:${p[2]}px;height:${p[3]}px;${st}">`;
   const it = (id, st) => id ? im(id, KPOS[id.split('_')[0]], st) : '';
   const two = id => { if (!id) return ''; const [t, c] = id.split('_'); return ['L', 'R'].map(s => im(`${t}${s}_${c}`, KPOS[t + s])).join(''); };
   const dr = w.dress, ar = dr ? 'arm_' + dr.split('_')[0] : 'arm';
