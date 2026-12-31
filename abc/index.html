@@ -47,8 +47,8 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 .card:active{transform:translateY(6px) scale(.98)}
 .card .nm{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:50px;line-height:64px;color:var(--c)}
 .card img{position:absolute}
-#mroom{inset:0;border-radius:36px;overflow:hidden;background:radial-gradient(circle,#fff8 7px,transparent 8px) 0 0/50px 50px,linear-gradient(#ffe3ee 0 500px,#f7c9a6 500px)}
-#mroom i{position:absolute;left:62px;top:536px;width:260px;height:46px;border-radius:50%;background:#ff9fc0;border:6px solid #fff}
+#mroom{inset:0;border-radius:36px;overflow:hidden;background:radial-gradient(circle,#fff8 7px,transparent 8px) 0 0/50px 50px,linear-gradient(#ffe3ee 0 524px,#f7c9a6 524px)}
+#mroom i{position:absolute;left:62px;top:560px;width:260px;height:46px;border-radius:50%;background:#ff9fc0;border:6px solid #fff}
 .card[data-g=kise] .nm{bottom:4px;-webkit-text-stroke:12px #fff;paint-order:stroke fill}
 /* ずかん */
 #grid{left:39px;top:118px;width:1122px}
@@ -218,6 +218,35 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
 /* おわり */
 .cf{position:absolute;top:-30px;width:20px;height:20px;border-radius:5px;z-index:60;pointer-events:none;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translate(var(--x),960px) rotate(700deg)}}
+/* からだ タッチ */
+#menu .card.sm{height:228px}#menu .card.sm .nm{bottom:6px;line-height:54px}
+#menu .card.sm .pic{position:absolute;left:0;top:0;width:330px;height:224px;transform:scale(.68);transform-origin:165px 4px}
+#menu .soon{position:absolute;width:346px;height:228px;border-radius:44px;border:8px dashed #ffd0df;color:#ffc2d6;font-size:110px;line-height:212px;text-align:center}
+#bdoll{left:60px;top:26px;transform:scale(.64);cursor:pointer;touch-action:manipulation}
+#bdoll img{pointer-events:none}
+#bdoll.hopb{animation:bhop .5s 2}
+@keyframes bhop{50%{transform:scale(.64) translateY(-44px)}}
+#bdoll.nob{animation:bno .35s}
+@keyframes bno{25%{transform:scale(.64) translateX(-20px)}75%{transform:scale(.64) translateX(20px)}}
+.bring{fill:rgba(255,224,102,.4);stroke:#ff5c93;stroke-width:12;animation:bring .6s infinite alternate}
+@keyframes bring{to{stroke-width:22;fill:rgba(255,224,102,.65)}}
+.bring.hint{stroke:#4dabf7;fill:none;stroke-dasharray:30 20}
+#bprog{left:610px;top:36px;width:570px;display:flex;gap:16px;justify-content:center}
+#bban{left:610px;top:124px;width:570px;height:196px;border-radius:44px;background:#fff;border:7px solid #b197fc;box-shadow:0 10px 0 #b197fc}
+#bspk{position:absolute;left:22px;top:44px;width:100px;height:100px}
+#bbt{position:absolute;left:132px;top:0;width:424px;height:182px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:46px;line-height:60px}
+#bbt .en{font-size:44px;line-height:56px}#bbt b.en{font-size:68px;line-height:82px;color:#7048e8}
+#bbt small{font-size:34px;line-height:42px;color:#9b7b6e}
+#bres{left:610px;top:356px;width:570px;height:270px;text-align:center;animation:pop .4s}
+#bres .en{font-size:128px;line-height:160px;color:#7048e8}
+#bres small{display:block;font-size:56px;line-height:70px;color:#9b7b6e}
+#bok{left:610px;top:640px;width:570px;text-align:center;font-size:56px;color:#ff3d7f;-webkit-text-stroke:12px #fff;paint-order:stroke fill}
+#bnext{left:725px;top:770px;width:340px}
+#blist{left:610px;top:346px;width:570px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#blist div{height:94px;border-radius:26px;background:#fff;border:5px solid #d0bfff;text-align:center;opacity:.5;cursor:pointer}
+#blist div.on{opacity:1;border-color:#9775fa;background:#f3f0ff}
+#blist .en{display:block;font-size:32px;line-height:50px}
+#blist small{display:block;font-size:22px;line-height:28px;color:#9b7b6e}
 </style>
 </head>
 <body>
@@ -233,12 +262,12 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
   </div>
   <!-- メニュー -->
   <div id="menu" class="scr hide">
-    <div class="ttl" style="top:44px;font-size:80px;line-height:110px">なにして あそぶ？</div>
-    <div class="card" data-g="kise" style="left:30px;top:176px;width:400px;height:676px;--c:#ff7fb0">
-      <div class="a" id="mroom"><i></i><div id="mdoll" class="doll" style="left:28px;top:42px;transform:scale(.4)"></div></div>
+    <div class="ttl" style="top:16px;font-size:66px;line-height:96px">なにして あそぶ？</div>
+    <div class="card" data-g="kise" style="left:30px;top:128px;width:400px;height:724px;--c:#ff7fb0">
+      <div class="a" id="mroom"><i></i><div id="mdoll" class="doll" style="left:28px;top:66px;transform:scale(.4)"></div></div>
       <div class="nm" style="color:#f0508a">きせかえ</div>
     </div>
-    <div class="card sm" data-g="mise" style="left:454px;top:176px;--c:#ff9f43">
+    <div class="card sm" data-g="mise" style="left:454px;top:128px;--c:#ff9f43">
       <div class="a" style="left:8px;top:-16px;transform:scale(.66);transform-origin:0 0">
         <img src="e/stall.webp" alt="" style="left:26px;top:76px;width:462px;max-width:none">
         <img src="e/apple.webp" alt="" style="left:120px;top:128px;height:76px">
@@ -248,23 +277,28 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
       <img src="e/nya_wave.webp" alt="" style="left:100px;top:98px;height:128px">
       <div class="nm" style="color:#f07c12">おみせやさん</div>
     </div>
-    <div class="card sm" data-g="aisatsu" style="left:824px;top:176px;--c:#69c96f">
+    <div class="card sm" data-g="aisatsu" style="left:824px;top:128px;--c:#69c96f">
       <img src="e/l_wave.webp" alt="" style="left:52px;top:18px;height:206px">
       <img src="e/cha_wave.webp" alt="" style="left:190px;top:88px;height:134px">
       <div class="nm" style="color:#3aa646">あいさつ</div>
     </div>
-    <div class="card sm" data-g="zukan" style="left:454px;top:532px;--c:#ff9f7a">
+    <div class="card sm" data-g="zukan" style="left:454px;top:376px;--c:#ff9f7a">
       <div class="en a" style="left:26px;top:22px;font-size:108px;line-height:130px;color:#ff7a45">Aa</div>
       <img src="e/apple.webp" alt="" style="left:196px;top:34px;width:112px">
       <img src="e/banana.webp" alt="" style="left:112px;top:150px;width:76px">
       <div class="nm" style="color:#f0713c">ABC ずかん</div>
     </div>
-    <div class="card sm" data-g="kiite" style="left:824px;top:532px;--c:#74c0fc">
+    <div class="card sm" data-g="kiite" style="left:824px;top:376px;--c:#74c0fc">
       <div class="spk a" style="left:28px;top:36px;width:100px;height:100px">__SPK__</div>
       <img src="e/dog.webp" alt="" style="left:156px;top:26px;width:138px">
       <img src="e/sun.webp" alt="" style="left:110px;top:138px;width:92px">
       <div class="nm">きいて タッチ</div>
     </div>
+    <div class="card sm" data-g="karada" style="left:454px;top:624px;--c:#b197fc">
+      <div class="a" style="left:0;top:0;width:330px;height:224px;overflow:hidden;border-radius:30px"><div id="mbody" class="doll" style="left:26px;top:6px;transform:scale(.34)"></div></div>
+      <div class="nm" style="color:#7950f2">からだ タッチ</div>
+    </div>
+    <div class="soon" style="left:824px;top:624px">？</div>
   </div>
   <!-- ずかん -->
   <div id="zukan" class="scr hide">
@@ -354,6 +388,25 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}
     <div id="gmenu" class="btn gray hide" style="left:870px;top:772px;width:200px">おわり</div>
   </div>
   <!-- おわり -->
+  <!-- からだ タッチ -->
+  <div id="blevel" class="scr hide">
+    <div class="home" data-back>__HOME__</div>
+    <div class="ttl" style="top:30px;font-size:80px;line-height:110px">からだ タッチ</div>
+    <div class="lv" data-lv="0" style="top:176px;--c:#b197fc"><span class="s">♪</span>さわって きこう<span class="c"></span></div>
+    <div class="lv" data-lv="1" style="top:352px;--c:#ff8fb1"><span class="s">★</span>かお<span class="c"></span></div>
+    <div class="lv" data-lv="2" style="top:528px;--c:#74c0fc"><span class="s">★★</span>からだ<span class="c"></span></div>
+    <div class="lv" data-lv="3" style="top:704px;--c:#ffc53d"><span class="s">★★★</span>ぜんぶ<span class="c"></span></div>
+  </div>
+  <div id="body" class="scr hide">
+    <div class="home" data-back>__HOME__</div>
+    <div id="bdoll" class="doll"></div>
+    <div id="bprog" class="a prog"></div>
+    <div id="bban" class="a"><div id="bspk" class="spk">__SPK__</div><div id="bbt"></div></div>
+    <div id="bres" class="a"></div>
+    <div id="blist" class="a"></div>
+    <div id="bok" class="a"></div>
+    <div id="bnext" class="btn pink hide">つぎへ</div>
+  </div>
   <div id="end" class="scr hide" style="background:rgba(255,244,248,.95)">
     <div class="ttl" style="top:60px;font-size:96px;line-height:120px">できた！</div>
     <div id="ends" class="a" style="left:0;width:1200px;top:190px;text-align:center;font-size:90px;color:#ffc61a;-webkit-text-stroke:4px #e8a400"></div>
@@ -386,6 +439,8 @@ const ICON = {
   STAR: '<svg width="42" height="42" viewBox="0 0 42 42"><path d="M21 2l5.6 12.2 13.3 1.5-9.9 9 2.8 13.1L21 31.1 9.2 37.8l2.8-13.1-9.9-9 13.3-1.5z" fill="#ffd43b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'
 };
 $('#stage').innerHTML = $('#stage').innerHTML.replace(/__(SPK|HOME|L|R|X)__/g, (m, k) => ICON[k]);
+// ホームの 小さい カード：絵を まとめて 少し 小さく する（カードを 6まい ならべる ため）
+$$('#menu .card.sm').forEach(c => { const p = document.createElement('div'); p.className = 'pic'; [...c.childNodes].forEach(n => { if (!(n.classList && n.classList.contains('nm'))) p.appendChild(n); }); c.prepend(p); });
 
 // ─────────────── ことば ───────────────
 // 声の 名前：A〜Z の 字は 読みかたを 書いておく（読み上げで まちがえないように）
@@ -413,6 +468,8 @@ const see = L => { if (!SV.seen.includes(L)) { SV.seen.push(L); save(); } };
 const KOE = new Set('hello apple banana cat dog egg fish grapes hat icecream juice key lemon milk nest orange pig queen rabbit sun tomato umbrella violin watch xylophone yoyo zebra'.split(' '));
 // ABC の 声（2026-12-26）：apple＝「A! A! Apple!」、l_A＝字だけ、w_apple＝ことばだけ
 [...KOE].forEach(k => { if (k !== 'hello') { KOE.add('w_' + k); KOE.add('l_' + k[0].toUpperCase()); } });
+// からだ タッチの 声（Suno「Touch and Say!」2026-12-30 から 切り出した。声の道具/からだの声を切り出す.py）：bw_〇〇＝ことば、bt_〇〇＝Touch your 〇〇!
+'head shoulders knees toes eyes ears mouth nose hands feet hair face'.split(' ').forEach(k => { KOE.add('bw_' + k); KOE.add('bt_' + k); });
 // ルルちゃんの 本物の 声（2026-12-23。もとは もとの声/ゲームのえいご_声だけ.mp3）：a_あいさつ c_いろ n_かず b_ふくと こもの h_かみがた o_ほめことば
 'a_morning a_hello a_bye a_night a_please a_here a_thanks a_welcome a_sorry greatjob c_red c_blue c_yellow c_pink c_purple c_brown n_1 n_2 n_3 n_4 n_5 g_red_blue g_red_yellow g_red_pink g_blue_yellow g_blue_pink g_yellow_pink surprise k_dressup b_princess b_party b_dress b_shoes b_boots b_tiara b_ribbon b_hat b_bag b_wand b_necklace b_wings h_pigtails h_braids h_curly h_short h_new o_socute o_beautiful o_ilikeit o_wow k_tada'.split(' ').forEach(k => KOE.add(k));
 const TX = { 'So cute!': 'o_socute', 'Beautiful!': 'o_beautiful', 'I like it!': 'o_ilikeit', 'Wow!': 'o_wow' };
@@ -481,10 +538,10 @@ const luPose = p => { $('#lulu').dataset.p = p; drawLulu(); };
 function show(id) { $$('.cf').forEach(e => e.remove()); $$('.scr').forEach(e => e.classList.toggle('hide', e.id !== id)); drawLulu(); }
 function menu() { myLulu(); show('menu'); }
 // いま きている 服の ルルちゃんを、はじめの 画面と メニューに 出す
-function myLulu() { fixWear(); $('#mdoll').innerHTML = $('#sdoll').innerHTML = dollHTML(SV.wear); }
+function myLulu() { fixWear(); $('#mdoll').innerHTML = $('#sdoll').innerHTML = dollHTML(SV.wear); if (!$('#mbody').firstChild) $('#mbody').innerHTML = bDoll('<ellipse class="bring" cx="410" cy="408" rx="62" ry="56"/>'); }
 $('#go').onclick = () => { unlock(); SFX.tap(); speak('Hello!', 'hello'); menu(); };
-$$('[data-back]').forEach(b => b.onclick = () => { SFX.tap(); G.tok++; S.tok++; speak(''); menu(); });
-$$('.card').forEach(c => c.onclick = () => { unlock(); SFX.tap(); ({ zukan, kiite: level, mise: slevel, aisatsu, kise: () => SV.pend > 0 && gift() || kise() })[c.dataset.g](); });
+$$('[data-back]').forEach(b => b.onclick = () => { SFX.tap(); G.tok++; S.tok++; B.tok++; speak(''); menu(); });
+$$('.card').forEach(c => c.onclick = () => { unlock(); SFX.tap(); ({ zukan, kiite: level, mise: slevel, aisatsu, karada: blevel, kise: () => SV.pend > 0 && gift() || kise() })[c.dataset.g](); });
 
 // ずかん
 function zukan() {
@@ -558,13 +615,93 @@ async function pick(c) {
   $('#nextb').classList.remove('hide');
 }
 $('#nextb').onclick = () => { SFX.tap(); G.n++; ask(); };
+// ─────────────── からだ タッチ ───────────────
+// ルルちゃんの 絵（820×1328）の 中の 場所。BP：[にほんご, 光る わ（x, y, よこの 半分, たての 半分）]
+const BP = { head: ['あたま', [[410, 290, 305, 295]]], hair: ['かみ', [[410, 118, 262, 120]]], face: ['かお', [[410, 392, 246, 180]]], eyes: ['め', [[308, 352, 64, 66], [508, 352, 64, 66]]], ears: ['みみ', [[150, 415, 44, 46], [670, 415, 44, 46]]], nose: ['はな', [[410, 406, 36, 30]]], mouth: ['くち', [[410, 458, 62, 48]]],
+  shoulders: ['かた', [[285, 615, 64, 56], [535, 615, 64, 56]]], hands: ['て', [[170, 871, 72, 64], [646, 871, 72, 64]]], knees: ['ひざ', [[346, 1097, 58, 52], [472, 1097, 58, 52]]], feet: ['あし', [[333, 1232, 88, 98], [487, 1232, 88, 98]]], toes: ['あしの ゆび', [[333, 1284, 84, 40], [487, 1284, 84, 40]]] };
+const BLV = { 1: ['head', 'hair', 'face', 'eyes', 'ears', 'nose', 'mouth'], 2: ['shoulders', 'hands', 'knees', 'feet', 'toes'] }; BLV[0] = BLV[3] = [...BLV[1], ...BLV[2]];
+// さわった 場所：小さい ところ（BZ。いちばん 近い もの）→ 大きい ところ（BBIG）の 順に さがす。top＝あたまの てっぺん、tail＝むすんだ 髪
+const BZ = [['eyes', 308, 352, 52, 54], ['eyes', 508, 352, 52, 54], ['nose', 410, 406, 30, 24], ['mouth', 410, 458, 52, 38], ['ears', 150, 415, 34, 38], ['ears', 670, 415, 34, 38], ['shoulders', 285, 615, 60, 52], ['shoulders', 535, 615, 60, 52], ['hands', 170, 871, 66, 58], ['hands', 646, 871, 66, 58], ['knees', 346, 1097, 52, 48], ['knees', 472, 1097, 52, 48], ['toes', 333, 1288, 78, 34], ['toes', 487, 1288, 78, 34], ['feet', 338, 1195, 56, 56], ['feet', 482, 1195, 56, 56]];
+const BBIG = [['top', 410, 70, 215, 78], ['face', 410, 400, 248, 170], ['hair', 410, 150, 285, 165], ['tail', 110, 570, 105, 310], ['tail', 710, 570, 105, 310]];
+// こたえに して よい 場所（あたま＝かおも 髪も、あし＝ゆびの ところも）
+const BOK = { head: ['top', 'hair', 'face', 'eyes', 'nose', 'mouth', 'ears'], hair: ['hair', 'top', 'tail'], face: ['face', 'eyes', 'nose', 'mouth'], feet: ['feet', 'toes'], toes: ['toes', 'feet'] };
+function bodyAt(x, y, rmin) {
+  let best = null, bd = 1;
+  for (const [p, cx, cy, rx, ry] of BZ) { const d = Math.hypot((x - cx) / Math.max(rx, rmin), (y - cy) / Math.max(ry, rmin)); if (d < bd) { bd = d; best = p; } }
+  if (best) return best;
+  for (const [p, cx, cy, rx, ry] of BBIG) if (Math.hypot((x - cx) / rx, (y - cy) / ry) < 1) return p;
+  return null;
+}
+const B = { lv: 1, q: [], n: 0, tok: 0, miss: 0, ans: null, busy: false, got: [], seen: [], last: null, pose: null, pt: 0 };
+// うたと 同じ 言い方（手は Clap、足は Stamp）
+const bPh = p => p === 'hands' ? 'Clap your hands!' : p === 'feet' ? 'Stamp your feet!' : `Touch your ${p}!`;
+const bRing = (p, cls = '') => BP[p][1].map(([x, y, a, b]) => `<ellipse class="bring ${cls}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`).join('');
+// 体の 見える ふく（しろい シャツと ズボン）の ルルちゃん。はなは ここだけ 小さく かく
+const bDoll = mk => dollHTML({}) + `<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="820" height="1328" viewBox="0 0 820 1328"><path d="M398 402q12 13 24 0" fill="none" stroke="#c9875f" stroke-width="8" stroke-linecap="round"/><g id="${mk ? '' : 'bmk'}">${mk || ''}</g></svg>`;
+const bMark = h => { const m = $('#bmk'); if (m) m.innerHTML = h; };
+// ポーズの 絵（e/b/〇〇.webp。ルルちゃんが そこを さわっている 絵。からだの うたの 動画と 同じ もので、からだ動画/ポーズ/切り抜き.py が 作る）：人形（820×1328）の 中の [左, 上, はば]
+const BPOSE = {"feet": [-100, -180, 1024], "hands": [-100, -180, 1024], "head": [-100, -180, 1024], "knees": [-100, -180, 1024], "shoulders": [-100, -180, 1024], "toes": [-100, -180, 1024], "eyes": [-2.8, 10.3, 825.2], "ears": [-15.4, 10.3, 847.9], "mouth": [-21.3, 13.0, 840.7], "nose": [-5.5, 13.0, 817.1], "hair": [-3.8, 13.0, 838.0], "face": [-10.0, 13.0, 834.4]}, BNOSE = { knees: 70, toes: 309 };   // かがむ 絵は 顔が 下がるので、はなも 下げる
+const bPose = p => `<img src="e/b/${p}.webp" alt="" style="position:absolute;left:${BPOSE[p][0]}px;top:${BPOSE[p][1]}px;width:${BPOSE[p][2]}px;height:auto;max-width:none">` + (p === 'nose' ? '' : `<svg style="position:absolute;left:0;top:${BNOSE[p] || 0}px;pointer-events:none" width="820" height="1328"><path d="M398 402q12 13 24 0" fill="none" stroke="#c9875f" stroke-width="8" stroke-linecap="round"/></svg>`);
+// p＝ポーズの 名前（なければ 立っている すがたに もどす）
+function bSet(p) { clearTimeout(B.pt); B.pose = p || null; $('#bdoll').innerHTML = p ? bPose(p) : bDoll(); }
+const bAnim = c => { const d = $('#bdoll'); d.classList.remove('hopb', 'nob'); void d.offsetWidth; d.classList.add(c); };
+function blevel() {
+  $$('#blevel .lv').forEach(e => { const n = SV.clear['b' + e.dataset.lv] || 0; e.querySelector('.c').textContent = n ? `${n}かい できた` : ''; e.onclick = () => { SFX.tap(); bstart(+e.dataset.lv); }; });
+  show('blevel');
+}
+function bstart(lv) {
+  B.lv = lv; B.n = 0; B.miss = 0; B.tok++; B.got = []; B.seen = []; B.busy = false; B.ans = B.last = null;
+  B.q = lv ? shuffle(BLV[lv]).slice(0, lv === 3 ? 6 : 5) : [];
+  bSet(null); $('#bdoll').classList.remove('hopb', 'nob'); Object.keys(BPOSE).forEach(k => { new Image().src = `e/b/${k}.webp`; });
+  $('#blist').classList.toggle('hide', !!lv); $('#bprog').classList.toggle('hide', !lv); $('#bres').innerHTML = ''; $('#bok').textContent = '';
+  $('#bnext').classList.add('hide'); $('#bnext').textContent = lv ? 'つぎへ' : 'できた！';
+  show('body'); if (lv) return bask();
+  $('#blist').innerHTML = BLV[0].map(p => `<div data-p="${p}"><span class="en">${p}</span><small>${BP[p][0]}</small></div>`).join('');
+  $('#bbt').innerHTML = 'ルルちゃんを<br>さわって みよう！';
+}
+async function bask() {
+  const t = ++B.tok, p = B.q[B.n], ph = bPh(p), i = ph.lastIndexOf(' '); B.ans = p; B.busy = false; B.miss = 0;
+  $('#bprog').innerHTML = B.q.map((_, i) => `<i class="${i < B.n ? 'ok' : i === B.n ? 'now' : ''}"></i>`).join('');
+  $('#bbt').innerHTML = `<span class="en">${ph.slice(0, i)}</span><b class="en">${ph.slice(i + 1)}</b>`; $('#bres').innerHTML = ''; $('#bok').textContent = ''; $('#bnext').classList.add('hide'); bSet(null);
+  await sleep(450); if (t !== B.tok) return;
+  blisten();
+}
+function blisten() { const s = $('#bspk'), p = B.lv ? B.ans : B.last; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); if (p) speak(B.lv ? bPh(p) : cap(p) + '!', (B.lv ? 'bt_' : 'bw_') + p); }
+$('#bspk').onclick = () => { unlock(); blisten(); };
+// さわって きこう：さわった ところの 名前を 言う。count＝ルルちゃんを さわった とき（ことばの カードを おした ときは 場所を 見せるだけ）
+function bshow(p, count) {
+  B.last = p; SFX.tap(); bSet(p); B.pt = setTimeout(() => { if (!B.lv && B.pose === p) { bSet(null); bMark(bRing(p)); } }, 1900);   // ポーズを して、少ししたら 立って わを 出す
+  $('#bbt').innerHTML = `<b class="en">${p}</b><small>${BP[p][0]}</small>`;
+  if (count && !B.seen.includes(p)) B.seen.push(p);
+  $$('#blist div').forEach(d => d.classList.toggle('on', B.seen.includes(d.dataset.p)));
+  speak(cap(p) + '!', 'bw_' + p); if (B.seen.length === BLV[0].length) $('#bnext').classList.remove('hide');
+}
+$('#blist').onclick = e => { const d = e.target.closest('[data-p]'); if (d && !B.lv) { unlock(); bshow(d.dataset.p, false); } };
+$('#bdoll').onpointerdown = async e => {
+  if (B.busy) return; unlock();
+  const r = $('#bdoll').getBoundingClientRect(), k = r.width / 820, z = bodyAt((e.clientX - r.left) / k, (e.clientY - r.top) / k, Math.min(70, 26 / k)), t = B.tok;
+  if (!z) return;
+  if (!B.lv) return bshow(z === 'top' ? 'head' : z === 'tail' ? 'hair' : z, true);
+  const p = B.ans; if (!p) return;
+  if (!(BOK[p] || [p]).includes(z)) { SFX.no(); B.miss++; bAnim('nob'); if (B.miss >= 2) bMark(bRing(p, 'hint')); await sleep(400); if (t === B.tok) blisten(); return; }
+  B.busy = true; SFX.win(); B.got.push({ w: p, ja: BP[p][0] }); bSet(p); bAnim('hopb');   // せいかい：その ポーズを する
+  $('#bres').innerHTML = `<div class="en" style="display:inline-block;font-size:128px">${p}</div><small>${BP[p][0]}</small>`; shrink($('#bres .en'), 540); $('#bok').textContent = ['せいかい！', 'やったね！', 'すごい！'][rnd(3)];
+  await sleep(350); if (t !== B.tok) return;
+  await speak(cap(p) + '!', 'bw_' + p); if (t !== B.tok) return;
+  $$('#bprog i')[B.n].className = 'ok';
+  if (B.n + 1 >= B.q.length) { await sleep(500); if (t === B.tok) { B.tok++; finish('b' + B.lv, B.lv, B.got, () => bstart(B.lv)); } return; }
+  $('#bnext').classList.remove('hide');
+};
+$('#bnext').onclick = () => { SFX.tap(); if (B.lv) { B.n++; bask(); } else { B.tok++; finish('b0', 0, B.seen.map(p => ({ w: p, ja: BP[p][0] })), () => bstart(0)); } };
+
+window.TESTB = B; window.TBOK = BOK;
 let AGAIN = () => { };
 function end() { G.tok++; finish(G.lv, G.lv, G.got, () => start(G.lv)); }
 function finish(key, stars, got, again) {
   SV.clear[key] = (SV.clear[key] || 0) + 1; fixWear(); const g = nextGift(); if (g) SV.pend = 1; save(); AGAIN = again; AGAIN.ok = true;
   $('#giftb').classList.toggle('hide', !g); $('#again').classList.toggle('hide', !!g); $('#other').classList.toggle('hide', !!g);
   $('#ends').textContent = '★'.repeat(stars);
-  $('#endw').innerHTML = got.map(o => `<div class="gi" style="width:148px;text-align:center"><img src="${o.img}" alt="" style="width:120px;height:120px;object-fit:contain;margin:0 auto"><div class="en" style="font-size:${o.w.length > 7 ? 28 : 36}px;line-height:46px;white-space:nowrap">${o.n > 1 ? o.n + ' ' + o.pl : o.w}</div></div>`).join('');
+  $('#endw').innerHTML = got.map(o => !o.img ? `<div class="gi" style="width:178px;text-align:center"><div class="en" style="font-size:44px;line-height:58px;white-space:nowrap;color:#7048e8">${o.w}</div><div style="font-size:26px;line-height:34px;color:#9b7b6e">${o.ja}</div></div>` : `<div class="gi" style="width:148px;text-align:center"><img src="${o.img}" alt="" style="width:120px;height:120px;object-fit:contain;margin:0 auto"><div class="en" style="font-size:${o.w.length > 7 ? 28 : 36}px;line-height:46px;white-space:nowrap">${o.n > 1 ? o.n + ' ' + o.pl : o.w}</div></div>`).join('');
   show('end'); $$('.gi .en').forEach(e => { e.style.width = 'max-content'; e.style.margin = '0 auto'; shrink(e, 140); }); SFX.fan(); rain(); speak('Great job!', 'greatjob');
 }
 $('#again').onclick = () => { SFX.tap(); AGAIN(); };
